@@ -1,0 +1,29 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 65908139..c396cd15 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -16,13 +16,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -305,10 +303,6 @@ linters:
+         - github.com/larsartmann/go-cqrs-lite/*
+         - github.com/larsartmann/go-paperless
+         - github.com/larsartmann/go-paperless/*
+-        # go-error-family's constructors ARE the wrapping: their returns are
+-        # classified errors by contract, and wrapping them again would stack a
+-        # second family on top (the golangci-lint 2.15.0 wrapcheck started
+-        # flagging them once nixpkgs moved past 2.14.0).
+         - github.com/larsartmann/go-error-family
+         - github.com/larsartmann/go-error-family/*
+         - database/sql

@@ -1,0 +1,124 @@
+remote: 
+remote: GitHub found 1 vulnerability on LarsArtmann/dnsblockd's default branch (1 high). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/dnsblockd/security/dependabot/3        
+remote: 
+remote: 
+remote: GitHub found 1 vulnerability on LarsArtmann/GmbH's default branch (1 high). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/GmbH/security/dependabot/15        
+remote: 
+remote: 
+remote: GitHub found 53 vulnerabilities on LarsArtmann/go-atomic-write's default branch (1 critical, 24 high, 23 moderate, 5 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/go-atomic-write/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 13 vulnerabilities on LarsArtmann/go-branded-id's default branch (5 high, 6 moderate, 2 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/go-branded-id/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 14 vulnerabilities on LarsArtmann/go-error-family's default branch (5 high, 7 moderate, 2 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/go-error-family/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 19 vulnerabilities on LarsArtmann/go-filewatcher's default branch (6 high, 10 moderate, 3 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/go-filewatcher/security/dependabot        
+remote: 
+remote: Bypassed rule violations for refs/heads/master:        
+remote: 
+remote: - 17 of 17 required status checks are expected.        
+remote: 
+remote: 
+remote: GitHub found 1 vulnerability on LarsArtmann/go-website-template's default branch (1 high). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/go-website-template/security/dependabot/2        
+remote: 
+remote: 
+remote: GitHub found 3 vulnerabilities on LarsArtmann/ksef-sandbox's default branch (1 high, 2 moderate). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/ksef-sandbox/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 11 vulnerabilities on LarsArtmann/md-go-validator's default branch (2 high, 6 moderate, 3 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/md-go-validator/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 20 vulnerabilities on LarsArtmann/reports's default branch (5 critical, 6 high, 8 moderate, 1 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/reports/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 17 vulnerabilities on LarsArtmann/samber-do-auditlog's default branch (9 high, 6 moderate, 2 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/samber-do-auditlog/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 22 vulnerabilities on LarsArtmann/SQLC-Wizzard's default branch (5 high, 10 moderate, 7 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/SQLC-Wizzard/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 17 vulnerabilities on LarsArtmann/StopTube's default branch (6 high, 10 moderate, 1 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/StopTube/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 1 vulnerability on LarsArtmann/superb-gh-milestone-extention's default branch (1 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/superb-gh-milestone-extention/security/dependabot/20        
+remote: 
+remote: 
+remote: GitHub found 6 vulnerabilities on LarsArtmann/template-arch-lint's default branch (2 critical, 3 high, 1 moderate). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/template-arch-lint/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 20 vulnerabilities on LarsArtmann/templates's default branch (7 critical, 3 high, 10 moderate). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/templates/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 15 vulnerabilities on LarsArtmann/timesheets's default branch (9 high, 6 moderate). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/timesheets/security/dependabot        
+remote: 
+remote: Bypassed rule violations for refs/heads/master:        
+remote: 
+remote: - 10 of 10 required status checks are expected.        
+remote: 
+remote: 
+remote: GitHub found 9 vulnerabilities on LarsArtmann/ast-state-analyzer's default branch (5 high, 1 moderate, 3 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/ast-state-analyzer/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 1 vulnerability on LarsArtmann/ChastityAPI's default branch (1 high). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/ChastityAPI/security/dependabot/7        
+remote: 
+remote: 
+remote: GitHub found 37 vulnerabilities on LarsArtmann/clean-wizard's default branch (19 high, 14 moderate, 4 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/clean-wizard/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 17 vulnerabilities on LarsArtmann/CreditReformBilanzampel's default branch (11 high, 6 moderate). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/CreditReformBilanzampel/security/dependabot        
+remote: 
+remote: Bypassed rule violations for refs/heads/master:        
+remote: 
+remote: - Required status check "Unit + integration tests" is expected.        
+remote: 
+remote: 
+remote: GitHub found 5 vulnerabilities on LarsArtmann/dynamic-markdown-site's default branch (1 high, 2 moderate, 2 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/dynamic-markdown-site/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 23 vulnerabilities on LarsArtmann/emeet-pixyd's default branch (8 high, 12 moderate, 3 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/emeet-pixyd/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 30 vulnerabilities on LarsArtmann/go-workflow-auditlog's default branch (14 high, 12 moderate, 4 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/go-workflow-auditlog/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 11 vulnerabilities on LarsArtmann/Kernovia's default branch (7 high, 2 moderate, 2 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/Kernovia/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 281 vulnerabilities on LarsArtmann/nobletary's default branch (18 critical, 132 high, 106 moderate, 25 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/nobletary/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 17 vulnerabilities on LarsArtmann/standard-bug-tracking-schema's default branch (11 high, 6 moderate). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/standard-bug-tracking-schema/security/dependabot        
+remote: 
+remote: 
+remote: GitHub found 7 vulnerabilities on LarsArtmann/typespec-eventsourcing's default branch (3 high, 3 moderate, 1 low). To find out more, visit:        
+remote:      https://github.com/LarsArtmann/typespec-eventsourcing/security/dependabot        
+remote: 

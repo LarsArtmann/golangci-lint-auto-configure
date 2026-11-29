@@ -1,0 +1,18 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index ebc7131..434298d 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -20,13 +20,11 @@ output:
+       print-linter-name: true
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar

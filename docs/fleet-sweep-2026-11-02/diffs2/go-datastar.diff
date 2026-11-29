@@ -1,0 +1,16 @@
+diff --git a/docspec_test.go b/docspec_test.go
+index 4112792..46e5dc0 100644
+--- a/docspec_test.go
++++ b/docspec_test.go
+@@ -24,10 +24,9 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/larsartmann/go-datastar"
+ 	errorfamily "github.com/larsartmann/go-error-family"
+ 	"github.com/larsartmann/go-sse"
+-
+-	"github.com/larsartmann/go-datastar"
+ )
+ 
+ // docs/replay.md — "Minimal replay setup": render, store, broadcast.

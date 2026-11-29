@@ -1,0 +1,13 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 3b676ca..8d63458 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -1,7 +1,7 @@
+ version: "2"
+ run:
+   timeout: 3m
+-  go: "1.26"
++  go: "1.27"
+   build-tags:
+     - goexperiment.arenas
+     - goexperiment.goroutineleakprofile

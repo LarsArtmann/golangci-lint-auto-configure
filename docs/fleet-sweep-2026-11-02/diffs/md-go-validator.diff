@@ -1,0 +1,51 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 34a40d6..2a43230 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -1,6 +1,7 @@
+ version: "2"
+ run:
+   timeout: 5m
++  go: "1.27"
+   build-tags:
+     - goexperiment.arenas
+     - goexperiment.goroutineleakprofile
+@@ -17,13 +18,11 @@ output:
+       path: stdout
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -247,7 +246,7 @@ linters:
+           - ireturn
+       - path: _test\.go
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+           - testpackage
+           - gochecknoglobals
+           - funlen
+@@ -261,7 +260,6 @@ linters:
+           - recvcheck
+           - contextcheck
+           - exhaustive
+-          - exhaustruct_v5
+       - path: _test\.go
+         text: unused
+         linters:
+@@ -284,5 +282,5 @@ formatters:
+     paths:
+       - _templ\.go$
+ issues:
+-  max-issues-per-linter: 50
+-  max-same-issues: 10
++  max-issues-per-linter: 0
++  max-same-issues: 0

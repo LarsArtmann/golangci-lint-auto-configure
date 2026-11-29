@@ -1,0 +1,27 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index c794f72..dced27b 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -16,13 +16,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -240,7 +238,7 @@ linters:
+     generated: lax
+     rules:
+       - path: internal/api/sse\.go
+-        text: "var-naming: avoid meaningless package names"
++        text: 'var-naming: avoid meaningless package names'
+         linters:
+           - revive
+       - path: internal/domain/auditrun/wire\.go

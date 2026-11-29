@@ -1,0 +1,59 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 344b0618..39e05cf0 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -1,7 +1,7 @@
+ version: "2"
+ run:
+   timeout: 5m
+-  go: 1.26.7
++  go: "1.27"
+   build-tags:
+     - goexperiment.arenas
+     - goexperiment.goroutineleakprofile
+@@ -16,7 +16,6 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+@@ -263,13 +262,12 @@ linters:
+     rules:
+       - path: _test\.go
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+           - testpackage
+           - gochecknoglobals
+           - funlen
+           - cyclop
+           - goconst
+-          - exhaustruct_v5
+           - forcetypeassert
+           - gosec
+           - errcheck
+@@ -316,5 +314,5 @@ formatters:
+       - ^internal/generated/generatedconnect/main\.connect\.go$
+       - _templ\.go$
+ issues:
+-  max-issues-per-linter: 50
+-  max-same-issues: 10
++  max-issues-per-linter: 0
++  max-same-issues: 0
+diff --git a/packages/typespec-eventsourcing-emitter/tests/integration/emitter/output/internal/domain/user.go b/packages/typespec-eventsourcing-emitter/tests/integration/emitter/output/internal/domain/user.go
+index 89a76ed5..89a6e644 100644
+--- a/packages/typespec-eventsourcing-emitter/tests/integration/emitter/output/internal/domain/user.go
++++ b/packages/typespec-eventsourcing-emitter/tests/integration/emitter/output/internal/domain/user.go
+@@ -1,8 +1,9 @@
+ package domain
+ 
+ import (
+-	"runtime/brandedids"
+ 	"time"
++
++	"runtime/brandedids"
+ )
+ 
+ // UserData represents the user aggregate data structure

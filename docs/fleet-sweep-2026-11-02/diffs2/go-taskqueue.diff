@@ -1,0 +1,307 @@
+diff --git a/cmd/tq/agentpool.go b/cmd/tq/agentpool.go
+index 5e9dc423..9b64b58f 100644
+--- a/cmd/tq/agentpool.go
++++ b/cmd/tq/agentpool.go
+@@ -1052,7 +1052,13 @@ func runCrushServerActor(ctx context.Context, bin, socket string) error {
+ // appended to the RSS log next to the journal (crushServerRSSLogPath)
+ // and logged to stderr — the shared-server memory evidence the L4
+ // GO/NO-GO sheet (row 1448) and `tq pool-health` read.
+-func crushKeeper(ctx context.Context, socket string, serverPID *atomic.Int64, stop <-chan struct{}, done chan<- struct{}) {
++func crushKeeper(
++	ctx context.Context,
++	socket string,
++	serverPID *atomic.Int64,
++	stop <-chan struct{},
++	done chan<- struct{},
++) {
+ 	defer close(done)
+ 
+ 	path := strings.TrimPrefix(socket, "unix://")
+diff --git a/cmd/tq/ask.go b/cmd/tq/ask.go
+index 6923c8e9..b08131e1 100644
+--- a/cmd/tq/ask.go
++++ b/cmd/tq/ask.go
+@@ -63,8 +63,11 @@ func cmdAsk(args []string) error {
+ 		"how long the question stays open before the task re-enters (e.g. 72h)",
+ 	)
+ 	options := fs.String("options", "", "comma-separated answer options shown to the owner")
+-	fileFlag := fs.String("file", "",
+-		"write the question marker to this path (the routed-run channel; overrides $TQ_QUESTION_FILE — the task prompt names the path)")
++	fileFlag := fs.String(
++		"file",
++		"",
++		"write the question marker to this path (the routed-run channel; overrides $TQ_QUESTION_FILE — the task prompt names the path)",
++	)
+ 	dbPath := dbFlag(fs)
+ 
+ 	if err := fs.Parse(args); err != nil {
+diff --git a/cmd/tq/crushrss_test.go b/cmd/tq/crushrss_test.go
+index 25393f57..b29c5ecc 100644
+--- a/cmd/tq/crushrss_test.go
++++ b/cmd/tq/crushrss_test.go
+@@ -57,7 +57,11 @@ func TestReadCrushServerRSS(t *testing.T) {
+ 	}
+ 
+ 	hot := filepath.Join(t.TempDir(), "hot.log")
+-	if err := os.WriteFile(hot, []byte("1700000000000 "+strconv.FormatInt(crushServerRSSWarnKB+1, 10)+"\n"), 0o600); err != nil {
++	if err := os.WriteFile(
++		hot,
++		[]byte("1700000000000 "+strconv.FormatInt(crushServerRSSWarnKB+1, 10)+"\n"),
++		0o600,
++	); err != nil {
+ 		t.Fatal(err)
+ 	}
+ 
+diff --git a/cmd/tq/doctor.go b/cmd/tq/doctor.go
+index 12a6c324..f9513dd4 100644
+--- a/cmd/tq/doctor.go
++++ b/cmd/tq/doctor.go
+@@ -240,7 +240,8 @@ func doctorCrushVersionCheck(ctx context.Context, bin string) checkResult {
+ 
+ 	if v != doctorCrushProvenVersion {
+ 		return checkResult{
+-			Name: name, Status: checkWarn,
++			Name:   name,
++			Status: checkWarn,
+ 			Detail: "crush " + v + " (floor " + doctorCrushMinVersion + ", smokes-proven pin " + doctorCrushProvenVersion +
+ 				") — the client/server wire legs were proven on " + doctorCrushProvenVersion +
+ 				"; re-run scripts/smoke/crush-server-route.sh + crush-pool-supervisor.sh before trusting --crush-server, then bump the pin",
+@@ -1651,11 +1652,13 @@ func runningExecutablePath() string {
+ func doctorVerdictChannel(self string) []checkResult {
+ 	tqPath, err := exec.LookPath("tq")
+ 	if err != nil {
+-		return []checkResult{{
+-			Name:   "verdict-channel",
+-			Status: checkWarn,
+-			Detail: "\"tq\" not found on PATH (tq verdict / tq ask in paid-turn prompts will fail; check the service PATH)",
+-		}}
++		return []checkResult{
++			{
++				Name:   "verdict-channel",
++				Status: checkWarn,
++				Detail: "\"tq\" not found on PATH (tq verdict / tq ask in paid-turn prompts will fail; check the service PATH)",
++			},
++		}
+ 	}
+ 
+ 	detail := tqPath + " found"
+diff --git a/cmd/tq/poolhealth.go b/cmd/tq/poolhealth.go
+index 091d5358..c8a1f972 100644
+--- a/cmd/tq/poolhealth.go
++++ b/cmd/tq/poolhealth.go
+@@ -534,7 +534,13 @@ func printPoolHealth(report PoolHealthReport) {
+ 			note = fmt.Sprintf("  WARN: last sample above the %d kB band", crushServerRSSWarnKB)
+ 		}
+ 
+-		fmt.Printf("crush-server rss: %d sample(s), last %d kB, max %d kB%s\n", rss.Samples, rss.LastKB, rss.MaxKB, note)
++		fmt.Printf(
++			"crush-server rss: %d sample(s), last %d kB, max %d kB%s\n",
++			rss.Samples,
++			rss.LastKB,
++			rss.MaxKB,
++			note,
++		)
+ 	}
+ 
+ 	if len(report.Repos) == 0 {
+diff --git a/cmd/tq/verdict.go b/cmd/tq/verdict.go
+index 07ea7bf3..2a56f12e 100644
+--- a/cmd/tq/verdict.go
++++ b/cmd/tq/verdict.go
+@@ -26,15 +26,23 @@ import (
+ func cmdVerdict(args []string) error {
+ 	fs := flag.NewFlagSet("verdict", flag.ContinueOnError)
+ 	fs.SetOutput(io.Discard)
+-	fileFlag := fs.String("file", "",
+-		"write the verdict to this path (the routed-run channel; overrides $TQ_RESULT_FILE — the task prompt names the path)")
++	fileFlag := fs.String(
++		"file",
++		"",
++		"write the verdict to this path (the routed-run channel; overrides $TQ_RESULT_FILE — the task prompt names the path)",
++	)
+ 
+ 	if err := fs.Parse(args); err != nil {
+-		return fmt.Errorf("tq verdict: %w (usage: tq verdict '<json>' | tq verdict --file <path> '<json>' | tq verdict - < file)", err)
++		return fmt.Errorf(
++			"tq verdict: %w (usage: tq verdict '<json>' | tq verdict --file <path> '<json>' | tq verdict - < file)",
++			err,
++		)
+ 	}
+ 
+ 	if fs.NArg() != 1 {
+-		return errors.New("usage: tq verdict '<json>'   (or: tq verdict --file <path> '<json>'  |  tq verdict - < file.json)")
++		return errors.New(
++			"usage: tq verdict '<json>'   (or: tq verdict --file <path> '<json>'  |  tq verdict - < file.json)",
++		)
+ 	}
+ 
+ 	var body []byte
+diff --git a/cmd/tq/verifyreceipt.go b/cmd/tq/verifyreceipt.go
+index b74bc075..184d5b77 100644
+--- a/cmd/tq/verifyreceipt.go
++++ b/cmd/tq/verifyreceipt.go
+@@ -106,7 +106,11 @@ func verifyReceiptFor(ctx context.Context, store *sqlite.Store, id task.ID) *ver
+ // `tq dlq` row renders: the typed failure evidence (pinned-tag shape) and the
+ // verify receipt twin. One IO for two views, because the row carries both and
+ // the DLQ read cap must stay a cap on READS, not on rows.
+-func dlqForensicsFor(ctx context.Context, store *sqlite.Store, id task.ID) (executor.FailureEvidence, *verifyReceiptView) {
++func dlqForensicsFor(
++	ctx context.Context,
++	store *sqlite.Store,
++	id task.ID,
++) (executor.FailureEvidence, *verifyReceiptView) {
+ 	trail, err := store.FactsForTask(ctx, id.String(), 0)
+ 	if err != nil {
+ 		return executor.FailureEvidence{}, nil
+diff --git a/internal/executor/agent_test.go b/internal/executor/agent_test.go
+index f1ee5d73..4b66b770 100644
+--- a/internal/executor/agent_test.go
++++ b/internal/executor/agent_test.go
+@@ -297,17 +297,26 @@ func TestAgentExecutorArgvContract(t *testing.T) {
+ 	}
+ 
+ 	prompt := strings.Join(got[len(wantPrefix):], "\n")
+-	if !strings.HasPrefix(prompt, "do it\n\nVerdict channel: record your final structured verdict before exiting by running: tq verdict --file /tmp/tq-verdict-") {
++	if !strings.HasPrefix(
++		prompt,
++		"do it\n\nVerdict channel: record your final structured verdict before exiting by running: tq verdict --file /tmp/tq-verdict-",
++	) {
+ 		t.Fatalf("work prompt must be the payload prompt + the verdict rail: %q", prompt)
+ 	}
+ 
+-	if !strings.Contains(prompt, "'<one-line result JSON>' — the queue reads this file; it is the authoritative channel (stdout is only a fallback)") {
++	if !strings.Contains(
++		prompt,
++		"'<one-line result JSON>' — the queue reads this file; it is the authoritative channel (stdout is only a fallback)",
++	) {
+ 		t.Fatalf("work prompt lost the verdict rail wording: %q", prompt)
+ 	}
+ 
+ 	// The owner-question rail follows the verdict rail (same always-on
+ 	// channel contract; task id and question path render per-run).
+-	if !strings.Contains(prompt, "Owner-question channel: if you need an owner ruling before finishing, run: tq ask --task ") {
++	if !strings.Contains(
++		prompt,
++		"Owner-question channel: if you need an owner ruling before finishing, run: tq ask --task ",
++	) {
+ 		t.Fatalf("work prompt lost the owner-question rail: %q", prompt)
+ 	}
+ 
+@@ -583,7 +592,11 @@ func TestQuestionRailSkipsSecondOpinionClones(t *testing.T) {
+ 			}
+ 
+ 			repo := t.TempDir()
+-			if err := os.WriteFile(filepath.Join(repo, ".crushrc"), []byte("permissions allow view\n"), 0o644); err != nil {
++			if err := os.WriteFile(
++				filepath.Join(repo, ".crushrc"),
++				[]byte("permissions allow view\n"),
++				0o644,
++			); err != nil {
+ 				t.Fatal(err)
+ 			}
+ 
+@@ -1187,7 +1200,8 @@ printf 'TQ_RESULT: {"files_changed":["x.go"]}\n'
+ 	}
+ 
+ 	closeout := strings.Split(strings.TrimSpace(blocks[1]), "\n")
+-	if len(closeout) == 0 || !strings.Contains(closeout[0], "--session sess-1234") || !strings.Contains(closeout[0], "closeout review ") {
++	if len(closeout) == 0 || !strings.Contains(closeout[0], "--session sess-1234") ||
++		!strings.Contains(closeout[0], "closeout review ") {
+ 		t.Fatalf("closeout turn must resume the extracted session with the resolved prompt: %q", blocks[1])
+ 	}
+ }
+diff --git a/internal/executor/crushdeath_test.go b/internal/executor/crushdeath_test.go
+index 521dbcff..0e499ff5 100644
+--- a/internal/executor/crushdeath_test.go
++++ b/internal/executor/crushdeath_test.go
+@@ -60,7 +60,11 @@ printf 'warn  Events stream ended error="unexpected EOF"\n'`)
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			repo := t.TempDir()
+-			if err := os.WriteFile(filepath.Join(repo, ".crushrc"), []byte("permissions allow view\n"), 0o644); err != nil {
++			if err := os.WriteFile(
++				filepath.Join(repo, ".crushrc"),
++				[]byte("permissions allow view\n"),
++				0o644,
++			); err != nil {
+ 				t.Fatal(err)
+ 			}
+ 
+diff --git a/internal/executor/payload_test.go b/internal/executor/payload_test.go
+index 353a8931..f28ae6ed 100644
+--- a/internal/executor/payload_test.go
++++ b/internal/executor/payload_test.go
+@@ -86,7 +86,10 @@ func TestDecodePayloadToleranceIsNotVacuous(t *testing.T) {
+ 
+ 	var lenient AgentPayload
+ 	if err := jsonv2.Unmarshal(payload, &lenient); err != nil {
+-		t.Fatalf("lenient unmarshal error = %v — decodePayload's posture is unreachable if the baseline itself rejects", err)
++		t.Fatalf(
++			"lenient unmarshal error = %v — decodePayload's posture is unreachable if the baseline itself rejects",
++			err,
++		)
+ 	}
+ 
+ 	var strict AgentPayload
+@@ -142,7 +145,11 @@ func TestDecodePayloadRejectsUnusableInput(t *testing.T) {
+ 			}
+ 
+ 			if _, ok := errors.AsType[*PermanentError](err); !ok {
+-				t.Errorf("decodePayload(%s) error = %v, want *PermanentError — retrying identical bytes can never help", tt.name, err)
++				t.Errorf(
++					"decodePayload(%s) error = %v, want *PermanentError — retrying identical bytes can never help",
++					tt.name,
++					err,
++				)
+ 			}
+ 
+ 			for _, sub := range tt.wantSub {
+diff --git a/internal/webui/agentfeed.go b/internal/webui/agentfeed.go
+index 0c9546db..5c40d27c 100644
+--- a/internal/webui/agentfeed.go
++++ b/internal/webui/agentfeed.go
+@@ -309,7 +309,14 @@ func excerpt(s string) string {
+ // POST .../current-session, else 409 "client not attached". Any future
+ // current-session (or prompt-viewing) call added here MUST be issued only
+ // after a successful attach, never before it.
+-func attachWorkspace(ctx context.Context, client *http.Client, feed *AgentFeed, ws crushWorkspace, clientID string, stalls *stallTracker) {
++func attachWorkspace(
++	ctx context.Context,
++	client *http.Client,
++	feed *AgentFeed,
++	ws crushWorkspace,
++	clientID string,
++	stalls *stallTracker,
++) {
+ 	key := ws.key()
+ 
+ 	label := ws.Path
+@@ -487,7 +494,11 @@ func RunAgentFeed(ctx context.Context, socket string, feed *AgentFeed, log *slog
+ 			feed.broadcast(AgentEvent{
+ 				Workspace: key,
+ 				Kind:      "stall",
+-				Line:      fmt.Sprintf("no events for ≥%s while a session is busy — stuck turn? (detector bar %s)", stuckTurnThreshold, stuckTurnThreshold),
++				Line: fmt.Sprintf(
++					"no events for ≥%s while a session is busy — stuck turn? (detector bar %s)",
++					stuckTurnThreshold,
++					stuckTurnThreshold,
++				),
+ 			})
+ 		}
+ 
+diff --git a/internal/worker/worker_test.go b/internal/worker/worker_test.go
+index c652c300..7af6057a 100644
+--- a/internal/worker/worker_test.go
++++ b/internal/worker/worker_test.go
+@@ -801,7 +801,10 @@ func TestCrushServerDeathRequeuesWithoutAttemptBurn(t *testing.T) {
+ 	}
+ 
+ 	if ran.Load() != 1 {
+-		t.Fatalf("executor completed %d healthy passes, want exactly 1 (the death pass requeued before any verdict)", ran.Load())
++		t.Fatalf(
++			"executor completed %d healthy passes, want exactly 1 (the death pass requeued before any verdict)",
++			ran.Load(),
++		)
+ 	}
+ 
+ 	cancel()

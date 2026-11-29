@@ -1,0 +1,607 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 6f3d3e74..fba9f433 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -1,7 +1,7 @@
+ version: "2"
+ run:
+   timeout: 5m
+-  go: 1.26.7
++  go: "1.27"
+   build-tags:
+     - goexperiment.arenas
+     - goexperiment.goroutineleakprofile
+@@ -70,7 +70,6 @@ linters:
+     - intrange
+     - iotamixing
+     - ireturn
+-    - lll
+     - loggercheck
+     - maintidx
+     - makezero
+@@ -149,9 +148,17 @@ linters:
+     ginkgolinter:
+       forbid-focus-container: true
+       forbid-spec-pollution: true
++    gocognit:
++      min-complexity: 25
++    goconst:
++      ignore-tests: true
++      min-len: 4
++      min-occurrences: 5
+     gocritic:
+       disabled-checks:
+         - ifElseChain
++    gocyclo:
++      min-complexity: 20
+     gomoddirectives:
+       replace-local: true
+     gosec:
+@@ -177,12 +184,25 @@ linters:
+         - "1"
+         - "2"
+         - "100"
++    nestif:
++      min-complexity: 6
+     revive:
+       rules:
+         - disabled: true
+           name: exported
+         - disabled: true
+           name: package-comments
++    tagalign:
++      align: false
++      order:
++        - binding
++        - json
++        - yaml
++        - xml
++        - toml
++        - validate
++        - mapstructure
++      sort: true
+     testifylint:
+       disable:
+         - go-require
+@@ -218,7 +238,7 @@ linters:
+     rules:
+       - path: _test\.go
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+           - testpackage
+           - gochecknoglobals
+           - funlen
+@@ -256,5 +276,5 @@ formatters:
+       - _templ\.go$
+       - packages/backend/database/
+ issues:
+-  max-issues-per-linter: 50
+-  max-same-issues: 10
++  max-issues-per-linter: 0
++  max-same-issues: 0
+diff --git a/packages/backend/cmd/seed-office-emails/main.go b/packages/backend/cmd/seed-office-emails/main.go
+index f9e21ae4..86576cf3 100644
+--- a/packages/backend/cmd/seed-office-emails/main.go
++++ b/packages/backend/cmd/seed-office-emails/main.go
+@@ -23,9 +23,8 @@ import (
+ 	"os"
+ 	"strings"
+ 
+-	_ "github.com/tursodatabase/libsql-client-go/libsql"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
++	_ "github.com/tursodatabase/libsql-client-go/libsql"
+ )
+ 
+ var (
+diff --git a/packages/backend/db.go b/packages/backend/db.go
+index 930196a9..b8fad0bd 100644
+--- a/packages/backend/db.go
++++ b/packages/backend/db.go
+@@ -8,10 +8,9 @@ import (
+ 	"os"
+ 	"strings"
+ 
+-	_ "github.com/tursodatabase/libsql-client-go/libsql"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
++	_ "github.com/tursodatabase/libsql-client-go/libsql"
+ )
+ 
+ type DatabaseAuth struct {
+diff --git a/packages/backend/dossier/dossier_test.go b/packages/backend/dossier/dossier_test.go
+index 0240d3a2..8359e014 100644
+--- a/packages/backend/dossier/dossier_test.go
++++ b/packages/backend/dossier/dossier_test.go
+@@ -4,10 +4,9 @@ import (
+ 	"encoding/json/v2"
+ 	"testing"
+ 
++	"github.com/LarsArtmann/nobletary/backend/dossier"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-
+-	"github.com/LarsArtmann/nobletary/backend/dossier"
+ )
+ 
+ const dossierAddressJSON = `{
+diff --git a/packages/backend/handlers/authrequest.go b/packages/backend/handlers/authrequest.go
+index acf75f2f..c6ab480d 100644
+--- a/packages/backend/handlers/authrequest.go
++++ b/packages/backend/handlers/authrequest.go
+@@ -11,11 +11,10 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	servertiming "github.com/mitchellh/go-server-timing"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
+ 	"github.com/LarsArtmann/nobletary/backend/services"
+ 	"github.com/LarsArtmann/nobletary/backend/types"
++	servertiming "github.com/mitchellh/go-server-timing"
+ )
+ 
+ const (
+diff --git a/packages/backend/handlers/customer.go b/packages/backend/handlers/customer.go
+index 7e97c810..96a8d07b 100644
+--- a/packages/backend/handlers/customer.go
++++ b/packages/backend/handlers/customer.go
+@@ -9,10 +9,9 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	servertiming "github.com/mitchellh/go-server-timing"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
++	servertiming "github.com/mitchellh/go-server-timing"
+ )
+ 
+ var (
+diff --git a/packages/backend/handlers/interfaces.go b/packages/backend/handlers/interfaces.go
+index df1ca429..25b4b3bb 100644
+--- a/packages/backend/handlers/interfaces.go
++++ b/packages/backend/handlers/interfaces.go
+@@ -5,13 +5,12 @@ import (
+ 	"encoding/json/v2"
+ 	"net/http"
+ 
+-	gonanoid "github.com/matoous/go-nanoid/v2"
+-	servertiming "github.com/mitchellh/go-server-timing"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
+ 	"github.com/LarsArtmann/nobletary/backend/services"
+ 	"github.com/LarsArtmann/nobletary/backend/types"
++	gonanoid "github.com/matoous/go-nanoid/v2"
++	servertiming "github.com/mitchellh/go-server-timing"
+ )
+ 
+ // Shared state for handlers
+diff --git a/packages/backend/handlers/myevents.go b/packages/backend/handlers/myevents.go
+index a409cc4f..b30d78ab 100644
+--- a/packages/backend/handlers/myevents.go
++++ b/packages/backend/handlers/myevents.go
+@@ -9,12 +9,11 @@ import (
+ 	"net/http"
+ 	"time"
+ 
+-	servertiming "github.com/mitchellh/go-server-timing"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
+ 	"github.com/LarsArtmann/nobletary/backend/services"
+ 	"github.com/LarsArtmann/nobletary/backend/types"
++	servertiming "github.com/mitchellh/go-server-timing"
+ )
+ 
+ // maxStatusBodyBytes caps the office status-update request body.
+diff --git a/packages/backend/handlers/pagination.go b/packages/backend/handlers/pagination.go
+index 5808a9c3..37762d89 100644
+--- a/packages/backend/handlers/pagination.go
++++ b/packages/backend/handlers/pagination.go
+@@ -7,9 +7,8 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	servertiming "github.com/mitchellh/go-server-timing"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
++	servertiming "github.com/mitchellh/go-server-timing"
+ )
+ 
+ // Keyset pagination shared by the event list endpoints. Pages walk strictly
+diff --git a/packages/backend/handlers/ratelimit.go b/packages/backend/handlers/ratelimit.go
+index 9395aa38..28a2a8eb 100644
+--- a/packages/backend/handlers/ratelimit.go
++++ b/packages/backend/handlers/ratelimit.go
+@@ -10,9 +10,8 @@ import (
+ 	"sync"
+ 	"time"
+ 
+-	"golang.org/x/time/rate"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
++	"golang.org/x/time/rate"
+ )
+ 
+ // RateLimiter throttles requests per client IP with a token bucket. It guards
+diff --git a/packages/backend/handlers/routes.go b/packages/backend/handlers/routes.go
+index 129332cf..172651a1 100644
+--- a/packages/backend/handlers/routes.go
++++ b/packages/backend/handlers/routes.go
+@@ -3,10 +3,9 @@ package handlers
+ import (
+ 	"net/http"
+ 
++	"github.com/LarsArtmann/nobletary/backend/stripe"
+ 	servertiming "github.com/mitchellh/go-server-timing"
+ 	"github.com/prometheus/client_golang/prometheus/promhttp" // DEPRECATED: prefer go.opentelemetry.io/otel
+-
+-	"github.com/LarsArtmann/nobletary/backend/stripe"
+ )
+ 
+ // RouterDependencies bundles the collaborators route registration needs.
+diff --git a/packages/backend/helloworld.go b/packages/backend/helloworld.go
+index 96aa3229..a696c8ef 100755
+--- a/packages/backend/helloworld.go
++++ b/packages/backend/helloworld.go
+@@ -10,13 +10,12 @@ import (
+ 	"syscall"
+ 	"time"
+ 
+-	"github.com/alexflint/go-arg"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	"github.com/LarsArtmann/nobletary/backend/handlers"
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
+ 	"github.com/LarsArtmann/nobletary/backend/services"
+ 	"github.com/LarsArtmann/nobletary/backend/types"
++	"github.com/alexflint/go-arg"
+ )
+ 
+ // Rate limit defaults for the public form endpoints. Env overrides:
+diff --git a/packages/backend/services/events.go b/packages/backend/services/events.go
+index e966363c..448c05ec 100644
+--- a/packages/backend/services/events.go
++++ b/packages/backend/services/events.go
+@@ -6,11 +6,10 @@ import (
+ 	"fmt"
+ 	"time"
+ 
+-	gonanoid "github.com/matoous/go-nanoid/v2"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
+ 	"github.com/LarsArtmann/nobletary/backend/types"
++	gonanoid "github.com/matoous/go-nanoid/v2"
+ )
+ 
+ // ErrInvalidEventType wraps rejections of unknown event types.
+diff --git a/packages/backend/services/magiclink.go b/packages/backend/services/magiclink.go
+index 1a8184f9..2ce237c4 100644
+--- a/packages/backend/services/magiclink.go
++++ b/packages/backend/services/magiclink.go
+@@ -8,10 +8,9 @@ import (
+ 	"fmt"
+ 	"time"
+ 
+-	gonanoid "github.com/matoous/go-nanoid/v2"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
++	gonanoid "github.com/matoous/go-nanoid/v2"
+ )
+ 
+ // MagicLinkTTL bounds how long a freshly minted magic link stays usable.
+diff --git a/packages/backend/stripe/stripe.go b/packages/backend/stripe/stripe.go
+index 10d0c9e7..1126c778 100644
+--- a/packages/backend/stripe/stripe.go
++++ b/packages/backend/stripe/stripe.go
+@@ -12,13 +12,12 @@ import (
+ 	"sync"
+ 	"time"
+ 
++	"github.com/LarsArtmann/nobletary/backend/logger"
++	"github.com/LarsArtmann/nobletary/backend/pricing"
+ 	servertiming "github.com/mitchellh/go-server-timing"
+ 	"github.com/stripe/stripe-go/v79"
+ 	"github.com/stripe/stripe-go/v79/client"
+ 	"github.com/stripe/stripe-go/v79/webhook"
+-
+-	"github.com/LarsArtmann/nobletary/backend/logger"
+-	"github.com/LarsArtmann/nobletary/backend/pricing"
+ )
+ 
+ type stripeAuth struct {
+diff --git a/packages/backend/tests/handlers/auth_flow_test.go b/packages/backend/tests/handlers/auth_flow_test.go
+index dabdff3d..772f8265 100644
+--- a/packages/backend/tests/handlers/auth_flow_test.go
++++ b/packages/backend/tests/handlers/auth_flow_test.go
+@@ -16,12 +16,11 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/stretchr/testify/assert"
+-	"github.com/stretchr/testify/require"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	serverservices "github.com/LarsArtmann/nobletary/backend/services"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ const testSessionSecret = "auth-flow-test-secret" //nolint:gosec // test fixture, not a credential
+diff --git a/packages/backend/tests/handlers/auth_request_test.go b/packages/backend/tests/handlers/auth_request_test.go
+index 1239695c..2930befd 100644
+--- a/packages/backend/tests/handlers/auth_request_test.go
++++ b/packages/backend/tests/handlers/auth_request_test.go
+@@ -11,11 +11,10 @@ import (
+ 	"strings"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/assert"
+-	"github.com/stretchr/testify/require"
+-
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	serverservices "github.com/LarsArtmann/nobletary/backend/services"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ // authRequestEnv wires the auth-request collaborators (mailer + public base
+diff --git a/packages/backend/tests/handlers/contact_test.go b/packages/backend/tests/handlers/contact_test.go
+index 9e3c3baa..03f408be 100644
+--- a/packages/backend/tests/handlers/contact_test.go
++++ b/packages/backend/tests/handlers/contact_test.go
+@@ -11,10 +11,9 @@ import (
+ 	"strings"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/suite"
+-
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	"github.com/LarsArtmann/nobletary/backend/types"
++	"github.com/stretchr/testify/suite"
+ )
+ 
+ type ContactHandlerTestSuite struct {
+diff --git a/packages/backend/tests/handlers/gmbh_test.go b/packages/backend/tests/handlers/gmbh_test.go
+index b4eb99a7..01dfc2d3 100644
+--- a/packages/backend/tests/handlers/gmbh_test.go
++++ b/packages/backend/tests/handlers/gmbh_test.go
+@@ -11,10 +11,9 @@ import (
+ 	"strings"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/suite"
+-
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	"github.com/LarsArtmann/nobletary/backend/types"
++	"github.com/stretchr/testify/suite"
+ )
+ 
+ type FormationHandlerTestSuite struct {
+diff --git a/packages/backend/tests/handlers/handler_test_support_test.go b/packages/backend/tests/handlers/handler_test_support_test.go
+index d8803e84..94f24e6c 100644
+--- a/packages/backend/tests/handlers/handler_test_support_test.go
++++ b/packages/backend/tests/handlers/handler_test_support_test.go
+@@ -10,14 +10,13 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/stretchr/testify/suite"
+-	_ "github.com/tursodatabase/libsql-client-go/libsql"
+-	_ "modernc.org/sqlite" // registers the "sqlite" driver for local file: databases
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	"github.com/LarsArtmann/nobletary/backend/logger"
+ 	serverservices "github.com/LarsArtmann/nobletary/backend/services"
++	"github.com/stretchr/testify/suite"
++	_ "github.com/tursodatabase/libsql-client-go/libsql"
++	_ "modernc.org/sqlite" // registers the "sqlite" driver for local file: databases
+ )
+ 
+ // The handlers under test are wired through package-level state, so all suites
+diff --git a/packages/backend/tests/handlers/hardening_test.go b/packages/backend/tests/handlers/hardening_test.go
+index 98c6cf51..0ad1ea94 100644
+--- a/packages/backend/tests/handlers/hardening_test.go
++++ b/packages/backend/tests/handlers/hardening_test.go
+@@ -7,13 +7,12 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/prometheus/client_golang/prometheus/testutil"
+-	"github.com/stretchr/testify/assert"
+-	"github.com/stretchr/testify/require"
+-
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	servermetrics "github.com/LarsArtmann/nobletary/backend/metrics"
+ 	serverstripe "github.com/LarsArtmann/nobletary/backend/stripe"
++	"github.com/prometheus/client_golang/prometheus/testutil"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ // TestTokenLimiterThrottlesPerCredential pins the per-token throttle: the
+diff --git a/packages/backend/tests/handlers/health_test.go b/packages/backend/tests/handlers/health_test.go
+index 5db67aa6..f5491f4b 100644
+--- a/packages/backend/tests/handlers/health_test.go
++++ b/packages/backend/tests/handlers/health_test.go
+@@ -7,10 +7,9 @@ import (
+ 	"net/http/httptest"
+ 	"testing"
+ 
++	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-
+-	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ )
+ 
+ func TestHealthEndpoint(t *testing.T) { //nolint:paralleltest // shares the package test database
+diff --git a/packages/backend/tests/handlers/lead_delivery_test.go b/packages/backend/tests/handlers/lead_delivery_test.go
+index 7790f78b..12a953c4 100644
+--- a/packages/backend/tests/handlers/lead_delivery_test.go
++++ b/packages/backend/tests/handlers/lead_delivery_test.go
+@@ -14,13 +14,12 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/stretchr/testify/assert"
+-	"github.com/stretchr/testify/require"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	serverservices "github.com/LarsArtmann/nobletary/backend/services"
+ 	"github.com/LarsArtmann/nobletary/backend/types"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ // recordingMailer captures sent messages for assertions.
+diff --git a/packages/backend/tests/handlers/newsletter_test.go b/packages/backend/tests/handlers/newsletter_test.go
+index ef60efb0..9252dbfd 100644
+--- a/packages/backend/tests/handlers/newsletter_test.go
++++ b/packages/backend/tests/handlers/newsletter_test.go
+@@ -11,10 +11,9 @@ import (
+ 	"strings"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/suite"
+-
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	"github.com/LarsArtmann/nobletary/backend/types"
++	"github.com/stretchr/testify/suite"
+ )
+ 
+ type NewsletterHandlerTestSuite struct {
+diff --git a/packages/backend/tests/handlers/pagination_test.go b/packages/backend/tests/handlers/pagination_test.go
+index 4dcce568..72672bc7 100644
+--- a/packages/backend/tests/handlers/pagination_test.go
++++ b/packages/backend/tests/handlers/pagination_test.go
+@@ -11,12 +11,11 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/stretchr/testify/assert"
+-	"github.com/stretchr/testify/require"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/database"
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	serverservices "github.com/LarsArtmann/nobletary/backend/services"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ // seedPagedEvents stores three events with strictly increasing server_time so
+diff --git a/packages/backend/tests/handlers/prices_test.go b/packages/backend/tests/handlers/prices_test.go
+index 60f27168..766f9e2a 100644
+--- a/packages/backend/tests/handlers/prices_test.go
++++ b/packages/backend/tests/handlers/prices_test.go
+@@ -8,12 +8,11 @@ import (
+ 	"net/http/httptest"
+ 	"testing"
+ 
+-	promtestutil "github.com/prometheus/client_golang/prometheus/testutil"
+-	"github.com/stretchr/testify/suite"
+-
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	"github.com/LarsArtmann/nobletary/backend/metrics"
+ 	"github.com/LarsArtmann/nobletary/backend/pricing"
++	promtestutil "github.com/prometheus/client_golang/prometheus/testutil"
++	"github.com/stretchr/testify/suite"
+ )
+ 
+ type PricesHandlerTestSuite struct {
+diff --git a/packages/backend/tests/handlers/routes_test.go b/packages/backend/tests/handlers/routes_test.go
+index 663cc2a6..ab8db8bf 100644
+--- a/packages/backend/tests/handlers/routes_test.go
++++ b/packages/backend/tests/handlers/routes_test.go
+@@ -8,10 +8,9 @@ import (
+ 	"net/http/httptest"
+ 	"testing"
+ 
++	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-
+-	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ )
+ 
+ // routeClassification describes how a public route must be protected.
+diff --git a/packages/backend/tests/handlers/security_test.go b/packages/backend/tests/handlers/security_test.go
+index a6f22b3a..9fc786fe 100644
+--- a/packages/backend/tests/handlers/security_test.go
++++ b/packages/backend/tests/handlers/security_test.go
+@@ -11,11 +11,10 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/stretchr/testify/assert"
+-	"github.com/stretchr/testify/require"
+-
+ 	serverhandlers "github.com/LarsArtmann/nobletary/backend/handlers"
+ 	serverservices "github.com/LarsArtmann/nobletary/backend/services"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestRequireAPIKey(t *testing.T) { //nolint:paralleltest // mutates the package-wide API key state
+diff --git a/packages/backend/tests/pricing_test.go b/packages/backend/tests/pricing_test.go
+index fbf2d54e..24d39ddd 100644
+--- a/packages/backend/tests/pricing_test.go
++++ b/packages/backend/tests/pricing_test.go
+@@ -5,9 +5,8 @@ import (
+ 	"math"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/suite"
+-
+ 	"github.com/LarsArtmann/nobletary/backend/pricing"
++	"github.com/stretchr/testify/suite"
+ )
+ 
+ // Pricing math facts the ratio tests pin. Named constants, not magic numbers:
+diff --git a/packages/backend/tests/services/magiclink_test.go b/packages/backend/tests/services/magiclink_test.go
+index 0a3c8bd7..9531c01d 100644
+--- a/packages/backend/tests/services/magiclink_test.go
++++ b/packages/backend/tests/services/magiclink_test.go
+@@ -9,12 +9,11 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/LarsArtmann/nobletary/backend/database"
++	serverservices "github.com/LarsArtmann/nobletary/backend/services"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	_ "modernc.org/sqlite" // registers the "sqlite" driver for local file: databases
+-
+-	"github.com/LarsArtmann/nobletary/backend/database"
+-	serverservices "github.com/LarsArtmann/nobletary/backend/services"
+ )
+ 
+ // The service under test is wired through package-level state, so all tests
+diff --git a/packages/backend/tests/test_helper_test.go b/packages/backend/tests/test_helper_test.go
+index 784e370a..6b7d38d8 100644
+--- a/packages/backend/tests/test_helper_test.go
++++ b/packages/backend/tests/test_helper_test.go
+@@ -9,12 +9,11 @@ import (
+ 	"os"
+ 	"testing"
+ 
++	"github.com/LarsArtmann/nobletary/backend/database"
++	"github.com/LarsArtmann/nobletary/backend/logger"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/suite"
+ 	_ "github.com/tursodatabase/libsql-client-go/libsql"
+-
+-	"github.com/LarsArtmann/nobletary/backend/database"
+-	"github.com/LarsArtmann/nobletary/backend/logger"
+ )
+ 
+ // TestSuite provides common testing infrastructure

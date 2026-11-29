@@ -1,0 +1,2442 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 55de2563..9794df90 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -1,7 +1,7 @@
+ version: "2"
+ run:
+   timeout: 5m
+-  go: "1.26"
++  go: "1.27"
+   build-tags:
+     - goexperiment.arenas
+     - goexperiment.goroutineleakprofile
+diff --git a/infrastructure/compliance/compliance_types.go b/infrastructure/compliance/compliance_types.go
+index d972002b..389ab35f 100644
+--- a/infrastructure/compliance/compliance_types.go
++++ b/infrastructure/compliance/compliance_types.go
+@@ -3,10 +3,9 @@ package compliance
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type Status string
+diff --git a/infrastructure/compliance/compliance_types_kleinstkapitalvalidator.go b/infrastructure/compliance/compliance_types_kleinstkapitalvalidator.go
+index 9943e6b3..d83d7bbc 100644
+--- a/infrastructure/compliance/compliance_types_kleinstkapitalvalidator.go
++++ b/infrastructure/compliance/compliance_types_kleinstkapitalvalidator.go
+@@ -3,10 +3,9 @@ package compliance
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type KleinstkapitalValidator struct{}
+diff --git a/infrastructure/compliance/elster_integration.go b/infrastructure/compliance/elster_integration.go
+index 6b3e2ede..75cf5b0e 100644
+--- a/infrastructure/compliance/elster_integration.go
++++ b/infrastructure/compliance/elster_integration.go
+@@ -5,9 +5,8 @@ import (
+ 	"fmt"
+ 	"time"
+ 
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ type ELSTERIntegration struct {
+diff --git a/infrastructure/compliance/elster_integration_createelsterbalancesheet.go b/infrastructure/compliance/elster_integration_createelsterbalancesheet.go
+index 9a974909..1d9634e2 100644
+--- a/infrastructure/compliance/elster_integration_createelsterbalancesheet.go
++++ b/infrastructure/compliance/elster_integration_createelsterbalancesheet.go
+@@ -5,10 +5,9 @@ import (
+ 	"fmt"
+ 	"strconv"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (e *ELSTERIntegration) createELSTERBalanceSheet(
+diff --git a/infrastructure/compliance/elster_integration_test.go b/infrastructure/compliance/elster_integration_test.go
+index 60bb06b1..0b556860 100644
+--- a/infrastructure/compliance/elster_integration_test.go
++++ b/infrastructure/compliance/elster_integration_test.go
+@@ -4,11 +4,10 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // TestELSTERIntegration_GenerateSubmission tests ELSTER submission generation.
+diff --git a/infrastructure/compliance/hgb_compliance_framework_hrskillassessment.go b/infrastructure/compliance/hgb_compliance_framework_hrskillassessment.go
+index 34f46816..6dd8c8e4 100644
+--- a/infrastructure/compliance/hgb_compliance_framework_hrskillassessment.go
++++ b/infrastructure/compliance/hgb_compliance_framework_hrskillassessment.go
+@@ -3,9 +3,8 @@ package compliance
+ import (
+ 	"time"
+ 
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ type HRSkillAssessment struct {
+diff --git a/infrastructure/compliance/hgb_plausibility_handlers.go b/infrastructure/compliance/hgb_plausibility_handlers.go
+index 29cfe938..01609e56 100644
+--- a/infrastructure/compliance/hgb_plausibility_handlers.go
++++ b/infrastructure/compliance/hgb_plausibility_handlers.go
+@@ -7,7 +7,6 @@ import (
+ 
+ 	"charm.land/log/v2"
+ 	"github.com/gin-gonic/gin"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+diff --git a/infrastructure/compliance/hgb_plausibility_handlers_generatethresholdanalysis.go b/infrastructure/compliance/hgb_plausibility_handlers_generatethresholdanalysis.go
+index aae3b35d..1eaefcc7 100644
+--- a/infrastructure/compliance/hgb_plausibility_handlers_generatethresholdanalysis.go
++++ b/infrastructure/compliance/hgb_plausibility_handlers_generatethresholdanalysis.go
+@@ -3,9 +3,8 @@ package compliance
+ import (
+ 	"fmt"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (h *HGBPlausibilityHandlers) generateThresholdAnalysis(
+diff --git a/infrastructure/compliance/hgb_reporting_requirements.go b/infrastructure/compliance/hgb_reporting_requirements.go
+index 2b8231d5..521e7c05 100644
+--- a/infrastructure/compliance/hgb_reporting_requirements.go
++++ b/infrastructure/compliance/hgb_reporting_requirements.go
+@@ -4,9 +4,8 @@ import (
+ 	"errors"
+ 	"time"
+ 
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ // HGBReportingRequirementsEngine handles all HGB reporting requirements based on company size.
+diff --git a/infrastructure/compliance/hgb_service_assessregulatoryrisks.go b/infrastructure/compliance/hgb_service_assessregulatoryrisks.go
+index b305888a..ccac0ba0 100644
+--- a/infrastructure/compliance/hgb_service_assessregulatoryrisks.go
++++ b/infrastructure/compliance/hgb_service_assessregulatoryrisks.go
+@@ -4,9 +4,8 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (validator *HGBComplianceValidator) assessRegulatoryRisks(
+diff --git a/infrastructure/compliance/hgb_threshold_service.go b/infrastructure/compliance/hgb_threshold_service.go
+index 4f57a4ba..1c2bad23 100644
+--- a/infrastructure/compliance/hgb_threshold_service.go
++++ b/infrastructure/compliance/hgb_threshold_service.go
+@@ -5,9 +5,8 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ type HGBThresholdService struct {
+diff --git a/infrastructure/compliance/hgb_thresholds_compliancecostanalysis.go b/infrastructure/compliance/hgb_thresholds_compliancecostanalysis.go
+index e9fa42aa..9a8fb48b 100644
+--- a/infrastructure/compliance/hgb_thresholds_compliancecostanalysis.go
++++ b/infrastructure/compliance/hgb_thresholds_compliancecostanalysis.go
+@@ -4,9 +4,8 @@ import (
+ 	"errors"
+ 	"time"
+ 
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ type ComplianceCostAnalysis struct {
+diff --git a/infrastructure/compliance/kleinstkapital_classify_test.go b/infrastructure/compliance/kleinstkapital_classify_test.go
+index 22d42aec..c9f8c36f 100644
+--- a/infrastructure/compliance/kleinstkapital_classify_test.go
++++ b/infrastructure/compliance/kleinstkapital_classify_test.go
+@@ -3,10 +3,9 @@ package compliance
+ import (
+ 	"testing"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // kleinstkapitalFixture builds a balance sheet / P&L pair with the given revenue
+diff --git a/infrastructure/compliance/test_helpers.go b/infrastructure/compliance/test_helpers.go
+index be989938..964d5026 100644
+--- a/infrastructure/compliance/test_helpers.go
++++ b/infrastructure/compliance/test_helpers.go
+@@ -3,9 +3,8 @@ package compliance
+ import (
+ 	"time"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ // BalanceSheetTestParams holds parameters for creating test balance sheets.
+diff --git a/infrastructure/gobl/adapter.go b/infrastructure/gobl/adapter.go
+index 544acf01..938ce94b 100644
+--- a/infrastructure/gobl/adapter.go
++++ b/infrastructure/gobl/adapter.go
+@@ -9,9 +9,8 @@ import (
+ 	"github.com/invopop/gobl/cal"
+ 	"github.com/invopop/gobl/currency"
+ 	"github.com/invopop/gobl/head"
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ // Adapter provides integration between custom models and GOBL types.
+diff --git a/infrastructure/repositories/balance_sheet_repository.go b/infrastructure/repositories/balance_sheet_repository.go
+index 9d2df3ec..12beb0ed 100644
+--- a/infrastructure/repositories/balance_sheet_repository.go
++++ b/infrastructure/repositories/balance_sheet_repository.go
+@@ -9,12 +9,12 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	apperrors "github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories/base"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type balanceSheetRepository struct {
+diff --git a/infrastructure/repositories/balance_sheet_repository_convertdbtobalancesheet.go b/infrastructure/repositories/balance_sheet_repository_convertdbtobalancesheet.go
+index 723b75ea..ff7416cc 100644
+--- a/infrastructure/repositories/balance_sheet_repository_convertdbtobalancesheet.go
++++ b/infrastructure/repositories/balance_sheet_repository_convertdbtobalancesheet.go
+@@ -4,10 +4,10 @@ import (
+ 	"strings"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (r *balanceSheetRepository) convertDBToBalanceSheet(
+diff --git a/infrastructure/repositories/balance_sheet_repository_converttocreateparams.go b/infrastructure/repositories/balance_sheet_repository_converttocreateparams.go
+index 389e4834..8cd8666f 100644
+--- a/infrastructure/repositories/balance_sheet_repository_converttocreateparams.go
++++ b/infrastructure/repositories/balance_sheet_repository_converttocreateparams.go
+@@ -3,8 +3,9 @@ package repositories
+ import (
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/go-bilanz/models"
++
++	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ )
+ 
+ func (r *balanceSheetRepository) convertToCreateParams(
+diff --git a/infrastructure/repositories/balance_sheet_repository_converttoupdateparams.go b/infrastructure/repositories/balance_sheet_repository_converttoupdateparams.go
+index 9d9bf8c2..942b3a72 100644
+--- a/infrastructure/repositories/balance_sheet_repository_converttoupdateparams.go
++++ b/infrastructure/repositories/balance_sheet_repository_converttoupdateparams.go
+@@ -3,8 +3,9 @@ package repositories
+ import (
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/go-bilanz/models"
++
++	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ )
+ 
+ func (r *balanceSheetRepository) convertToUpdateParams(
+diff --git a/infrastructure/repositories/balance_sheet_repository_listbalancesheetsbyquery.go b/infrastructure/repositories/balance_sheet_repository_listbalancesheetsbyquery.go
+index 4597c110..1ab7afaa 100644
+--- a/infrastructure/repositories/balance_sheet_repository_listbalancesheetsbyquery.go
++++ b/infrastructure/repositories/balance_sheet_repository_listbalancesheetsbyquery.go
+@@ -5,11 +5,11 @@ import (
+ 	"strings"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	apperrors "github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (r *balanceSheetRepository) listBalanceSheetsByQuery(
+diff --git a/infrastructure/repositories/company_repository.go b/infrastructure/repositories/company_repository.go
+index f3fedcaa..1f1c5423 100644
+--- a/infrastructure/repositories/company_repository.go
++++ b/infrastructure/repositories/company_repository.go
+@@ -5,13 +5,13 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	apperrors "github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories/base"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type companyRepository struct {
+diff --git a/infrastructure/repositories/company_repository_convertdbtocompanyinfo.go b/infrastructure/repositories/company_repository_convertdbtocompanyinfo.go
+index 1ffd5520..68c93469 100644
+--- a/infrastructure/repositories/company_repository_convertdbtocompanyinfo.go
++++ b/infrastructure/repositories/company_repository_convertdbtocompanyinfo.go
+@@ -4,11 +4,11 @@ import (
+ 	"database/sql"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/lo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (r *companyRepository) convertDBCompanies(dbCompanies []db.Company) []*models.CompanyInfo {
+diff --git a/infrastructure/repositories/company_repository_updatebusinessmetrics.go b/infrastructure/repositories/company_repository_updatebusinessmetrics.go
+index 7a37f32d..d54f5b29 100644
+--- a/infrastructure/repositories/company_repository_updatebusinessmetrics.go
++++ b/infrastructure/repositories/company_repository_updatebusinessmetrics.go
+@@ -7,13 +7,13 @@ import (
+ 	"fmt"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/lo"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	apperrors "github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (r *companyRepository) wrapError(op, id string, err error) mo.Result[bool] {
+diff --git a/infrastructure/repositories/crud_validation_test.go b/infrastructure/repositories/crud_validation_test.go
+index 09bf6663..3dc85f90 100644
+--- a/infrastructure/repositories/crud_validation_test.go
++++ b/infrastructure/repositories/crud_validation_test.go
+@@ -5,9 +5,9 @@ import (
+ 	"testing"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // TestCRUDOperationsValidation validates that all repository CRUD operations work correctly.
+diff --git a/infrastructure/repositories/database_result_service.go b/infrastructure/repositories/database_result_service.go
+index 8ac72090..f97841bb 100644
+--- a/infrastructure/repositories/database_result_service.go
++++ b/infrastructure/repositories/database_result_service.go
+@@ -5,11 +5,11 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	apperrors "github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type DatabaseService struct {
+diff --git a/infrastructure/repositories/database_result_service_deleteallfinancialdata.go b/infrastructure/repositories/database_result_service_deleteallfinancialdata.go
+index 83f4c849..e25717ad 100644
+--- a/infrastructure/repositories/database_result_service_deleteallfinancialdata.go
++++ b/infrastructure/repositories/database_result_service_deleteallfinancialdata.go
+@@ -5,9 +5,8 @@ import (
+ 	std_errors "errors"
+ 	"fmt"
+ 
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ func (s *DatabaseService) deleteAllFinancialData(
+diff --git a/infrastructure/repositories/database_result_service_deletecompanyrecord.go b/infrastructure/repositories/database_result_service_deletecompanyrecord.go
+index 58e363af..96460267 100644
+--- a/infrastructure/repositories/database_result_service_deletecompanyrecord.go
++++ b/infrastructure/repositories/database_result_service_deletecompanyrecord.go
+@@ -5,10 +5,10 @@ import (
+ 	"fmt"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	apperrors "github.com/larsartmann/bilanzampel/core/errors"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (s *DatabaseService) logAndBoolErr(
+diff --git a/infrastructure/repositories/financial_ratios_repository.go b/infrastructure/repositories/financial_ratios_repository.go
+index 8dd9c6f2..f64b1e4d 100644
+--- a/infrastructure/repositories/financial_ratios_repository.go
++++ b/infrastructure/repositories/financial_ratios_repository.go
+@@ -6,6 +6,7 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+@@ -13,7 +14,6 @@ import (
+ 	pkgutils "github.com/larsartmann/bilanzampel/infrastructure"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories/base"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type financialRatiosRepository struct {
+diff --git a/infrastructure/repositories/financial_ratios_repository_dbparams.go b/infrastructure/repositories/financial_ratios_repository_dbparams.go
+index 1b54fa1b..f05737a0 100644
+--- a/infrastructure/repositories/financial_ratios_repository_dbparams.go
++++ b/infrastructure/repositories/financial_ratios_repository_dbparams.go
+@@ -3,11 +3,11 @@ package repositories
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type DBParams struct {
+diff --git a/infrastructure/repositories/financial_ratios_repository_getbycompanyandperiod.go b/infrastructure/repositories/financial_ratios_repository_getbycompanyandperiod.go
+index be5b45f7..6787a705 100644
+--- a/infrastructure/repositories/financial_ratios_repository_getbycompanyandperiod.go
++++ b/infrastructure/repositories/financial_ratios_repository_getbycompanyandperiod.go
+@@ -3,10 +3,10 @@ package repositories
+ import (
+ 	"context"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (r *financialRatiosRepository) GetByCompanyAndPeriod(
+diff --git a/infrastructure/repositories/interfaces.go b/infrastructure/repositories/interfaces.go
+index 93b6fb98..b61cb527 100644
+--- a/infrastructure/repositories/interfaces.go
++++ b/infrastructure/repositories/interfaces.go
+@@ -3,10 +3,10 @@ package repositories
+ import (
+ 	"context"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type BaseRepository[T any] interface {
+diff --git a/infrastructure/repositories/optimized_queries.go b/infrastructure/repositories/optimized_queries.go
+index 77b16e92..44bf9cb9 100644
+--- a/infrastructure/repositories/optimized_queries.go
++++ b/infrastructure/repositories/optimized_queries.go
+@@ -7,11 +7,11 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type OptimizedFinancialQueries struct {
+diff --git a/infrastructure/repositories/optimized_queries_getcompanieswithfinancial.go b/infrastructure/repositories/optimized_queries_getcompanieswithfinancial.go
+index e47da097..86a77db4 100644
+--- a/infrastructure/repositories/optimized_queries_getcompanieswithfinancial.go
++++ b/infrastructure/repositories/optimized_queries_getcompanieswithfinancial.go
+@@ -7,10 +7,9 @@ import (
+ 	"strings"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (oq *OptimizedFinancialQueries) GetCompaniesWithFinancialDataBatch(
+diff --git a/infrastructure/repositories/polish_tax_repository.go b/infrastructure/repositories/polish_tax_repository.go
+index b29d7cea..23c38dd8 100644
+--- a/infrastructure/repositories/polish_tax_repository.go
++++ b/infrastructure/repositories/polish_tax_repository.go
+@@ -8,6 +8,7 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+@@ -15,7 +16,6 @@ import (
+ 	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories/base"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ type PolishTaxRepository interface {
+diff --git a/infrastructure/repositories/polish_tax_repository_getcalculationsbycompany.go b/infrastructure/repositories/polish_tax_repository_getcalculationsbycompany.go
+index 98b85209..f5cc9bd2 100644
+--- a/infrastructure/repositories/polish_tax_repository_getcalculationsbycompany.go
++++ b/infrastructure/repositories/polish_tax_repository_getcalculationsbycompany.go
+@@ -5,13 +5,13 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	apperrors "github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ func (r *polishTaxRepository) GetCalculationsByCompany(
+diff --git a/infrastructure/repositories/polish_tax_repository_test.go b/infrastructure/repositories/polish_tax_repository_test.go
+index 34124587..644af2f6 100644
+--- a/infrastructure/repositories/polish_tax_repository_test.go
++++ b/infrastructure/repositories/polish_tax_repository_test.go
+@@ -8,13 +8,13 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
+ 	_ "github.com/mattn/go-sqlite3"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ // setupTestDB creates an in-memory SQLite database for testing.
+diff --git a/infrastructure/repositories/profit_loss_repository.go b/infrastructure/repositories/profit_loss_repository.go
+index f217cc25..07e7ed27 100644
+--- a/infrastructure/repositories/profit_loss_repository.go
++++ b/infrastructure/repositories/profit_loss_repository.go
+@@ -6,6 +6,7 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+@@ -14,7 +15,6 @@ import (
+ 	pkgutils "github.com/larsartmann/bilanzampel/infrastructure"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories/base"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type profitLossRepository struct {
+diff --git a/infrastructure/repositories/profit_loss_repository_update.go b/infrastructure/repositories/profit_loss_repository_update.go
+index 3a787882..4338da1a 100644
+--- a/infrastructure/repositories/profit_loss_repository_update.go
++++ b/infrastructure/repositories/profit_loss_repository_update.go
+@@ -5,12 +5,12 @@ import (
+ 	"fmt"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (r *profitLossRepository) Update(
+diff --git a/infrastructure/repositories/type_check_test.go b/infrastructure/repositories/type_check_test.go
+index 8527419e..2df8319e 100644
+--- a/infrastructure/repositories/type_check_test.go
++++ b/infrastructure/repositories/type_check_test.go
+@@ -3,8 +3,9 @@ package repositories
+ import (
+ 	"testing"
+ 
+-	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/go-bilanz/models"
++
++	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ )
+ 
+ // TestGenericTypeInstantiation validates that all generic repository types can be instantiated correctly.
+diff --git a/internal/server/balance_sheet_optimization_handlers.go b/internal/server/balance_sheet_optimization_handlers.go
+index 2aab0f63..57c89bdc 100644
+--- a/internal/server/balance_sheet_optimization_handlers.go
++++ b/internal/server/balance_sheet_optimization_handlers.go
+@@ -4,12 +4,12 @@ import (
+ 	"net/http"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/balancesheet"
+ 	"github.com/larsartmann/bilanzampel/internal/services/banking"
+ 	"github.com/larsartmann/bilanzampel/internal/services/equity"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type scenarioOption map[string]any
+diff --git a/internal/server/balance_sheet_optimization_handlers_createoptimizationplan.go b/internal/server/balance_sheet_optimization_handlers_createoptimizationplan.go
+index 8b20ba46..0f6d36e6 100644
+--- a/internal/server/balance_sheet_optimization_handlers_createoptimizationplan.go
++++ b/internal/server/balance_sheet_optimization_handlers_createoptimizationplan.go
+@@ -4,9 +4,9 @@ import (
+ 	"net/http"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/equity"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func respondPlanError(c *gin.Context, message string) {
+diff --git a/internal/server/balance_sheet_optimization_handlers_trackoptimizationprogress.go b/internal/server/balance_sheet_optimization_handlers_trackoptimizationprogress.go
+index 842a4642..2ddd8d76 100644
+--- a/internal/server/balance_sheet_optimization_handlers_trackoptimizationprogress.go
++++ b/internal/server/balance_sheet_optimization_handlers_trackoptimizationprogress.go
+@@ -5,9 +5,9 @@ import (
+ 	"net/http"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/banking"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (h *BalanceSheetOptimizationHandlers) TrackOptimizationProgress(c *gin.Context) {
+diff --git a/internal/server/banking_presentation_handlers.go b/internal/server/banking_presentation_handlers.go
+index e53abb77..32626988 100644
+--- a/internal/server/banking_presentation_handlers.go
++++ b/internal/server/banking_presentation_handlers.go
+@@ -4,10 +4,10 @@ import (
+ 	"net/http"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/banking"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // BankingPresentationHandlers provides HTTP handlers for banking presentation functionality.
+diff --git a/internal/server/banking_server_handlers.go b/internal/server/banking_server_handlers.go
+index 8bed2210..7e1473a5 100644
+--- a/internal/server/banking_server_handlers.go
++++ b/internal/server/banking_server_handlers.go
+@@ -4,10 +4,10 @@ import (
+ 	"net/http"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/testutils"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // Banking presentation handlers implemented as server methods
+diff --git a/internal/server/bwa_api_test.go b/internal/server/bwa_api_test.go
+index 1d6bf029..4a221e83 100644
+--- a/internal/server/bwa_api_test.go
++++ b/internal/server/bwa_api_test.go
+@@ -4,12 +4,11 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func TestDATEVBWACalculator_Integration(t *testing.T) {
+diff --git a/internal/server/bwa_renderer.go b/internal/server/bwa_renderer.go
+index 2d330e2b..413eef05 100644
+--- a/internal/server/bwa_renderer.go
++++ b/internal/server/bwa_renderer.go
+@@ -5,11 +5,12 @@ import (
+ 	"context"
+ 	"fmt"
+ 
++	"github.com/larsartmann/go-bilanz/models"
++
+ 	"github.com/larsartmann/bilanzampel/templates/bwa/bank"
+ 	"github.com/larsartmann/bilanzampel/templates/bwa/cashflow"
+ 	"github.com/larsartmann/bilanzampel/templates/bwa/creditreform"
+ 	"github.com/larsartmann/bilanzampel/templates/bwa/monthly"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // TemplBWATemplateRenderer renders BWA HTML templates using templ.
+diff --git a/internal/server/company_handlers.go b/internal/server/company_handlers.go
+index 17e314ac..5750a01c 100644
+--- a/internal/server/company_handlers.go
++++ b/internal/server/company_handlers.go
+@@ -2,10 +2,10 @@ package server
+ 
+ import (
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // createCompanyHandler handles company creation (POST /api/v1/companies).
+diff --git a/internal/server/financial_analysis_handlers.go b/internal/server/financial_analysis_handlers.go
+index f5804cbd..10aa8fa8 100644
+--- a/internal/server/financial_analysis_handlers.go
++++ b/internal/server/financial_analysis_handlers.go
+@@ -6,10 +6,10 @@ import (
+ 	"time"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type AnalysisRequest struct {
+diff --git a/internal/server/financial_analysis_handlers_calculatecomprehensiverat.go b/internal/server/financial_analysis_handlers_calculatecomprehensiverat.go
+index 35b9b744..550dbafe 100644
+--- a/internal/server/financial_analysis_handlers_calculatecomprehensiverat.go
++++ b/internal/server/financial_analysis_handlers_calculatecomprehensiverat.go
+@@ -5,9 +5,8 @@ import (
+ 	"strconv"
+ 	"time"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *Server) calculateComprehensiveRatios(
+diff --git a/internal/server/financial_analysis_handlers_submit.go b/internal/server/financial_analysis_handlers_submit.go
+index 3dfbd709..4913676f 100644
+--- a/internal/server/financial_analysis_handlers_submit.go
++++ b/internal/server/financial_analysis_handlers_submit.go
+@@ -5,11 +5,11 @@ import (
+ 	"time"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/do/v2"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (s *Server) createAnalysisHandler(c *gin.Context) {
+diff --git a/internal/server/financial_analysis_handlers_submit_recalculateratioshandler.go b/internal/server/financial_analysis_handlers_submit_recalculateratioshandler.go
+index e87693cc..717f35b5 100644
+--- a/internal/server/financial_analysis_handlers_submit_recalculateratioshandler.go
++++ b/internal/server/financial_analysis_handlers_submit_recalculateratioshandler.go
+@@ -5,11 +5,11 @@ import (
+ 	"time"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/do/v2"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (s *Server) recalculateRatiosHandler(c *gin.Context) {
+diff --git a/internal/server/handlers.go b/internal/server/handlers.go
+index 490c339e..a5f7fd8b 100644
+--- a/internal/server/handlers.go
++++ b/internal/server/handlers.go
+@@ -4,10 +4,10 @@ import (
+ 	"net/http"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/bilanzampel/templates/pages"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func generateRequestID() string {
+diff --git a/internal/server/htmx_dashboard.go b/internal/server/htmx_dashboard.go
+index be454bef..28bef1f1 100644
+--- a/internal/server/htmx_dashboard.go
++++ b/internal/server/htmx_dashboard.go
+@@ -6,9 +6,8 @@ import (
+ 	"time"
+ 
+ 	"github.com/gin-gonic/gin"
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func respondStoreError(c *gin.Context, message string) {
+diff --git a/internal/server/htmx_forms.go b/internal/server/htmx_forms.go
+index c97b4651..f90e8ef3 100644
+--- a/internal/server/htmx_forms.go
++++ b/internal/server/htmx_forms.go
+@@ -8,9 +8,8 @@ import (
+ 	"time"
+ 
+ 	"github.com/gin-gonic/gin"
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *Server) htmxCalculateLiquidityHandler(c *gin.Context) {
+diff --git a/internal/server/htmx_forms_convertsubmissiontostatem.go b/internal/server/htmx_forms_convertsubmissiontostatem.go
+index 5d1278d4..656d9521 100644
+--- a/internal/server/htmx_forms_convertsubmissiontostatem.go
++++ b/internal/server/htmx_forms_convertsubmissiontostatem.go
+@@ -3,9 +3,8 @@ package server
+ import (
+ 	"time"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *Server) convertSubmissionToStatements(
+diff --git a/internal/server/polish_tax_handlers.go b/internal/server/polish_tax_handlers.go
+index beee64c3..8048d727 100644
+--- a/internal/server/polish_tax_handlers.go
++++ b/internal/server/polish_tax_handlers.go
+@@ -5,14 +5,13 @@ import (
+ 	"strconv"
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/shopspring/decimal"
+ 
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ 	"github.com/larsartmann/bilanzampel/internal/validators"
+ 	"github.com/larsartmann/bilanzampel/templates/pages"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ func getCurrentTimestamp() string {
+diff --git a/internal/server/polish_tax_handlers_getpolishtaxrateshandler.go b/internal/server/polish_tax_handlers_getpolishtaxrateshandler.go
+index 9b38e6b6..4d8e3471 100644
+--- a/internal/server/polish_tax_handlers_getpolishtaxrateshandler.go
++++ b/internal/server/polish_tax_handlers_getpolishtaxrateshandler.go
+@@ -3,13 +3,12 @@ package server
+ import (
+ 	"net/http"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/shopspring/decimal"
+ 
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ 	"github.com/larsartmann/bilanzampel/internal/services/businesscase"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ func (s *Server) getPolishTaxRatesHandler(c *gin.Context) {
+diff --git a/internal/server/ratio_optimization_handlers.go b/internal/server/ratio_optimization_handlers.go
+index 09cd3224..97703149 100644
+--- a/internal/server/ratio_optimization_handlers.go
++++ b/internal/server/ratio_optimization_handlers.go
+@@ -4,11 +4,11 @@ import (
+ 	"net/http"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/bilanzampel/internal/services/ratiooptim"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type RatioOptimizationHandlers struct {
+diff --git a/internal/server/ratio_optimization_handlers_getoptimizationrecommenda.go b/internal/server/ratio_optimization_handlers_getoptimizationrecommenda.go
+index 30441fe9..2b1464d2 100644
+--- a/internal/server/ratio_optimization_handlers_getoptimizationrecommenda.go
++++ b/internal/server/ratio_optimization_handlers_getoptimizationrecommenda.go
+@@ -4,11 +4,11 @@ import (
+ 	"net/http"
+ 
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/bilanzampel/internal/services/ratiooptim"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (h *RatioOptimizationHandlers) GetOptimizationRecommendations(c *gin.Context) {
+diff --git a/internal/server/upload_handlers.go b/internal/server/upload_handlers.go
+index 6c0189c5..a65c5a14 100644
+--- a/internal/server/upload_handlers.go
++++ b/internal/server/upload_handlers.go
+@@ -8,8 +8,9 @@ import (
+ 	"sync"
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/go-bilanz/models"
++
++	"github.com/larsartmann/bilanzampel/core/utils"
+ )
+ 
+ type UploadValidationResult struct {
+diff --git a/internal/server/upload_handlers_parseuploadedfile.go b/internal/server/upload_handlers_parseuploadedfile.go
+index 96e63d8a..d433103c 100644
+--- a/internal/server/upload_handlers_parseuploadedfile.go
++++ b/internal/server/upload_handlers_parseuploadedfile.go
+@@ -9,7 +9,6 @@ import (
+ 	"time"
+ 
+ 	"github.com/gin-gonic/gin"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/larsartmann/go-bilanz/parsers"
+ )
+diff --git a/internal/server/upload_handlers_validateparseddatawitherr.go b/internal/server/upload_handlers_validateparseddatawitherr.go
+index 3b72359f..39390431 100644
+--- a/internal/server/upload_handlers_validateparseddatawitherr.go
++++ b/internal/server/upload_handlers_validateparseddatawitherr.go
+@@ -5,9 +5,8 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *Server) validateParsedDataWithErrorHandling(
+diff --git a/internal/services/balancesheet/balance_sheet_optimization_analysis.go b/internal/services/balancesheet/balance_sheet_optimization_analysis.go
+index 6e8e11d2..a11f4627 100644
+--- a/internal/services/balancesheet/balance_sheet_optimization_analysis.go
++++ b/internal/services/balancesheet/balance_sheet_optimization_analysis.go
+@@ -3,12 +3,12 @@ package balancesheet
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/domain/valueobjects"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func mustTaxRate(rate float64, category, desc string, now time.Time) valueobjects.TaxRate {
+diff --git a/internal/services/balancesheet/balance_sheet_optimization_analysis_identifyoptimizationoppor.go b/internal/services/balancesheet/balance_sheet_optimization_analysis_identifyoptimizationoppor.go
+index cbbda0c6..1e851969 100644
+--- a/internal/services/balancesheet/balance_sheet_optimization_analysis_identifyoptimizationoppor.go
++++ b/internal/services/balancesheet/balance_sheet_optimization_analysis_identifyoptimizationoppor.go
+@@ -3,9 +3,8 @@ package balancesheet
+ import (
+ 	"fmt"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *BalanceSheetOptimizationService) identifyOptimizationOpportunities(
+diff --git a/internal/services/balancesheet/balance_sheet_optimization_planning.go b/internal/services/balancesheet/balance_sheet_optimization_planning.go
+index 1aab7016..e5843fdb 100644
+--- a/internal/services/balancesheet/balance_sheet_optimization_planning.go
++++ b/internal/services/balancesheet/balance_sheet_optimization_planning.go
+@@ -3,9 +3,8 @@ package balancesheet
+ import (
+ 	"time"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *BalanceSheetOptimizationService) createEquityOptimizationPlan(
+diff --git a/internal/services/balancesheet/balance_sheet_optimization_planning_createcreditworthinessstr.go b/internal/services/balancesheet/balance_sheet_optimization_planning_createcreditworthinessstr.go
+index 8efbccab..1b769532 100644
+--- a/internal/services/balancesheet/balance_sheet_optimization_planning_createcreditworthinessstr.go
++++ b/internal/services/balancesheet/balance_sheet_optimization_planning_createcreditworthinessstr.go
+@@ -1,9 +1,8 @@
+ package balancesheet
+ 
+ import (
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *BalanceSheetOptimizationService) createCreditworthinessStrategy(
+diff --git a/internal/services/balancesheet/balance_sheet_optimization_planning_createliquidityoptimizati.go b/internal/services/balancesheet/balance_sheet_optimization_planning_createliquidityoptimizati.go
+index 9fcb1fca..3242b081 100644
+--- a/internal/services/balancesheet/balance_sheet_optimization_planning_createliquidityoptimizati.go
++++ b/internal/services/balancesheet/balance_sheet_optimization_planning_createliquidityoptimizati.go
+@@ -3,10 +3,10 @@ package balancesheet
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (s *BalanceSheetOptimizationService) createLiquidityOptimizationPlan(
+diff --git a/internal/services/balancesheet/balance_sheet_optimization_projections.go b/internal/services/balancesheet/balance_sheet_optimization_projections.go
+index 4c6c4010..50fb3a03 100644
+--- a/internal/services/balancesheet/balance_sheet_optimization_projections.go
++++ b/internal/services/balancesheet/balance_sheet_optimization_projections.go
+@@ -1,11 +1,11 @@
+ package balancesheet
+ 
+ import (
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/lo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func newScenario(
+diff --git a/internal/services/balancesheet/balance_sheet_optimization_service.go b/internal/services/balancesheet/balance_sheet_optimization_service.go
+index 75ad6120..5f011886 100644
+--- a/internal/services/balancesheet/balance_sheet_optimization_service.go
++++ b/internal/services/balancesheet/balance_sheet_optimization_service.go
+@@ -1,12 +1,12 @@
+ package balancesheet
+ 
+ import (
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/internal/services/debt"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // BalanceSheetOptimizationService provides comprehensive balance sheet optimization
+diff --git a/internal/services/banking/banking_presentation_analysis.go b/internal/services/banking/banking_presentation_analysis.go
+index bcadc3eb..5c37b6c6 100644
+--- a/internal/services/banking/banking_presentation_analysis.go
++++ b/internal/services/banking/banking_presentation_analysis.go
+@@ -3,9 +3,8 @@ package banking
+ import (
+ 	"fmt"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func decToFloat(d decimal.Decimal) float64 { return d.InexactFloat64() }
+diff --git a/internal/services/banking/banking_presentation_analysis_generatecreditworthinessa.go b/internal/services/banking/banking_presentation_analysis_generatecreditworthinessa.go
+index 8289e484..79c237c6 100644
+--- a/internal/services/banking/banking_presentation_analysis_generatecreditworthinessa.go
++++ b/internal/services/banking/banking_presentation_analysis_generatecreditworthinessa.go
+@@ -3,9 +3,8 @@ package banking
+ import (
+ 	"fmt"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *BankingPresentationService) GenerateCreditworthinessAnalysis(
+diff --git a/internal/services/banking/banking_presentation_report.go b/internal/services/banking/banking_presentation_report.go
+index 2751d5b6..d43760ba 100644
+--- a/internal/services/banking/banking_presentation_report.go
++++ b/internal/services/banking/banking_presentation_report.go
+@@ -4,13 +4,13 @@ import (
+ 	"fmt"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
++	"github.com/larsartmann/go-bilanz/ratios"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/internal/validators"
+-	"github.com/larsartmann/go-bilanz/models"
+-	"github.com/larsartmann/go-bilanz/ratios"
+ )
+ 
+ func (s *BankingPresentationService) GenerateBankingPresentationReport(
+diff --git a/internal/services/banking/banking_presentation_types.go b/internal/services/banking/banking_presentation_types.go
+index 30c0e496..fd8a3ca7 100644
+--- a/internal/services/banking/banking_presentation_types.go
++++ b/internal/services/banking/banking_presentation_types.go
+@@ -3,9 +3,8 @@ package banking
+ import (
+ 	"time"
+ 
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ type BankingExecutiveSummaryMixin struct {
+diff --git a/internal/services/banking/creditworthiness_analyzer.go b/internal/services/banking/creditworthiness_analyzer.go
+index c260d40c..533a35a1 100644
+--- a/internal/services/banking/creditworthiness_analyzer.go
++++ b/internal/services/banking/creditworthiness_analyzer.go
+@@ -1,9 +1,8 @@
+ package banking
+ 
+ import (
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ type CreditworthinessAnalyzer struct{}
+diff --git a/internal/services/banking/creditworthiness_generator.go b/internal/services/banking/creditworthiness_generator.go
+index 4c7cf0a6..f266e099 100644
+--- a/internal/services/banking/creditworthiness_generator.go
++++ b/internal/services/banking/creditworthiness_generator.go
+@@ -4,11 +4,11 @@ import (
+ 	"fmt"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type CreditworthinessReportGenerator struct {
+diff --git a/internal/services/company/company_service.go b/internal/services/company/company_service.go
+index 3dbd78d6..c467498b 100644
+--- a/internal/services/company/company_service.go
++++ b/internal/services/company/company_service.go
+@@ -6,10 +6,10 @@ import (
+ 	"fmt"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // CompanyService embeds repositories.CompanyRepository to eliminate duplication
+diff --git a/internal/services/company/company_service_searchbyindustry.go b/internal/services/company/company_service_searchbyindustry.go
+index 83697c6f..660eccf8 100644
+--- a/internal/services/company/company_service_searchbyindustry.go
++++ b/internal/services/company/company_service_searchbyindustry.go
+@@ -6,9 +6,8 @@ import (
+ 	"fmt"
+ 	"slices"
+ 
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ func (cs *CompanyServiceImpl) SearchByIndustry(
+diff --git a/internal/services/compliance/legal_compliance_service.go b/internal/services/compliance/legal_compliance_service.go
+index 44efe5e0..971d8636 100644
+--- a/internal/services/compliance/legal_compliance_service.go
++++ b/internal/services/compliance/legal_compliance_service.go
+@@ -5,6 +5,8 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+@@ -14,8 +16,6 @@ import (
+ 	"github.com/larsartmann/bilanzampel/internal/services/ipvaluation"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+ 	"github.com/larsartmann/bilanzampel/internal/services/transferpricing"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type LegalComplianceService struct {
+diff --git a/internal/services/compliance/legal_compliance_service_validatepolishipboxcompli.go b/internal/services/compliance/legal_compliance_service_validatepolishipboxcompli.go
+index 93ae6d98..ec06f4c5 100644
+--- a/internal/services/compliance/legal_compliance_service_validatepolishipboxcompli.go
++++ b/internal/services/compliance/legal_compliance_service_validatepolishipboxcompli.go
+@@ -7,6 +7,7 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/do/v2"
+ 	"github.com/shopspring/decimal"
+ 
+@@ -14,7 +15,6 @@ import (
+ 	"github.com/larsartmann/bilanzampel/infrastructure/compliance"
+ 	"github.com/larsartmann/bilanzampel/internal/services/ipvaluation"
+ 	"github.com/larsartmann/bilanzampel/internal/services/transferpricing"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (lcs *LegalComplianceService) validatePolishIPBoxCompliance(
+diff --git a/internal/services/compliance/polish_ip_box_validator.go b/internal/services/compliance/polish_ip_box_validator.go
+index 260991a3..1275e173 100644
+--- a/internal/services/compliance/polish_ip_box_validator.go
++++ b/internal/services/compliance/polish_ip_box_validator.go
+@@ -6,12 +6,12 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type PolishIPBoxValidatorService interface {
+diff --git a/internal/services/compliance/polish_ip_box_validator_calculateeligibleipincome.go b/internal/services/compliance/polish_ip_box_validator_calculateeligibleipincome.go
+index 3560941c..9359dd95 100644
+--- a/internal/services/compliance/polish_ip_box_validator_calculateeligibleipincome.go
++++ b/internal/services/compliance/polish_ip_box_validator_calculateeligibleipincome.go
+@@ -4,9 +4,8 @@ import (
+ 	"fmt"
+ 	"time"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (v *PolishIPBoxValidator) calculateEligibleIPIncome(
+diff --git a/internal/services/debt/debt_equity_compliance_validator.go b/internal/services/debt/debt_equity_compliance_validator.go
+index f1775776..5cd2f831 100644
+--- a/internal/services/debt/debt_equity_compliance_validator.go
++++ b/internal/services/debt/debt_equity_compliance_validator.go
+@@ -3,11 +3,11 @@ package debt
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type DebtEquityComplianceValidator struct {
+diff --git a/internal/services/debt/debt_equity_conversion_service.go b/internal/services/debt/debt_equity_conversion_service.go
+index ea5008c3..ec79945f 100644
+--- a/internal/services/debt/debt_equity_conversion_service.go
++++ b/internal/services/debt/debt_equity_conversion_service.go
+@@ -4,10 +4,10 @@ import (
+ 	"fmt"
+ 	"math"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type DebtEquityConversionService struct {
+diff --git a/internal/services/debt/debt_equity_conversion_service_test.go b/internal/services/debt/debt_equity_conversion_service_test.go
+index cec645f8..9d9ba279 100644
+--- a/internal/services/debt/debt_equity_conversion_service_test.go
++++ b/internal/services/debt/debt_equity_conversion_service_test.go
+@@ -4,11 +4,10 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func TestDebtEquityConversionService(t *testing.T) {
+diff --git a/internal/services/debt/debt_restructuring_recommendations_service.go b/internal/services/debt/debt_restructuring_recommendations_service.go
+index 0b9de17d..c2da9c8f 100644
+--- a/internal/services/debt/debt_restructuring_recommendations_service.go
++++ b/internal/services/debt/debt_restructuring_recommendations_service.go
+@@ -3,11 +3,11 @@ package debt
+ import (
+ 	"math"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type DebtRestructuringRecommendationsService struct {
+diff --git a/internal/services/debt/debt_restructuring_recommendations_service_identifyconversionopportu.go b/internal/services/debt/debt_restructuring_recommendations_service_identifyconversionopportu.go
+index 7ab1092a..187f5127 100644
+--- a/internal/services/debt/debt_restructuring_recommendations_service_identifyconversionopportu.go
++++ b/internal/services/debt/debt_restructuring_recommendations_service_identifyconversionopportu.go
+@@ -3,8 +3,9 @@ package debt
+ import (
+ 	"math"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/services/shared"
+ 	"github.com/larsartmann/go-bilanz/models"
++
++	"github.com/larsartmann/bilanzampel/internal/services/shared"
+ )
+ 
+ func (s *DebtRestructuringRecommendationsService) identifyConversionOpportunities(
+diff --git a/internal/services/equity/equity_analyzer.go b/internal/services/equity/equity_analyzer.go
+index 66e1d6fa..e0c98ec0 100644
+--- a/internal/services/equity/equity_analyzer.go
++++ b/internal/services/equity/equity_analyzer.go
+@@ -1,12 +1,12 @@
+ package equity
+ 
+ import (
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/domain/valueobjects"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type EquityRatioAnalyzer struct {
+diff --git a/internal/services/equity/equity_analyzer_identifycompetitiveadvant.go b/internal/services/equity/equity_analyzer_identifycompetitiveadvant.go
+index cb288ff3..a1ec1147 100644
+--- a/internal/services/equity/equity_analyzer_identifycompetitiveadvant.go
++++ b/internal/services/equity/equity_analyzer_identifycompetitiveadvant.go
+@@ -1,11 +1,11 @@
+ package equity
+ 
+ import (
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/lo"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func (a *EquityRatioAnalyzer) IdentifyCompetitiveAdvantages(
+diff --git a/internal/services/equity/equity_calculator.go b/internal/services/equity/equity_calculator.go
+index 3e2c4880..59850607 100644
+--- a/internal/services/equity/equity_calculator.go
++++ b/internal/services/equity/equity_calculator.go
+@@ -5,8 +5,9 @@ import (
+ 	"math"
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/domain/valueobjects"
+ 	"github.com/larsartmann/go-bilanz/models"
++
++	"github.com/larsartmann/bilanzampel/domain/valueobjects"
+ )
+ 
+ type EquityRatioCalculator struct {
+diff --git a/internal/services/equity/equity_optimizer.go b/internal/services/equity/equity_optimizer.go
+index 5924c95f..f8e7471e 100644
+--- a/internal/services/equity/equity_optimizer.go
++++ b/internal/services/equity/equity_optimizer.go
+@@ -1,11 +1,11 @@
+ package equity
+ 
+ import (
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/domain/valueobjects"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // EquityRatioOptimizer handles equity ratio optimization with >80% targets
+diff --git a/internal/services/ipvaluation/optimization_service.go b/internal/services/ipvaluation/optimization_service.go
+index da94942b..804cc5e6 100644
+--- a/internal/services/ipvaluation/optimization_service.go
++++ b/internal/services/ipvaluation/optimization_service.go
+@@ -4,11 +4,11 @@ import (
+ 	_ "embed"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type IPValuationOptimizationService struct {
+diff --git a/internal/services/ipvaluation/optimization_service_test.go b/internal/services/ipvaluation/optimization_service_test.go
+index 19b3f52d..d7edb2d8 100644
+--- a/internal/services/ipvaluation/optimization_service_test.go
++++ b/internal/services/ipvaluation/optimization_service_test.go
+@@ -3,11 +3,10 @@ package ipvaluation
+ import (
+ 	"testing"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // createIPAssetValuationList creates a standardized list of IP asset valuations for testing.
+@@ -110,18 +109,18 @@ func getConservativeTestCase(idx int) conservativeValuationTestCase {
+ 
+ func newIPTestFinancials(ipValue, revenue float64) (*models.BalanceSheet, *models.ProfitLossStatement) {
+ 	return &models.BalanceSheet{
+-			Assets: models.Assets{
+-				FixedAssets: models.FixedAssets{
+-					IntangibleAssets: models.IntangibleAssets{
+-						Total: decimal.NewFromFloat(ipValue),
+-					},
++		Assets: models.Assets{
++			FixedAssets: models.FixedAssets{
++				IntangibleAssets: models.IntangibleAssets{
++					Total: decimal.NewFromFloat(ipValue),
+ 				},
+ 			},
+-		}, &models.ProfitLossStatement{
+-			Revenue: models.RevenueSection{
+-				NetSales: decimal.NewFromFloat(revenue),
+-			},
+-		}
++		},
++	}, &models.ProfitLossStatement{
++		Revenue: models.RevenueSection{
++			NetSales: decimal.NewFromFloat(revenue),
++		},
++	}
+ }
+ 
+ func TestIPValuationOptimizationService_EnhancedHiddenReservesStrategies(t *testing.T) {
+diff --git a/internal/services/polishtax/polish_cit_types.go b/internal/services/polishtax/polish_cit_types.go
+index e7940194..c3be69fa 100644
+--- a/internal/services/polishtax/polish_cit_types.go
++++ b/internal/services/polishtax/polish_cit_types.go
+@@ -3,11 +3,11 @@ package polishtax
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/types/polish_tax"
+ 	"github.com/larsartmann/bilanzampel/domain/valueobjects"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type ExpenseClassificationRequest struct {
+diff --git a/internal/services/ratiooptim/ratio_optimization_service.go b/internal/services/ratiooptim/ratio_optimization_service.go
+index d740b69f..ef60b1a0 100644
+--- a/internal/services/ratiooptim/ratio_optimization_service.go
++++ b/internal/services/ratiooptim/ratio_optimization_service.go
+@@ -4,12 +4,12 @@ import (
+ 	"context"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type RatioOptimizationService struct {
+diff --git a/internal/services/ratiooptim/ratio_optimization_service_generateriskmitigationstr.go b/internal/services/ratiooptim/ratio_optimization_service_generateriskmitigationstr.go
+index b11ecf12..cc91939f 100644
+--- a/internal/services/ratiooptim/ratio_optimization_service_generateriskmitigationstr.go
++++ b/internal/services/ratiooptim/ratio_optimization_service_generateriskmitigationstr.go
+@@ -1,11 +1,11 @@
+ package ratiooptim
+ 
+ import (
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func newRiskMitigation(
+diff --git a/internal/services/ratiooptim/ratio_optimization_test.go b/internal/services/ratiooptim/ratio_optimization_test.go
+index 2f83c6e3..22517ca8 100644
+--- a/internal/services/ratiooptim/ratio_optimization_test.go
++++ b/internal/services/ratiooptim/ratio_optimization_test.go
+@@ -5,12 +5,12 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/ratiooptim"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func TestRatioOptimizationService_GenerateComprehensiveReport(t *testing.T) {
+diff --git a/internal/services/reporting/bwa_document_service.go b/internal/services/reporting/bwa_document_service.go
+index 4ced4197..7805d45e 100644
+--- a/internal/services/reporting/bwa_document_service.go
++++ b/internal/services/reporting/bwa_document_service.go
+@@ -7,11 +7,11 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type BWADocumentService struct {
+diff --git a/internal/services/reporting/bwa_document_service_checkpdftools.go b/internal/services/reporting/bwa_document_service_checkpdftools.go
+index f4d5e8a0..7b2f0580 100644
+--- a/internal/services/reporting/bwa_document_service_checkpdftools.go
++++ b/internal/services/reporting/bwa_document_service_checkpdftools.go
+@@ -11,9 +11,8 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	"github.com/samber/mo"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
+ )
+ 
+ func (pg *PDFGenerator) CheckPDFTools() mo.Result[map[string]bool] {
+diff --git a/internal/services/reporting/bwa_document_service_performgeneration.go b/internal/services/reporting/bwa_document_service_performgeneration.go
+index da7e0553..31d40b2c 100644
+--- a/internal/services/reporting/bwa_document_service_performgeneration.go
++++ b/internal/services/reporting/bwa_document_service_performgeneration.go
+@@ -11,9 +11,8 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *BWADocumentService) performGeneration(request *BWAGenerationRequest) {
+diff --git a/internal/services/reporting/bwa_generator.go b/internal/services/reporting/bwa_generator.go
+index 02467f07..5b02a1eb 100644
+--- a/internal/services/reporting/bwa_generator.go
++++ b/internal/services/reporting/bwa_generator.go
+@@ -6,14 +6,14 @@ import (
+ 	"fmt"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+ 	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // BWAGeneratorService handles BWA report generation with Polish tax integration.
+diff --git a/internal/services/reporting/bwa_generator_data.go b/internal/services/reporting/bwa_generator_data.go
+index 772fa13a..89776c91 100644
+--- a/internal/services/reporting/bwa_generator_data.go
++++ b/internal/services/reporting/bwa_generator_data.go
+@@ -3,9 +3,8 @@ package reporting
+ import (
+ 	"fmt"
+ 
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *BWAGeneratorService) generateRevenueData(
+diff --git a/internal/services/reporting/bwa_generator_metrics.go b/internal/services/reporting/bwa_generator_metrics.go
+index 857617fa..79032ca2 100644
+--- a/internal/services/reporting/bwa_generator_metrics.go
++++ b/internal/services/reporting/bwa_generator_metrics.go
+@@ -1,9 +1,8 @@
+ package reporting
+ 
+ import (
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *BWAGeneratorService) getRatingClass(score int) string {
+diff --git a/internal/services/reporting/bwa_generator_rating.go b/internal/services/reporting/bwa_generator_rating.go
+index 6dda143b..e5839256 100644
+--- a/internal/services/reporting/bwa_generator_rating.go
++++ b/internal/services/reporting/bwa_generator_rating.go
+@@ -1,9 +1,8 @@
+ package reporting
+ 
+ import (
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *BWAGeneratorService) generateCreditreformRating(
+diff --git a/internal/services/reporting/bwa_generator_tax.go b/internal/services/reporting/bwa_generator_tax.go
+index 2a021940..2ce33408 100644
+--- a/internal/services/reporting/bwa_generator_tax.go
++++ b/internal/services/reporting/bwa_generator_tax.go
+@@ -3,11 +3,10 @@ package reporting
+ import (
+ 	"fmt"
+ 
+-	"github.com/samber/mo"
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz"
+ 	"github.com/larsartmann/go-bilanz/models"
++	"github.com/samber/mo"
++	"github.com/shopspring/decimal"
+ )
+ 
+ func (s *BWAGeneratorService) generatePolishTaxData(
+diff --git a/internal/services/reporting/bwa_service.go b/internal/services/reporting/bwa_service.go
+index f586381d..305b1c3a 100644
+--- a/internal/services/reporting/bwa_service.go
++++ b/internal/services/reporting/bwa_service.go
+@@ -6,13 +6,13 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/gobl"
+ 	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ // Note: Type declarations are in bwa_document_service.go to avoid conflicts
+diff --git a/internal/services/transaction/banksync_integration_test.go b/internal/services/transaction/banksync_integration_test.go
+index 26ab7a01..0b63e301 100644
+--- a/internal/services/transaction/banksync_integration_test.go
++++ b/internal/services/transaction/banksync_integration_test.go
+@@ -68,7 +68,11 @@ func skipIfUnreachable(t *testing.T, baseURL string, err error) {
+ 	t.Helper()
+ 
+ 	if errors.Is(err, ErrBankSyncUnavailable) {
+-		t.Skipf("bank-sync daemon unreachable at %s (start it with scripts/test-integration-banksync.sh): %v", baseURL, err)
++		t.Skipf(
++			"bank-sync daemon unreachable at %s (start it with scripts/test-integration-banksync.sh): %v",
++			baseURL,
++			err,
++		)
+ 	}
+ }
+ 
+diff --git a/internal/services/transaction/transaction_data_processor.go b/internal/services/transaction/transaction_data_processor.go
+index 4356479d..d95b7ef8 100644
+--- a/internal/services/transaction/transaction_data_processor.go
++++ b/internal/services/transaction/transaction_data_processor.go
+@@ -6,9 +6,8 @@ import (
+ 	"strings"
+ 
+ 	"charm.land/log/v2"
+-	"github.com/shopspring/decimal"
+-
+ 	"github.com/larsartmann/go-bilanz"
++	"github.com/shopspring/decimal"
+ )
+ 
+ // TransactionDataProcessorImpl implements the TransactionDataProcessor interface
+diff --git a/internal/services/transaction/transaction_data_processor_test.go b/internal/services/transaction/transaction_data_processor_test.go
+index 2cb1fa06..2b6e43ca 100644
+--- a/internal/services/transaction/transaction_data_processor_test.go
++++ b/internal/services/transaction/transaction_data_processor_test.go
+@@ -7,11 +7,10 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ var testBaseDate = time.Date(2024, 1, 15, 0, 0, 0, 0, time.UTC)
+diff --git a/internal/services/transferpricing/types.go b/internal/services/transferpricing/types.go
+index 92b77f61..4641b585 100644
+--- a/internal/services/transferpricing/types.go
++++ b/internal/services/transferpricing/types.go
+@@ -3,10 +3,10 @@ package transferpricing
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ type TransferPricingValidationRequest struct {
+diff --git a/internal/services/treasury/receivables_aging_optimizer.go b/internal/services/treasury/receivables_aging_optimizer.go
+index d446442f..ef3d622b 100644
+--- a/internal/services/treasury/receivables_aging_optimizer.go
++++ b/internal/services/treasury/receivables_aging_optimizer.go
+@@ -4,10 +4,10 @@ import (
+ 	"fmt"
+ 	"math"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type ReceivablesAgingOptimizer struct {
+diff --git a/internal/services/treasury/receivables_optimization_service.go b/internal/services/treasury/receivables_optimization_service.go
+index 09322f9b..735a61ec 100644
+--- a/internal/services/treasury/receivables_optimization_service.go
++++ b/internal/services/treasury/receivables_optimization_service.go
+@@ -1,11 +1,11 @@
+ package treasury
+ 
+ import (
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type ReceivablesOptimizationService struct {
+diff --git a/internal/services/treasury/receivables_optimization_service_generateoptimizationstrat.go b/internal/services/treasury/receivables_optimization_service_generateoptimizationstrat.go
+index c64f996f..188ef1b2 100644
+--- a/internal/services/treasury/receivables_optimization_service_generateoptimizationstrat.go
++++ b/internal/services/treasury/receivables_optimization_service_generateoptimizationstrat.go
+@@ -4,8 +4,9 @@ import (
+ 	"fmt"
+ 	"math"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/services/shared"
+ 	"github.com/larsartmann/go-bilanz/models"
++
++	"github.com/larsartmann/bilanzampel/internal/services/shared"
+ )
+ 
+ func (s *ReceivablesOptimizationService) generateOptimizationStrategies(
+diff --git a/internal/services/treasury/receivables_optimization_service_generateoptimizationtimel.go b/internal/services/treasury/receivables_optimization_service_generateoptimizationtimel.go
+index ae5341e0..7a6675f5 100644
+--- a/internal/services/treasury/receivables_optimization_service_generateoptimizationtimel.go
++++ b/internal/services/treasury/receivables_optimization_service_generateoptimizationtimel.go
+@@ -3,8 +3,9 @@ package treasury
+ import (
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/services/shared"
+ 	"github.com/larsartmann/go-bilanz/models"
++
++	"github.com/larsartmann/bilanzampel/internal/services/shared"
+ )
+ 
+ func (s *ReceivablesOptimizationService) generateOptimizationTimeline(
+diff --git a/internal/testutils/benchmark_helpers.go b/internal/testutils/benchmark_helpers.go
+index ea19c2d7..ccafc72d 100644
+--- a/internal/testutils/benchmark_helpers.go
++++ b/internal/testutils/benchmark_helpers.go
+@@ -4,9 +4,8 @@ package testutils
+ import (
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/require"
+-
+ 	"github.com/larsartmann/go-bilanz/testkit"
++	"github.com/stretchr/testify/require"
+ )
+ 
+ // BenchmarkTestCase represents a generic benchmark test case.
+diff --git a/internal/testutils/bwa_test_helpers.go b/internal/testutils/bwa_test_helpers.go
+index 970a66d2..1034edc5 100644
+--- a/internal/testutils/bwa_test_helpers.go
++++ b/internal/testutils/bwa_test_helpers.go
+@@ -4,13 +4,13 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/internal/services/reporting"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // BWATestHelper provides utilities for BWA-related testing.
+diff --git a/internal/testutils/calculation_test_helpers.go b/internal/testutils/calculation_test_helpers.go
+index d84186ef..d50fabb6 100644
+--- a/internal/testutils/calculation_test_helpers.go
++++ b/internal/testutils/calculation_test_helpers.go
+@@ -7,14 +7,14 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+ 	apperrors "github.com/larsartmann/bilanzampel/core/errors"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func profitabilityData(name string, bg, bs, ju, fkz, umsatz, mat, gl float64) *ProfitabilityTestBuilder {
+diff --git a/internal/testutils/functional_polish_tax_helpers.go b/internal/testutils/functional_polish_tax_helpers.go
+index fc5a44ac..3989b454 100644
+--- a/internal/testutils/functional_polish_tax_helpers.go
++++ b/internal/testutils/functional_polish_tax_helpers.go
+@@ -6,11 +6,10 @@ import (
+ 	"slices"
+ 	"testing"
+ 
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/samber/lo"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+-
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ // PolishTaxFunctionalTester provides functional testing for Polish tax bilanz.
+diff --git a/internal/testutils/functional_profitability_helpers.go b/internal/testutils/functional_profitability_helpers.go
+index 904a9b2a..d686f704 100644
+--- a/internal/testutils/functional_profitability_helpers.go
++++ b/internal/testutils/functional_profitability_helpers.go
+@@ -6,10 +6,9 @@ import (
+ 	"slices"
+ 	"testing"
+ 
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/samber/lo"
+ 	"github.com/samber/mo"
+-
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ // ProfitabilityFunctionalTester provides functional testing for profitability bilanz.
+diff --git a/internal/testutils/polish_tax_example_test.go b/internal/testutils/polish_tax_example_test.go
+index 2532b343..5b03b908 100644
+--- a/internal/testutils/polish_tax_example_test.go
++++ b/internal/testutils/polish_tax_example_test.go
+@@ -3,10 +3,10 @@ package testutils
+ import (
+ 	"testing"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
++	"github.com/larsartmann/go-bilanz"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+-	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ )
+ 
+ func TestPolishTaxCalculation_IPBox_Refactored(t *testing.T) {
+diff --git a/internal/testutils/test_factories.go b/internal/testutils/test_factories.go
+index 81a9b815..e386d9a0 100644
+--- a/internal/testutils/test_factories.go
++++ b/internal/testutils/test_factories.go
+@@ -6,6 +6,7 @@ import (
+ 	"fmt"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+@@ -17,7 +18,6 @@ import (
+ 	"github.com/larsartmann/bilanzampel/infrastructure"
+ 	"github.com/larsartmann/bilanzampel/internal/services/company"
+ 	"github.com/larsartmann/bilanzampel/internal/services/polishtax"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ var errMockNotFound = errors.New("mock: not found")
+diff --git a/internal/validators/balance_sheet.go b/internal/validators/balance_sheet.go
+index 5131eb60..ad394cd8 100644
+--- a/internal/validators/balance_sheet.go
++++ b/internal/validators/balance_sheet.go
+@@ -3,12 +3,12 @@ package validators
+ import (
+ 	"fmt"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/lo"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ type validationEntry struct {
+diff --git a/internal/validators/balance_sheet_validatehgbstructuralrequ.go b/internal/validators/balance_sheet_validatehgbstructuralrequ.go
+index 9dca0556..d7e566d4 100644
+--- a/internal/validators/balance_sheet_validatehgbstructuralrequ.go
++++ b/internal/validators/balance_sheet_validatehgbstructuralrequ.go
+@@ -1,10 +1,10 @@
+ package validators
+ 
+ import (
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/errors"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func validateHGBStructuralRequirements(_ *models.BalanceSheet) mo.Result[bool] {
+diff --git a/internal/validators/company_validator.go b/internal/validators/company_validator.go
+index da6295bb..3f0ae4ab 100644
+--- a/internal/validators/company_validator.go
++++ b/internal/validators/company_validator.go
+@@ -6,7 +6,6 @@ import (
+ 	"fmt"
+ 
+ 	"github.com/invopop/validation"
+-
+ 	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+diff --git a/internal/validators/polish_tax_validator.go b/internal/validators/polish_tax_validator.go
+index 1a5b00b4..d67aa801 100644
+--- a/internal/validators/polish_tax_validator.go
++++ b/internal/validators/polish_tax_validator.go
+@@ -1,10 +1,10 @@
+ package validators
+ 
+ import (
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ const (
+diff --git a/templates/components/ratio_items_test.go b/templates/components/ratio_items_test.go
+index 314142d5..cddfb502 100644
+--- a/templates/components/ratio_items_test.go
++++ b/templates/components/ratio_items_test.go
+@@ -4,10 +4,9 @@ package components
+ import (
+ 	"testing"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func TestGetDebtServiceRatioItems(t *testing.T) {
+diff --git a/test/balance_sheet_repository_integration_test.go b/test/balance_sheet_repository_integration_test.go
+index c0c1535a..97aff89a 100644
+--- a/test/balance_sheet_repository_integration_test.go
++++ b/test/balance_sheet_repository_integration_test.go
+@@ -8,6 +8,7 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz/models"
+ 	_ "github.com/mattn/go-sqlite3"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+@@ -16,7 +17,6 @@ import (
+ 	"github.com/larsartmann/bilanzampel/core/utils"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/repositories"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // TestBalanceSheetRepositoryCRUD tests the complete CRUD flow for BalanceSheetRepository.
+diff --git a/test/e2e/e2e_comprehensive_integration_suite.go b/test/e2e/e2e_comprehensive_integration_suite.go
+index 07f42e3a..62918030 100644
+--- a/test/e2e/e2e_comprehensive_integration_suite.go
++++ b/test/e2e/e2e_comprehensive_integration_suite.go
+@@ -10,16 +10,15 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ )
+ 
+ // E2EIntegrationSuite runs comprehensive end-to-end integration tests.
+diff --git a/test/e2e/e2e_working_flow_test.go b/test/e2e/e2e_working_flow_test.go
+index 85709489..7672b3e3 100644
+--- a/test/e2e/e2e_working_flow_test.go
++++ b/test/e2e/e2e_working_flow_test.go
+@@ -10,11 +10,11 @@ import (
+ 	"time"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ // E2EWorkingFlowTest demonstrates the complete working flow using only functional components.
+diff --git a/test/fixtures/builders.go b/test/fixtures/builders.go
+index 522fd546..2386be92 100644
+--- a/test/fixtures/builders.go
++++ b/test/fixtures/builders.go
+@@ -8,10 +8,9 @@ package fixtures
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+-
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ func d(v float64) decimal.Decimal {
+diff --git a/test/fixtures/bwa_helpers.go b/test/fixtures/bwa_helpers.go
+index 49eb97c4..6e363cb4 100644
+--- a/test/fixtures/bwa_helpers.go
++++ b/test/fixtures/bwa_helpers.go
+@@ -4,13 +4,13 @@ import (
+ 	"fmt"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+ 	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // CreateBWAPolishTaxData converts PolishTaxResult to BWAPolishTaxData using unified conversion API.
+diff --git a/test/fixtures/test_data.go b/test/fixtures/test_data.go
+index 1100a5d6..15666e15 100644
+--- a/test/fixtures/test_data.go
++++ b/test/fixtures/test_data.go
+@@ -3,10 +3,10 @@ package fixtures
+ import (
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/domain/valueobjects"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // TestCompanyParams holds parameters for creating test companies.
+diff --git a/test/helpers/bdd_helpers.go b/test/helpers/bdd_helpers.go
+index 1ebedea2..49614ca5 100644
+--- a/test/helpers/bdd_helpers.go
++++ b/test/helpers/bdd_helpers.go
+@@ -9,13 +9,13 @@ import (
+ 	"net/http/httptest"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ 	"github.com/shopspring/decimal"
+ 
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // =============================================================================
+diff --git a/test/helpers/fixtures.go b/test/helpers/fixtures.go
+index 0801e1ba..692b6bc5 100644
+--- a/test/helpers/fixtures.go
++++ b/test/helpers/fixtures.go
+@@ -10,6 +10,7 @@ import (
+ 
+ 	"charm.land/log/v2"
+ 	"github.com/gin-gonic/gin"
++	"github.com/larsartmann/go-bilanz/models"
+ 	. "github.com/onsi/ginkgo/v2"
+ 	"github.com/samber/mo"
+ 	"github.com/shopspring/decimal"
+@@ -19,7 +20,6 @@ import (
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/bilanzampel/internal/di"
+ 	"github.com/larsartmann/bilanzampel/internal/server"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // TestFixtures provides standardized test data fixtures.
+diff --git a/test/integration/cross_border_reconciliation_test.go b/test/integration/cross_border_reconciliation_test.go
+index d7ac99ab..d54f58d8 100644
+--- a/test/integration/cross_border_reconciliation_test.go
++++ b/test/integration/cross_border_reconciliation_test.go
+@@ -4,14 +4,13 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+-	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ )
+ 
+ // Task 016: Test cross-border tax reconciliation between German HGB and Polish regulations.
+diff --git a/test/integration/foundation_suite.go b/test/integration/foundation_suite.go
+index 7f9f10c0..e8d2ff5a 100644
+--- a/test/integration/foundation_suite.go
++++ b/test/integration/foundation_suite.go
+@@ -11,6 +11,7 @@ import (
+ 	"testing"
+ 
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+@@ -18,7 +19,6 @@ import (
+ 	"github.com/larsartmann/bilanzampel/infrastructure/db"
+ 	"github.com/larsartmann/bilanzampel/internal/di"
+ 	"github.com/larsartmann/bilanzampel/internal/server"
+-	"github.com/larsartmann/go-bilanz"
+ )
+ 
+ // FoundationTestSuite contains all foundation validation tests.
+diff --git a/test/integration/hgb_compliance_integration_test.go b/test/integration/hgb_compliance_integration_test.go
+index 182590e2..1df4d7cc 100644
+--- a/test/integration/hgb_compliance_integration_test.go
++++ b/test/integration/hgb_compliance_integration_test.go
+@@ -5,15 +5,14 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ 	"github.com/larsartmann/bilanzampel/test/fixtures"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // M064: HGB compliance integration tests.
+diff --git a/test/integration/performance_test.go b/test/integration/performance_test.go
+index 98d5e8a6..bc39dca0 100644
+--- a/test/integration/performance_test.go
++++ b/test/integration/performance_test.go
+@@ -10,15 +10,14 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ )
+ 
+ // M065: Performance tests for tax calculations
+diff --git a/test/integration/polish_ip_box_legal_compliance_test.go b/test/integration/polish_ip_box_legal_compliance_test.go
+index 5cdd05e7..6d7e1302 100644
+--- a/test/integration/polish_ip_box_legal_compliance_test.go
++++ b/test/integration/polish_ip_box_legal_compliance_test.go
+@@ -10,20 +10,19 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-
+ 	"charm.land/log/v2"
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+ 	"github.com/larsartmann/bilanzampel/infrastructure/compliance"
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ 	"github.com/larsartmann/bilanzampel/internal/services/compliance"
+ 	"github.com/larsartmann/bilanzampel/internal/services/shared"
+ 	"github.com/larsartmann/bilanzampel/internal/services/transferpricing"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // TestPolishIPBoxLegalComplianceIntegration tests the complete legal compliance flow
+diff --git a/test/integration/polish_tax_validation_test.go b/test/integration/polish_tax_validation_test.go
+index 94c533d3..e8eea92b 100644
+--- a/test/integration/polish_tax_validation_test.go
++++ b/test/integration/polish_tax_validation_test.go
+@@ -3,14 +3,13 @@ package integration
+ import (
+ 	"testing"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+-	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ )
+ 
+ // TestFinalPolishTaxEngineValidation provides comprehensive validation of the Polish tax engine implementation.
+diff --git a/test/integration/real_company_bwa_test.go b/test/integration/real_company_bwa_test.go
+index 86fa9291..934c9187 100644
+--- a/test/integration/real_company_bwa_test.go
++++ b/test/integration/real_company_bwa_test.go
+@@ -4,13 +4,13 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/go-bilanz/models"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/test/fixtures"
+-	"github.com/larsartmann/go-bilanz"
+-	"github.com/larsartmann/go-bilanz/models"
+ )
+ 
+ // decEqual compares values with decimal-aware equality. When both values are
+diff --git a/test/integration/tax_scenarios_test.go b/test/integration/tax_scenarios_test.go
+index 1e3c71f7..49f7d474 100644
+--- a/test/integration/tax_scenarios_test.go
++++ b/test/integration/tax_scenarios_test.go
+@@ -3,14 +3,13 @@ package integration
+ import (
+ 	"testing"
+ 
+-	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+-
++	"github.com/larsartmann/go-bilanz"
+ 	"github.com/shopspring/decimal"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/larsartmann/bilanzampel/core/config"
+-	"github.com/larsartmann/go-bilanz"
++	"github.com/larsartmann/bilanzampel/internal/bilanzadapter"
+ )
+ 
+ // TestPolishTaxScenarios validates multiple tax scenarios for Polish IP Box implementation.

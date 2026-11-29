@@ -1,0 +1,134 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 979ce81..dc0d030 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -17,13 +17,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+diff --git a/di/healthcheck_test.go b/di/healthcheck_test.go
+index d9db638..61101d9 100644
+--- a/di/healthcheck_test.go
++++ b/di/healthcheck_test.go
+@@ -58,7 +58,9 @@ func findResultByFieldName(results []HealthCheckResult, fieldName string) Health
+ 		}
+ 	}
+ 
+-	return HealthCheckResult{FieldName: fieldName + " (not found)"} //nolint:exhaustruct // sentinel: zero Healthy, zero ServiceName
++	return HealthCheckResult{
++		FieldName: fieldName + " (not found)",
++	} //nolint:exhaustruct // sentinel: zero Healthy, zero ServiceName
+ }
+ 
+ func TestHealthCheckTypedValidation_InvalidInt(t *testing.T) {
+@@ -76,7 +78,8 @@ func TestHealthCheckTypedValidation_InvalidInt(t *testing.T) {
+ 	results := HealthCheckConfigServices(injector, meta)
+ 
+ 	port := findResultByFieldName(results, "Port")
+-	g.Expect(port.Healthy).To(BeFalse(), "PORT=abc resolves as a string but crashes at InvokeConfig[int]; the doctor must catch it")
++	g.Expect(port.Healthy).
++		To(BeFalse(), "PORT=abc resolves as a string but crashes at InvokeConfig[int]; the doctor must catch it")
+ 	g.Expect(port.Error).To(HaveOccurred())
+ 	g.Expect(port.Error.Error()).To(ContainSubstring("abc"))
+ }
+diff --git a/di/json_roundtrip_test.go b/di/json_roundtrip_test.go
+index 0a1b35f..a33c5a7 100644
+--- a/di/json_roundtrip_test.go
++++ b/di/json_roundtrip_test.go
+@@ -154,7 +154,11 @@ func TestHealthCheckResultJSON_AllReachableErrorTypes(t *testing.T) {
+ 		Type:      reflect.TypeFor[string](),
+ 	})
+ 
+-	strconvErr := fmt.Errorf("converting %q to int: %w", "abc", errors.New("invalid syntax")) //nolint:err113 // test fixture
++	strconvErr := fmt.Errorf(
++		"converting %q to int: %w",
++		"abc",
++		errors.New("invalid syntax"),
++	) //nolint:err113 // test fixture
+ 
+ 	cases := []struct {
+ 		name        string
+@@ -169,17 +173,27 @@ func TestHealthCheckResultJSON_AllReachableErrorTypes(t *testing.T) {
+ 			wantHealthy: true,
+ 		},
+ 		{
+-			name:        "missing required",
+-			result:      HealthCheckResult{ServiceName: "config.secret", FieldName: "Secret", Failure: FailureMissing, Error: missingErr},
++			name: "missing required",
++			result: HealthCheckResult{
++				ServiceName: "config.secret",
++				FieldName:   "Secret",
++				Failure:     FailureMissing,
++				Error:       missingErr,
++			},
+ 			wantFailure: FailureMissing,
+ 			wantErrText: "required config not found",
+ 		},
+ 		{
+ 			name: "typed conversion failure",
+ 			result: HealthCheckResult{
+-				ServiceName: "config.port", FieldName: "Port",
+-				Failure: FailureInvalid,
+-				Error:   newTypedCheckError(metadata.FieldMetadata{FlagName: "port", Type: reflect.TypeFor[int]()}, "abc", strconvErr),
++				ServiceName: "config.port",
++				FieldName:   "Port",
++				Failure:     FailureInvalid,
++				Error: newTypedCheckError(
++					metadata.FieldMetadata{FlagName: "port", Type: reflect.TypeFor[int]()},
++					"abc",
++					strconvErr,
++				),
+ 			},
+ 			wantFailure: FailureInvalid,
+ 			wantErrText: "not a valid int",
+@@ -191,21 +205,35 @@ func TestHealthCheckResultJSON_AllReachableErrorTypes(t *testing.T) {
+ 				Failure: FailureUnsupported,
+ 				Error: newTypedCheckError(
+ 					metadata.FieldMetadata{FlagName: "weird", Type: reflect.TypeFor[time.Time]()},
+-					"x", fmt.Errorf("%w: field type time.Time has no conversion strategy", conversion.ErrUnsupportedConversion),
++					"x",
++					fmt.Errorf(
++						"%w: field type time.Time has no conversion strategy",
++						conversion.ErrUnsupportedConversion,
++					),
+ 				),
+ 			},
+ 			wantFailure: FailureUnsupported,
+ 			wantErrText: "unsupported type conversion",
+ 		},
+ 		{
+-			name:        "plain resolver error",
+-			result:      HealthCheckResult{ServiceName: "config.x", FieldName: "X", Failure: FailureError, Error: errors.New("resolver exploded")}, //nolint:err113 // test fixture
++			name: "plain resolver error",
++			result: HealthCheckResult{
++				ServiceName: "config.x",
++				FieldName:   "X",
++				Failure:     FailureError,
++				Error:       errors.New("resolver exploded"),
++			}, //nolint:err113 // test fixture
+ 			wantFailure: FailureError,
+ 			wantErrText: "resolver exploded",
+ 		},
+ 		{
+-			name:        "wrapped resolver error",
+-			result:      HealthCheckResult{ServiceName: "config.x", FieldName: "X", Failure: FailureError, Error: fmt.Errorf("config x: %w", errors.New("boom"))}, //nolint:err113 // test fixture
++			name: "wrapped resolver error",
++			result: HealthCheckResult{
++				ServiceName: "config.x",
++				FieldName:   "X",
++				Failure:     FailureError,
++				Error:       fmt.Errorf("config x: %w", errors.New("boom")),
++			}, //nolint:err113 // test fixture
+ 			wantFailure: FailureError,
+ 			wantErrText: "config x: boom",
+ 		},

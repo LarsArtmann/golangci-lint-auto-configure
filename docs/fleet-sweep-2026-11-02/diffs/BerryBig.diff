@@ -1,0 +1,27 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index f42ebe4..ef7317e 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -16,13 +16,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -137,7 +135,7 @@ linters:
+             - desc: shared/ is the lowest layer and must never import a domain; domain test fixtures belong beside their domain (see pkg/domains/berrypretty/berryprettytest)
+               pkg: github.com/larsartmann/berrybig/pkg/domains
+           files:
+-            - "**/pkg/shared/**"
++            - '**/pkg/shared/**'
+     errcheck:
+       exclude-functions:
+         - (*os.File).Close

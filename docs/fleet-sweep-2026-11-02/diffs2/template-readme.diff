@@ -1,0 +1,99 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index fe88ac2c..4eaef077 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -17,13 +17,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -139,7 +137,7 @@ linters:
+             - desc: badges may only import core, config and validation
+               pkg: github.com/LarsArtmann/template-readme/trends
+           files:
+-            - "**/badges/**"
++            - '**/badges/**'
+         cli-top:
+           deny:
+             - desc: cli may not import observability directly
+@@ -147,7 +145,7 @@ linters:
+             - desc: testutil is test-only
+               pkg: github.com/LarsArtmann/template-readme/testutil
+           files:
+-            - "**/cli/**"
++            - '**/cli/**'
+         config-layer:
+           deny:
+             - desc: config may only import core and observability
+@@ -163,7 +161,7 @@ linters:
+             - desc: config may only import core and observability
+               pkg: github.com/LarsArtmann/template-readme/validation
+           files:
+-            - "**/config/**"
++            - '**/config/**'
+         core-foundation:
+           deny:
+             - desc: core is the foundation and must not import sibling modules
+@@ -183,7 +181,7 @@ linters:
+             - desc: core is the foundation and must not import sibling modules
+               pkg: github.com/LarsArtmann/template-readme/validation
+           files:
+-            - "**/core/**"
++            - '**/core/**'
+         generator-layer:
+           deny:
+             - desc: generator sits below cli in the layering
+@@ -193,7 +191,7 @@ linters:
+             - desc: testutil is test-only
+               pkg: github.com/LarsArtmann/template-readme/testutil
+           files:
+-            - "**/generator/**"
++            - '**/generator/**'
+         observability-telemetry:
+           deny:
+             - desc: observability may only import core
+@@ -211,7 +209,7 @@ linters:
+             - desc: observability may only import core
+               pkg: github.com/LarsArtmann/template-readme/validation
+           files:
+-            - "**/observability/**"
++            - '**/observability/**'
+         trends-layer:
+           deny:
+             - desc: trends may only import core
+@@ -229,7 +227,7 @@ linters:
+             - desc: trends may only import core
+               pkg: github.com/LarsArtmann/template-readme/validation
+           files:
+-            - "**/trends/**"
++            - '**/trends/**'
+         validation-layer:
+           deny:
+             - desc: validation may only import core and config
+@@ -245,7 +243,7 @@ linters:
+             - desc: validation may only import core and config
+               pkg: github.com/LarsArtmann/template-readme/trends
+           files:
+-            - "**/validation/**"
++            - '**/validation/**'
+     exhaustruct_v5:
+       ignore-patterns:
+         - os/exec.Cmd
+@@ -368,7 +366,7 @@ linters:
+         linters:
+           - unused
+       - path: testutil/(bdd_helpers|ginkgo)\.go$
+-        text: "ST1001: should not use dot imports"
++        text: 'ST1001: should not use dot imports'
+         linters:
+           - staticcheck
+       - path: testutil/.+\.go$

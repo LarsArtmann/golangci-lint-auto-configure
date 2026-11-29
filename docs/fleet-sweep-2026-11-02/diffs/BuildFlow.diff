@@ -1,0 +1,35 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 9c5902292..8d5204d0b 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -17,13 +17,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -181,13 +179,13 @@ linters:
+           pattern: log\.Fatal
+         - msg: "\U0001F6A8 BANNED: log.Panic is equivalent to panic(). Use structured error returns instead"
+           pattern: log\.Panic
+-        - msg: "BANNED: .Tool() is dead after Provider interface deletion. Constructors return *domain.Tool directly"
++        - msg: 'BANNED: .Tool() is dead after Provider interface deletion. Constructors return *domain.Tool directly'
+           pattern: \.Tool\(\)
+         - msg: "\U0001F6A8 BANNED: os.Chdir mutates process-global CWD — breaks parallel tests. Use runner.WithWorkingDir(ctx, dir) instead (gotcha #33)"
+           pattern: os\.Chdir
+-        - msg: "BANNED: bare slog.Info splits the Info idiom. Use the logger facade (logger.Infof); allowlisted sites carry //nolint:forbidigo with a reason (L4, 2026-10-03)"
++        - msg: 'BANNED: bare slog.Info splits the Info idiom. Use the logger facade (logger.Infof); allowlisted sites carry //nolint:forbidigo with a reason (L4, 2026-10-03)'
+           pattern: slog\.Info
+-        - msg: "BANNED: Use errgroup.Group for bounded concurrency instead of sync.WaitGroup (Prevents goroutine leaks + error propagation)"
++        - msg: 'BANNED: Use errgroup.Group for bounded concurrency instead of sync.WaitGroup (Prevents goroutine leaks + error propagation)'
+           pattern: sync\.WaitGroup
+     funlen:
+       ignore-comments: false

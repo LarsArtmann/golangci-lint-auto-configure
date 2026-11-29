@@ -1,0 +1,535 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index cd63ed1f..3a73e5c9 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -1,7 +1,7 @@
+ version: "2"
+ run:
+   timeout: 5m
+-  go: 1.26.7
++  go: "1.27"
+   build-tags:
+     - goexperiment.arenas
+     - goexperiment.goroutineleakprofile
+@@ -17,13 +17,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -40,7 +38,7 @@ linters:
+     - errname
+     - errorlint
+     - exhaustive
+-    - exhaustruct
++    - exhaustruct_v5
+     - exptostd
+     - fatcontext
+     - forbidigo
+@@ -146,8 +144,8 @@ linters:
+         - fmt.Println
+         - (*strings.Builder).WriteString
+         - (*bytes.Buffer).WriteString
+-    exhaustruct:
+-      exclude:
++    exhaustruct_v5:
++      ignore-patterns:
+         - os/exec.Cmd
+         - github.com/larsartmann/kernovia/pkg/types.Status
+         - github.com/larsartmann/kernovia/pkg/types.HealthStatus
+@@ -224,6 +222,8 @@ linters:
+     ginkgolinter:
+       forbid-focus-container: true
+       forbid-spec-pollution: true
++    gocognit:
++      min-complexity: 25
+     goconst:
+       ignore-tests: true
+       min-len: 4
+@@ -231,6 +231,8 @@ linters:
+     gocritic:
+       disabled-checks:
+         - ifElseChain
++    gocyclo:
++      min-complexity: 20
+     gomoddirectives:
+       replace-local: true
+     gosec:
+@@ -254,12 +256,25 @@ linters:
+         - "1"
+         - "2"
+         - "100"
++    nestif:
++      min-complexity: 6
+     revive:
+       rules:
+         - disabled: true
+           name: exported
+         - disabled: true
+           name: package-comments
++    tagalign:
++      align: false
++      order:
++        - binding
++        - json
++        - yaml
++        - xml
++        - toml
++        - validate
++        - mapstructure
++      sort: true
+     testifylint:
+       disable:
+         - go-require
+@@ -313,7 +328,7 @@ linters:
+     rules:
+       - path: _test\.go
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+           - testpackage
+           - gochecknoglobals
+           - funlen
+@@ -321,104 +336,111 @@ linters:
+           - goconst
+           - paralleltest
+           - prealloc
+-          - gochecknoglobals
++          - forcetypeassert
++          - gosec
++          - errcheck
++          - wrapcheck
++          - ireturn
++          - recvcheck
++          - contextcheck
++          - exhaustive
+       - path: _test\.go
+         text: unused
+         linters:
+           - unused
+       - path: internal/events/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: internal/validation/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: internal/registry/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/cache/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/config/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/core/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/hotreload/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/wasm/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/plugins/ai/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/eventsourcing/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/testing/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/validation/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: plugins/platform/web/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: plugins/core/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: plugins/actor-service/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: examples/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/security/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/services/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/events/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: internal/monitoring/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/actor/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: internal/kernel/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/types/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: internal/security/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/performance/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/loader/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: internal/server/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: internal/cache/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: pkg/registry/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: internal/services/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+       - path: internal/services/
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+           - gochecknoglobals
+       - path: pkg/types/plugin_capability\.go
+         linters:
+@@ -513,5 +535,5 @@ formatters:
+       - pkg/types/wasm/
+       - scripts/
+ issues:
+-  max-issues-per-linter: 200
+-  max-same-issues: 20
++  max-issues-per-linter: 0
++  max-same-issues: 0
+diff --git a/examples/plugins/business-automation/brand-manager/service.go b/examples/plugins/business-automation/brand-manager/service.go
+index a1ad3062..5957f31b 100644
+--- a/examples/plugins/business-automation/brand-manager/service.go
++++ b/examples/plugins/business-automation/brand-manager/service.go
+@@ -4,6 +4,7 @@ package main
+ 
+ import (
+ 	"context"
++	"encoding/json/jsontext"
+ 	"encoding/json/v2"
+ 	"fmt"
+ 	"log"
+@@ -13,8 +14,6 @@ import (
+ 	"sync"
+ 	"time"
+ 
+-	"encoding/json/jsontext"
+-
+ 	"github.com/larsartmann/kernovia/pkg/types/enums"
+ 	"github.com/samber/lo"
+ 	"github.com/samber/mo"
+diff --git a/examples/plugins/business-automation/domain-manager/client.go b/examples/plugins/business-automation/domain-manager/client.go
+index 7d1f533c..e926d8ac 100644
+--- a/examples/plugins/business-automation/domain-manager/client.go
++++ b/examples/plugins/business-automation/domain-manager/client.go
+@@ -1,7 +1,6 @@
+ package domainmanager
+ 
+ import (
+-	log "charm.land/log/v2"
+ 	"context"
+ 	"encoding/xml"
+ 	"fmt"
+@@ -11,6 +10,8 @@ import (
+ 	"os"
+ 	"strings"
+ 	"time"
++
++	log "charm.land/log/v2"
+ )
+ 
+ // NamecheapClient - Real Namecheap API integration
+diff --git a/examples/plugins/business-automation/domain-manager/cmd/demos/integration-test/main.go b/examples/plugins/business-automation/domain-manager/cmd/demos/integration-test/main.go
+index f0cc4c22..95e67814 100644
+--- a/examples/plugins/business-automation/domain-manager/cmd/demos/integration-test/main.go
++++ b/examples/plugins/business-automation/domain-manager/cmd/demos/integration-test/main.go
+@@ -3,11 +3,11 @@
+ package main
+ 
+ import (
+-	log "charm.land/log/v2"
+ 	"context"
+ 	"fmt"
+ 	"time"
+ 
++	log "charm.land/log/v2"
+ 	domainmanager "github.com/larsartmann/kernovia/examples/plugins/business-automation/domain-manager"
+ 	"github.com/larsartmann/kernovia/pkg/types"
+ )
+diff --git a/examples/plugins/business-automation/domain-manager/event_publisher_impl.go b/examples/plugins/business-automation/domain-manager/event_publisher_impl.go
+index 41a9abbf..0b28a04b 100644
+--- a/examples/plugins/business-automation/domain-manager/event_publisher_impl.go
++++ b/examples/plugins/business-automation/domain-manager/event_publisher_impl.go
+@@ -1,12 +1,12 @@
+ package domainmanager
+ 
+ import (
+-	log "charm.land/log/v2"
+ 	"context"
+ 	"encoding/json/v2"
+ 	"fmt"
+ 	"time"
+ 
++	log "charm.land/log/v2"
+ 	"github.com/larsartmann/kernovia/pkg/businessevents"
+ 	"github.com/larsartmann/kernovia/pkg/types/generated"
+ 	"github.com/nats-io/nats.go"
+diff --git a/examples/plugins/business-automation/domain-manager/handlers.go b/examples/plugins/business-automation/domain-manager/handlers.go
+index ee493c73..2b78f7b3 100644
+--- a/examples/plugins/business-automation/domain-manager/handlers.go
++++ b/examples/plugins/business-automation/domain-manager/handlers.go
+@@ -1,9 +1,10 @@
+ package domainmanager
+ 
+ import (
+-	log "charm.land/log/v2"
+ 	"context"
+ 	"encoding/json/v2"
++
++	log "charm.land/log/v2"
+ )
+ 
+ // EventHandlers provides event handling capabilities for the domain manager
+diff --git a/examples/plugins/business-automation/domain-manager/plugin_test.go b/examples/plugins/business-automation/domain-manager/plugin_test.go
+index 0b3bfadb..e39feae7 100644
+--- a/examples/plugins/business-automation/domain-manager/plugin_test.go
++++ b/examples/plugins/business-automation/domain-manager/plugin_test.go
+@@ -1,7 +1,6 @@
+ package domainmanager
+ 
+ import (
+-	log "charm.land/log/v2"
+ 	"context"
+ 	"fmt"
+ 	"io"
+@@ -9,6 +8,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	log "charm.land/log/v2"
+ 	"github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ 	"github.com/samber/mo"
+diff --git a/examples/plugins/business-automation/domain-manager/service.go b/examples/plugins/business-automation/domain-manager/service.go
+index bb06cabb..bf2d311c 100644
+--- a/examples/plugins/business-automation/domain-manager/service.go
++++ b/examples/plugins/business-automation/domain-manager/service.go
+@@ -1,12 +1,12 @@
+ package domainmanager
+ 
+ import (
+-	log "charm.land/log/v2"
+ 	"context"
+ 	"fmt"
+ 	"strings"
+ 	"time"
+ 
++	log "charm.land/log/v2"
+ 	"github.com/larsartmann/kernovia/examples/plugins/business-automation/domain-manager/utils"
+ 	validation "github.com/larsartmann/kernovia/examples/plugins/business-automation/domain-manager/validation"
+ 	"github.com/samber/mo"
+diff --git a/examples/plugins/business-automation/domain-manager/validation/domain_validator.go b/examples/plugins/business-automation/domain-manager/validation/domain_validator.go
+index 2878dfa9..c25d3a18 100644
+--- a/examples/plugins/business-automation/domain-manager/validation/domain_validator.go
++++ b/examples/plugins/business-automation/domain-manager/validation/domain_validator.go
+@@ -1,11 +1,11 @@
+ package validation
+ 
+ import (
+-	log "charm.land/log/v2"
+ 	"context"
+ 	"fmt"
+ 	"strings"
+ 
++	log "charm.land/log/v2"
+ 	"github.com/larsartmann/kernovia/examples/plugins/business-automation/domain-manager/utils"
+ 	"github.com/samber/mo"
+ )
+diff --git a/examples/plugins/business-automation/domain-manager/validation/domain_validator_test.go b/examples/plugins/business-automation/domain-manager/validation/domain_validator_test.go
+index 54217263..b4edbaac 100644
+--- a/examples/plugins/business-automation/domain-manager/validation/domain_validator_test.go
++++ b/examples/plugins/business-automation/domain-manager/validation/domain_validator_test.go
+@@ -1,11 +1,11 @@
+ package validation
+ 
+ import (
+-	log "charm.land/log/v2"
+ 	"context"
+ 	"os"
+ 	"testing"
+ 
++	log "charm.land/log/v2"
+ 	"github.com/samber/mo"
+ 	"github.com/stretchr/testify/assert"
+ )
+diff --git a/examples/plugins/business-automation/full-automation-test/phase2_full_automation.go b/examples/plugins/business-automation/full-automation-test/phase2_full_automation.go
+index 6435d281..55cc5002 100644
+--- a/examples/plugins/business-automation/full-automation-test/phase2_full_automation.go
++++ b/examples/plugins/business-automation/full-automation-test/phase2_full_automation.go
+@@ -4,6 +4,7 @@ package main
+ 
+ import (
+ 	"context"
++	"encoding/json/jsontext"
+ 	"encoding/json/v2"
+ 	"fmt"
+ 	"os"
+@@ -11,8 +12,6 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	"encoding/json/jsontext"
+-
+ 	log "charm.land/log/v2"
+ 	"github.com/larsartmann/kernovia/pkg/constants"
+ )
+diff --git a/examples/plugins/business-automation/landing-manager/plugin.go b/examples/plugins/business-automation/landing-manager/plugin.go
+index 87a087b8..8098861f 100644
+--- a/examples/plugins/business-automation/landing-manager/plugin.go
++++ b/examples/plugins/business-automation/landing-manager/plugin.go
+@@ -4,12 +4,11 @@ package main
+ 
+ import (
+ 	"context"
++	"encoding/json/jsontext"
+ 	"encoding/json/v2"
+ 	"fmt"
+ 	"os"
+ 
+-	"encoding/json/jsontext"
+-
+ 	log "charm.land/log/v2"
+ 	"github.com/larsartmann/kernovia/pkg/businessevents"
+ 	"github.com/larsartmann/kernovia/pkg/events"
+diff --git a/examples/plugins/business-automation/orchestrator/plugin.go b/examples/plugins/business-automation/orchestrator/plugin.go
+index b064f748..37154008 100644
+--- a/examples/plugins/business-automation/orchestrator/plugin.go
++++ b/examples/plugins/business-automation/orchestrator/plugin.go
+@@ -4,12 +4,11 @@ package main
+ 
+ import (
+ 	"context"
++	"encoding/json/jsontext"
+ 	"encoding/json/v2"
+ 	"fmt"
+ 	"time"
+ 
+-	"encoding/json/jsontext"
+-
+ 	log "charm.land/log/v2"
+ 	"github.com/larsartmann/kernovia/pkg/types"
+ 	"github.com/larsartmann/kernovia/pkg/types/enums"
+diff --git a/examples/plugins/business-automation/secrets-manager/plugin.go b/examples/plugins/business-automation/secrets-manager/plugin.go
+index a6e3a72f..71077e27 100644
+--- a/examples/plugins/business-automation/secrets-manager/plugin.go
++++ b/examples/plugins/business-automation/secrets-manager/plugin.go
+@@ -8,6 +8,7 @@ import (
+ 	"crypto/cipher"
+ 	"crypto/rand"
+ 	"encoding/base64"
++	"encoding/json/jsontext"
+ 	"encoding/json/v2"
+ 	"fmt"
+ 	"io"
+@@ -16,8 +17,6 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	"encoding/json/jsontext"
+-
+ 	log "charm.land/log/v2"
+ 	"github.com/larsartmann/kernovia/pkg/constants"
+ )
+diff --git a/pkg/testing/performance/optimization_validation_test.go b/pkg/testing/performance/optimization_validation_test.go
+index f618e218..2a9c2528 100644
+--- a/pkg/testing/performance/optimization_validation_test.go
++++ b/pkg/testing/performance/optimization_validation_test.go
+@@ -4,6 +4,7 @@ package performance_test
+ 
+ import (
+ 	"context"
++	"encoding/json/jsontext"
+ 	"encoding/json/v2"
+ 	"fmt"
+ 	"os"
+@@ -12,8 +13,6 @@ import (
+ 	"sync"
+ 	"time"
+ 
+-	"encoding/json/jsontext"
+-
+ 	"github.com/larsartmann/kernovia/internal/kernel"
+ 	"github.com/larsartmann/kernovia/pkg/testing"
+ 	"github.com/larsartmann/kernovia/pkg/testing/testplugins"
+diff --git a/schemas/src/business-automation/type_validation.go b/schemas/src/business-automation/type_validation.go
+index e9927ae3..531abb10 100644
+--- a/schemas/src/business-automation/type_validation.go
++++ b/schemas/src/business-automation/type_validation.go
+@@ -3,13 +3,12 @@
+ package main
+ 
+ import (
++	"encoding/json/jsontext"
+ 	"encoding/json/v2"
+ 	"fmt"
+ 	"log"
+ 	"time"
+ 
+-	"encoding/json/jsontext"
+-
+ 	ba "github.com/larsartmann/kernovia/pkg/types/generated/business-automation"
+ )
+ 

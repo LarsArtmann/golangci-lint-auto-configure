@@ -1,0 +1,152 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 6bdb833..f96e3f6 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -15,13 +15,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+diff --git a/cmd/devseed/main.go b/cmd/devseed/main.go
+index 9ca2dd2..259c4d0 100644
+--- a/cmd/devseed/main.go
++++ b/cmd/devseed/main.go
+@@ -33,7 +33,11 @@ func main() {
+ 	newDevices := flag.Int("devices", 2, "Number of new devices to create")
+ 	historyHours := flag.Int("hours", 24, "Hours of backdated history per new device")
+ 	fresh := flag.Bool("fresh", false, "Rebuild: DELETE the database file before seeding (loses all data)")
+-	secondUser := flag.Bool("second-user", false, "Also seed a plain (non-admin) wearer with one device, for RBAC demos")
++	secondUser := flag.Bool(
++		"second-user",
++		false,
++		"Also seed a plain (non-admin) wearer with one device, for RBAC demos",
++	)
+ 
+ 	flag.Parse()
+ 
+@@ -138,7 +142,15 @@ func run(
+ 	}
+ 
+ 	if secondUser {
+-		if err := seedSecondUser(ctx, database, authService, deviceService, eventStore, phone, historyHours); err != nil {
++		if err := seedSecondUser(
++			ctx,
++			database,
++			authService,
++			deviceService,
++			eventStore,
++			phone,
++			historyHours,
++		); err != nil {
+ 			return fmt.Errorf("seed second user: %w", err) //nolint:erraudit // rootDir is not diagnostic here
+ 		}
+ 	}
+diff --git a/cmd/server/main.go b/cmd/server/main.go
+index 79c8b31..784d13f 100644
+--- a/cmd/server/main.go
++++ b/cmd/server/main.go
+@@ -12,7 +12,6 @@ import (
+ 	"net/http"
+ 	"os"
+ 	"os/signal"
+-	"slices"
+ 	"sync"
+ 	"syscall"
+ 	"time"
+@@ -32,7 +31,6 @@ import (
+ 	"github.com/larsartmann/ChastityAPI/internal/types"
+ 	"github.com/larsartmann/go-cqrs-lite/scheduling/sqlstore/v4"
+ 	cqrsscheduling "github.com/larsartmann/go-cqrs-lite/scheduling/v4"
+-	"github.com/larsartmann/go-health"
+ 	httputil "github.com/larsartmann/httputil"
+ 	"golang.org/x/time/rate"
+ )
+diff --git a/internal/dashboard/keyholder_panel_handler.go b/internal/dashboard/keyholder_panel_handler.go
+index 9542607..9396f34 100644
+--- a/internal/dashboard/keyholder_panel_handler.go
++++ b/internal/dashboard/keyholder_panel_handler.go
+@@ -119,20 +119,31 @@ func (h *KeyholderPanelHandler) Grant(w http.ResponseWriter, r *http.Request) {
+ // UpdatePermissions replaces one delegated keyholder's permission set
+ // (the console mirror of the JSON API's PUT .../keyholders/{member}).
+ func (h *KeyholderPanelHandler) UpdatePermissions(w http.ResponseWriter, r *http.Request) {
+-	h.mutate(w, r, "permissions.update", func(ctx context.Context, deviceCode types.DeviceID, viewer types.UserID) error {
+-		member := types.NewUserID(r.PathValue("member"))
+-
+-		permissions, err := permissionsForm(r)
+-		if err != nil {
+-			return err
+-		}
+-
+-		if _, err := h.relationships.UpdateKeyholderPermissions(ctx, deviceCode, viewer, member, permissions); err != nil {
+-			return fmt.Errorf("update keyholder permissions: %w", err)
+-		}
+-
+-		return nil
+-	})
++	h.mutate(
++		w,
++		r,
++		"permissions.update",
++		func(ctx context.Context, deviceCode types.DeviceID, viewer types.UserID) error {
++			member := types.NewUserID(r.PathValue("member"))
++
++			permissions, err := permissionsForm(r)
++			if err != nil {
++				return err
++			}
++
++			if _, err := h.relationships.UpdateKeyholderPermissions(
++				ctx,
++				deviceCode,
++				viewer,
++				member,
++				permissions,
++			); err != nil {
++				return fmt.Errorf("update keyholder permissions: %w", err)
++			}
++
++			return nil
++		},
++	)
+ }
+ 
+ // Revoke removes one delegated keyholder.
+@@ -232,10 +243,10 @@ func keyholderFeedback(operation string, err error) *view.ActionFeedback {
+ 	}
+ 
+ 	messages := map[string]string{
+-		"select":              "Keyholder chosen. They can now control this device.",
+-		"grant":               "Keyholder delegated with the selected permissions.",
+-		"permissions.update":  "Permissions updated.",
+-		"revoke":              "Keyholder revoked. Their access to this device ends.",
++		"select":             "Keyholder chosen. They can now control this device.",
++		"grant":              "Keyholder delegated with the selected permissions.",
++		"permissions.update": "Permissions updated.",
++		"revoke":             "Keyholder revoked. Their access to this device ends.",
+ 	}
+ 
+ 	return &view.ActionFeedback{Tone: view.FeedbackSuccess, Message: messages[operation]}
+diff --git a/internal/metrics/metrics.go b/internal/metrics/metrics.go
+index 0e9dd2d..3a08821 100644
+--- a/internal/metrics/metrics.go
++++ b/internal/metrics/metrics.go
+@@ -247,7 +247,9 @@ func (r *Registry) WritePrometheus(w http.ResponseWriter, gauges GaugeFuncs) {
+ 		fmt.Fprintf(&sb, "chastity_devices_total{state=\"locked\"} %d\n", locked)
+ 		fmt.Fprintf(&sb, "chastity_devices_total{state=\"unlocked\"} %d\n", unlocked)
+ 
+-		sb.WriteString("# HELP chastity_device_states_stale 1 when the census failed and last-known values are shown.\n")
++		sb.WriteString(
++			"# HELP chastity_device_states_stale 1 when the census failed and last-known values are shown.\n",
++		)
+ 		sb.WriteString("# TYPE chastity_device_states_stale gauge\n")
+ 		fmt.Fprintf(&sb, "chastity_device_states_stale %d\n", stale)
+ 	}

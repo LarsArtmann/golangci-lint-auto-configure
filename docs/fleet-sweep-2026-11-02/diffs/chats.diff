@@ -1,0 +1,58 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 6779621..224b074 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -1,7 +1,7 @@
+ version: "2"
+ run:
+   timeout: 5m
+-  go: 1.26.7
++  go: "1.27"
+   build-tags:
+     - goexperiment.arenas
+     - goexperiment.goroutineleakprofile
+@@ -16,7 +16,6 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+@@ -38,7 +37,7 @@ linters:
+     - errname
+     - errorlint
+     - exhaustive
+-    - exhaustruct
++    - exhaustruct_v5
+     - exptostd
+     - fatcontext
+     - forbidigo
+@@ -146,8 +145,8 @@ linters:
+         - fmt.Println
+         - (*strings.Builder).WriteString
+         - (*bytes.Buffer).WriteString
+-    exhaustruct:
+-      exclude:
++    exhaustruct_v5:
++      ignore-patterns:
+         - net/http.Server
+         - github.com/danielgtaylor/huma/v2.Operation
+     funlen:
+@@ -241,7 +240,7 @@ linters:
+     rules:
+       - path: _test\.go
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+           - testpackage
+           - gochecknoglobals
+           - funlen
+@@ -277,5 +276,5 @@ formatters:
+     paths:
+       - _templ\.go$
+ issues:
+-  max-issues-per-linter: 50
+-  max-same-issues: 10
++  max-issues-per-linter: 0
++  max-same-issues: 0

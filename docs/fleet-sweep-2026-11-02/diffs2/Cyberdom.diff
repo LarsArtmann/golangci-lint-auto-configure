@@ -1,0 +1,37 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index d019415..572b6da 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -15,13 +15,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+diff --git a/internal/content/repository.go b/internal/content/repository.go
+index a8c8af8..a68d6b7 100644
+--- a/internal/content/repository.go
++++ b/internal/content/repository.go
+@@ -42,10 +42,10 @@ type RefreshResult struct {
+ 
+ // RepositoryStats contains statistics about the repository.
+ type RepositoryStats struct {
+-	RootDir       string
+-	LastModified  time.Time
+-	DocumentCount int
+-	Watching      bool      // live file watcher is running
++	RootDir        string
++	LastModified   time.Time
++	DocumentCount  int
++	Watching       bool      // live file watcher is running
+ 	LastWatchEvent time.Time // zero when no watcher event processed yet
+ }
+ 

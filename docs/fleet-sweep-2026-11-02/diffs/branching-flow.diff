@@ -1,0 +1,56 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 5dabb83a..f547ebb0 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -17,13 +17,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -127,11 +125,6 @@ linters:
+   disable:
+     - depguard
+     - noinlineerr
+-    # Disabled 2026-09-28: 50+ findings, all intentional partial literals (zero-value
+-    # construction is this codebase's idiom: builders, incremental analyzer state,
+-    # optional fields). Previous curation was silently dead twice: settings used the
+-    # v1 key `ignore-patterns` (v5 expects `exclude`), and path rules listed `exhaustruct`
+-    # while the enabled linter is `exhaustruct_v5`.
+     - exhaustruct_v5
+   default: standard
+   settings:
+@@ -164,12 +157,6 @@ linters:
+         - G304
+         - G115
+     ireturn:
+-      # Only real keywords work: stdlib/anon/error/empty/generic. `std` and
+-      # `local` are not keywords — ireturn parses unknown entries as regexes,
+-      # so `std` silently matched nothing and forced 6 nolint directives
+-      # (root-caused and fixed 2026-10-05). Local interfaces are allowed via
+-      # a module-path regex; `empty` stays off because the codebase bans
+-      # returning `any`.
+       allow:
+         - anon
+         - error
+@@ -291,11 +278,7 @@ linters:
+   exclusions:
+     generated: strict
+     rules:
+-      # modernize's embedlit sub-check suggests eliding embedded-field keys, which
+-      # produces "mixture of field:value and value elements" compile errors on Go 1.27
+-      # whenever the literal also has keyed fields (verified 2026-09-28). Suppressed
+-      # globally; all other modernize checks stay active.
+-      - text: "^embedlit:"
++      - text: '^embedlit:'
+         linters:
+           - modernize
+       - path: pkg/core/(patterntype|prioritylevel|reportformat)\.go$

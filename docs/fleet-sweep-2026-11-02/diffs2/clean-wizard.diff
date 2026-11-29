@@ -1,0 +1,58 @@
+diff --git a/cmd/clean-wizard/commands/clean.go b/cmd/clean-wizard/commands/clean.go
+index a36cf6a..f9f7dbd 100644
+--- a/cmd/clean-wizard/commands/clean.go
++++ b/cmd/clean-wizard/commands/clean.go
+@@ -26,7 +26,10 @@ const (
+ 
+ // Classified errors for clean command.
+ var (
+-	ErrNoCleanersAvailable error  = errorfamily.NewRejection("clean.no_cleaners", "no cleaners available on this system")
++	ErrNoCleanersAvailable error = errorfamily.NewRejection(
++		"clean.no_cleaners",
++		"no cleaners available on this system",
++	)
+ 	ErrNoConfigPathProvided error = errorfamily.NewRejection("clean.no_config_path", "no config path provided")
+ 	// ErrReportWithJSON rejects --report combined with --json: the HTML report
+ 	// is a human artifact; JSON mode is a machine channel and the two would
+diff --git a/cmd/clean-wizard/commands/clean_select.go b/cmd/clean-wizard/commands/clean_select.go
+index ba2bf6a..a469e01 100644
+--- a/cmd/clean-wizard/commands/clean_select.go
++++ b/cmd/clean-wizard/commands/clean_select.go
+@@ -12,8 +12,11 @@ import (
+ 
+ // Classified sentinel errors for clean_select.
+ var (
+-	ErrProfileNotFound error   = errorfamily.NewRejection("clean.profile_not_found", "profile not found")
+-	ErrProfileNoCleaners error = errorfamily.NewRejection("clean.profile_no_cleaners", "profile has no available cleaners")
++	ErrProfileNotFound   error = errorfamily.NewRejection("clean.profile_not_found", "profile not found")
++	ErrProfileNoCleaners error = errorfamily.NewRejection(
++		"clean.profile_no_cleaners",
++		"profile has no available cleaners",
++	)
+ )
+ 
+ // destructiveCleaners are excluded from "standard" mode because they are
+diff --git a/cmd/clean-wizard/commands/githistory.go b/cmd/clean-wizard/commands/githistory.go
+index 6aca4a5..e241f26 100644
+--- a/cmd/clean-wizard/commands/githistory.go
++++ b/cmd/clean-wizard/commands/githistory.go
+@@ -20,13 +20,16 @@ import (
+ // context around these stay plain fmt.Errorf: classification flows through the
+ // error chain, and an explicit family wrapper would override the sentinel's own.
+ var (
+-	ErrNoGitRepositoriesFound error = errorfamily.NewRejection("githistory.no_repositories", "no git repositories found")
+-	ErrGitNotAvailable error        = errorfamily.NewInfrastructure(
++	ErrNoGitRepositoriesFound error = errorfamily.NewRejection(
++		"githistory.no_repositories",
++		"no git repositories found",
++	)
++	ErrGitNotAvailable error = errorfamily.NewInfrastructure(
+ 		"githistory.git_not_available",
+ 		"not a git repository or git not available",
+ 	)
+ 	ErrSafetyChecksFailed error = errorfamily.NewConflict("githistory.safety_checks_failed", "safety checks failed")
+-	ErrNotAGitRepository error  = errorfamily.NewRejection("githistory.not_a_git_repository", "not a git repository")
++	ErrNotAGitRepository  error = errorfamily.NewRejection("githistory.not_a_git_repository", "not a git repository")
+ )
+ 
+ // NewGitHistoryCommand creates the git-history subcommand.

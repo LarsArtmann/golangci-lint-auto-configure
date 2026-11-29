@@ -1,0 +1,53 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 9ff0deb..1757beb 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -18,13 +18,11 @@ output:
+       path: stdout
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+diff --git a/cmd/yt-history-intel/types.go b/cmd/yt-history-intel/types.go
+index 3ceb8c3..8e9e5b5 100644
+--- a/cmd/yt-history-intel/types.go
++++ b/cmd/yt-history-intel/types.go
+@@ -11,19 +11,19 @@ import (
+ )
+ 
+ type AppConfig struct {
+-	YouTubeAPIKey     string `env:"YOUTUBE_API_KEY"       flag:"youtube-api-key"       help:"YouTube Data API key (required for sync/serve)"`
+-	YouTubeAPIBaseURL string `env:"YOUTUBE_API_BASE_URL"  flag:"youtube-api-base-url"  help:"Override the YouTube API endpoint (proxy/testing); empty uses the official API" default:""`
+-	PlaylistIDs       string `env:"PLAYLIST_IDS"          flag:"playlist-ids"          help:"Comma-separated YouTube playlist IDs"                                                                                                        required:"true"`
++	YouTubeAPIKey     string `env:"YOUTUBE_API_KEY"      flag:"youtube-api-key"      help:"YouTube Data API key (required for sync/serve)"`
++	YouTubeAPIBaseURL string `env:"YOUTUBE_API_BASE_URL" flag:"youtube-api-base-url" help:"Override the YouTube API endpoint (proxy/testing); empty uses the official API" default:""`
++	PlaylistIDs       string `env:"PLAYLIST_IDS"         flag:"playlist-ids"         help:"Comma-separated YouTube playlist IDs"                                                      required:"true"`
+ 	// BrowserHistoryURL is the preferred history source: a running
+ 	// browser-history instance. When set, the SQLite path below is ignored.
+-	BrowserHistoryURL   string `env:"BROWSER_HISTORY_URL"    flag:"browser-history-url"    help:"Base URL of a browser-history instance (preferred; requires BROWSER_HISTORY_TOKEN)" default:""`
+-	BrowserHistoryToken string `env:"BROWSER_HISTORY_TOKEN"  flag:"browser-history-token"  help:"Read-scoped browser-history agent token (bh_…) for BROWSER_HISTORY_URL"           default:""`
+-	BrowserHistoryDB    string `env:"BROWSER_HISTORY_DB"     flag:"browser-history-db"     help:"Legacy/offline: path to a browser_history SQLite database (ignored when BROWSER_HISTORY_URL is set)" default:"../browser-history/browser-history-intelligence.db"`
+-	BrowserHistoryLimit int    `env:"BROWSER_HISTORY_LIMIT"  flag:"browser-history-limit"  help:"Max browser-history entries scanned per correlation run"                        default:"10000"`
+-	SyncConcurrency     int    `env:"SYNC_CONCURRENCY"       flag:"sync-concurrency"       help:"How many playlists sync in parallel"                                            default:"4"`
+-	SyncRatePerMinute   int    `env:"SYNC_RATE_PER_MINUTE"   flag:"sync-rate-per-minute"   help:"POST /api/sync requests allowed per minute in serve mode"                       default:"1"`
+-	DBPath              string `env:"DB_PATH"                flag:"db-path"                help:"Path to SQLite database file"                                                   default:"./yt-history-intel.db"`
+-	Port                string `env:"PORT"                   flag:"port"                   help:"HTTP server port"                                                               default:"8080"`
++	BrowserHistoryURL   string `env:"BROWSER_HISTORY_URL"   flag:"browser-history-url"   help:"Base URL of a browser-history instance (preferred; requires BROWSER_HISTORY_TOKEN)"                  default:""`
++	BrowserHistoryToken string `env:"BROWSER_HISTORY_TOKEN" flag:"browser-history-token" help:"Read-scoped browser-history agent token (bh_…) for BROWSER_HISTORY_URL"                              default:""`
++	BrowserHistoryDB    string `env:"BROWSER_HISTORY_DB"    flag:"browser-history-db"    help:"Legacy/offline: path to a browser_history SQLite database (ignored when BROWSER_HISTORY_URL is set)" default:"../browser-history/browser-history-intelligence.db"`
++	BrowserHistoryLimit int    `env:"BROWSER_HISTORY_LIMIT" flag:"browser-history-limit" help:"Max browser-history entries scanned per correlation run"                                             default:"10000"`
++	SyncConcurrency     int    `env:"SYNC_CONCURRENCY"      flag:"sync-concurrency"      help:"How many playlists sync in parallel"                                                                 default:"4"`
++	SyncRatePerMinute   int    `env:"SYNC_RATE_PER_MINUTE"  flag:"sync-rate-per-minute"  help:"POST /api/sync requests allowed per minute in serve mode"                                            default:"1"`
++	DBPath              string `env:"DB_PATH"               flag:"db-path"               help:"Path to SQLite database file"                                                                        default:"./yt-history-intel.db"`
++	Port                string `env:"PORT"                  flag:"port"                  help:"HTTP server port"                                                                                    default:"8080"`
+ }
+ 
+ // errMissingAPIKey is static so callers can compare it and lint can verify

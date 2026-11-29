@@ -1,0 +1,36 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index d48a628..4e6620c 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -16,13 +16,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -188,7 +186,7 @@ linters:
+         - disabled: true
+           name: package-comments
+         - arguments:
+-            - allowTypesBefore: "*testing.T"
++            - allowTypesBefore: '*testing.T'
+           name: context-as-argument
+     tagalign:
+       align: false
+@@ -267,7 +265,7 @@ linters:
+       - text: do not define dynamic errors, use wrapped static errors instead
+         linters:
+           - err113
+-      - text: "Magic number: "
++      - text: 'Magic number: '
+         linters:
+           - mnd
+       - path: internal/recovery/manager.go

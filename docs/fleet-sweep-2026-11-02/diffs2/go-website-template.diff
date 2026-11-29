@@ -1,0 +1,27 @@
+diff --git a/.golangci.yaml b/.golangci.yaml
+index 5cc66d8..30feabd 100644
+--- a/.golangci.yaml
++++ b/.golangci.yaml
+@@ -16,13 +16,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -199,7 +197,7 @@ linters:
+           name: unused-parameter
+         - name: unreachable-code
+         - arguments:
+-            - allowTypesBefore: "*testing.T"
++            - allowTypesBefore: '*testing.T'
+           name: context-as-argument
+     tagalign:
+       align: false

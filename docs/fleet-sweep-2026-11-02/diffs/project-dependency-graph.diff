@@ -1,0 +1,88 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index aaae3a14..5888dc02 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -1,9 +1,13 @@
+ version: "2"
+ run:
+   timeout: 5m
+-  go: 1.27.1
++  go: "1.27"
+   build-tags:
++    - goexperiment.arenas
++    - goexperiment.goroutineleakprofile
+     - goexperiment.jsonv2
++    - goexperiment.runtimesecret
++    - goexperiment.simd
+   allow-parallel-runners: true
+   allow-serial-runners: true
+   issues-exit-code: 1
+@@ -39,6 +43,7 @@ linters:
+     - forbidigo
+     - forcetypeassert
+     - funlen
++    - ginkgolinter
+     - gocheckcompilerdirectives
+     - gochecknoglobals
+     - gochecknoinits
+@@ -66,6 +71,7 @@ linters:
+     - intrange
+     - iotamixing
+     - ireturn
++    - loggercheck
+     - maintidx
+     - makezero
+     - mirror
+@@ -87,14 +93,19 @@ linters:
+     - perfsprint
+     - prealloc
+     - predeclared
++    - protogetter
+     - reassign
+     - recvcheck
+     - revive
++    - rowserrcheck
+     - sloglint
++    - spancheck
++    - sqlclosecheck
+     - staticcheck
+     - tagalign
+     - tagliatelle
+     - testableexamples
++    - testifylint
+     - testpackage
+     - thelper
+     - tparallel
+@@ -108,6 +119,7 @@ linters:
+     - whitespace
+     - wrapcheck
+     - wsl_v5
++    - zerologlint
+   settings:
+     cyclop:
+       max-complexity: 12
+@@ -296,8 +308,6 @@ linters:
+         - .NewTransient(
+         - .NewCorruption(
+         - .NewInfrastructure(
+-        # Generic sig renders as "NewCommand[T, F any](" — no paren right after
+-        # the name, so this entry must not end with one.
+         - .NewCommand
+         - .ModuleNotFoundWith(
+   exclusions:
+@@ -346,7 +356,6 @@ linters:
+           - noinlineerr
+           - predeclared
+           - staticcheck
+-          - exhaustruct
+           - forcetypeassert
+           - gosec
+           - errcheck
+@@ -381,5 +390,5 @@ formatters:
+     paths:
+       - _templ\.go$
+ issues:
+-  max-issues-per-linter: 50
+-  max-same-issues: 10
++  max-issues-per-linter: 0
++  max-same-issues: 0

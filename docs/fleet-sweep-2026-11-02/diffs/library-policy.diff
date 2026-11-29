@@ -1,0 +1,46 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 9afab48..f3bad1e 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -17,13 +17,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+diff --git a/policies/policies_new_bans_test.go b/policies/policies_new_bans_test.go
+index 936012e..783d6fa 100644
+--- a/policies/policies_new_bans_test.go
++++ b/policies/policies_new_bans_test.go
+@@ -500,7 +500,10 @@ func TestDefaultPolicies_TrisacryptoLEIBanned(t *testing.T) {
+ 	spec := findSpec(t, DefaultPolicies(), "github.com/trisacrypto/lei")
+ 
+ 	if spec.Severity != policy.SeverityRecommended {
+-		t.Errorf("expected trisacrypto/lei severity = recommended (softened for initial release), got %s", spec.Severity)
++		t.Errorf(
++			"expected trisacrypto/lei severity = recommended (softened for initial release), got %s",
++			spec.Severity,
++		)
+ 	}
+ 
+ 	if spec.Category != policy.CategoryArchitecture {
+@@ -529,7 +532,10 @@ func TestDefaultPolicies_TamndGleifCLIBanned(t *testing.T) {
+ 	spec := findSpec(t, DefaultPolicies(), "github.com/tamnd/gleif-cli")
+ 
+ 	if spec.Severity != policy.SeverityRecommended {
+-		t.Errorf("expected tamnd/gleif-cli severity = recommended (softened for initial release), got %s", spec.Severity)
++		t.Errorf(
++			"expected tamnd/gleif-cli severity = recommended (softened for initial release), got %s",
++			spec.Severity,
++		)
+ 	}
+ 
+ 	if spec.Category != policy.CategoryMaintenance {

@@ -1,0 +1,126 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 6d4931d..e7b1047 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -15,13 +15,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+diff --git a/docs/custom-linters/branded_types_test.go b/docs/custom-linters/branded_types_test.go
+index 2679cc6..cbeb418 100644
+--- a/docs/custom-linters/branded_types_test.go
++++ b/docs/custom-linters/branded_types_test.go
+@@ -2,7 +2,6 @@ package customlinters_test
+ 
+ import (
+ 	customlinters "customlinters"
+-
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ )
+diff --git a/docs/custom-linters/config_test.go b/docs/custom-linters/config_test.go
+index 9521460..be375f4 100644
+--- a/docs/custom-linters/config_test.go
++++ b/docs/custom-linters/config_test.go
+@@ -2,7 +2,6 @@ package customlinters_test
+ 
+ import (
+ 	customlinters "customlinters"
+-
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ )
+diff --git a/docs/custom-linters/consistent_library_usage_test.go b/docs/custom-linters/consistent_library_usage_test.go
+index 85624f1..d4d714a 100644
+--- a/docs/custom-linters/consistent_library_usage_test.go
++++ b/docs/custom-linters/consistent_library_usage_test.go
+@@ -2,7 +2,6 @@ package customlinters_test
+ 
+ import (
+ 	customlinters "customlinters"
+-
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ )
+diff --git a/docs/custom-linters/is_binary_file_test.go b/docs/custom-linters/is_binary_file_test.go
+index ebbe728..3dec2a1 100644
+--- a/docs/custom-linters/is_binary_file_test.go
++++ b/docs/custom-linters/is_binary_file_test.go
+@@ -2,7 +2,6 @@ package customlinters_test
+ 
+ import (
+ 	customlinters "customlinters"
+-
+ 	. "github.com/onsi/ginkgo/v2"
+ )
+ 
+diff --git a/docs/custom-linters/is_model_file_test.go b/docs/custom-linters/is_model_file_test.go
+index d5d5a1a..507cdcb 100644
+--- a/docs/custom-linters/is_model_file_test.go
++++ b/docs/custom-linters/is_model_file_test.go
+@@ -2,7 +2,6 @@ package customlinters_test
+ 
+ import (
+ 	customlinters "customlinters"
+-
+ 	. "github.com/onsi/ginkgo/v2"
+ )
+ 
+diff --git a/docs/custom-linters/no_split_brain_types_test.go b/docs/custom-linters/no_split_brain_types_test.go
+index ebfcd84..8de121f 100644
+--- a/docs/custom-linters/no_split_brain_types_test.go
++++ b/docs/custom-linters/no_split_brain_types_test.go
+@@ -2,7 +2,6 @@ package customlinters_test
+ 
+ import (
+ 	customlinters "customlinters"
+-
+ 	. "github.com/onsi/ginkgo/v2"
+ )
+ 
+diff --git a/docs/custom-linters/prefer_centralized_errors_test.go b/docs/custom-linters/prefer_centralized_errors_test.go
+index 721dc05..9f9a4cf 100644
+--- a/docs/custom-linters/prefer_centralized_errors_test.go
++++ b/docs/custom-linters/prefer_centralized_errors_test.go
+@@ -2,7 +2,6 @@ package customlinters_test
+ 
+ import (
+ 	customlinters "customlinters"
+-
+ 	. "github.com/onsi/ginkgo/v2"
+ 	. "github.com/onsi/gomega"
+ )
+diff --git a/docs/custom-linters/runner.go b/docs/custom-linters/runner.go
+index 03d469c..e4e1d44 100644
+--- a/docs/custom-linters/runner.go
++++ b/docs/custom-linters/runner.go
+@@ -8,7 +8,6 @@ package main
+ 
+ import (
+ 	customlinters "customlinters"
+-
+ 	"golang.org/x/tools/go/analysis/multichecker"
+ )
+ 
+diff --git a/docs/custom-linters/test_helpers_test.go b/docs/custom-linters/test_helpers_test.go
+index 47cf7ba..83b0e29 100644
+--- a/docs/custom-linters/test_helpers_test.go
++++ b/docs/custom-linters/test_helpers_test.go
+@@ -2,7 +2,6 @@ package customlinters_test
+ 
+ import (
+ 	customlinters "customlinters"
+-
+ 	. "github.com/onsi/gomega"
+ 	"golang.org/x/tools/go/analysis"
+ )

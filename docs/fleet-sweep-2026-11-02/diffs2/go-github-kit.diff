@@ -1,0 +1,12 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 15f21b6..f1de62f 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -16,7 +16,6 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk

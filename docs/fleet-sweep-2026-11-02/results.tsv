@@ -1,0 +1,143 @@
+accountability-system	GATE_UNEXPECTED_FILES:.golangci.yml,internal/cqrs/persistence_test.go,internal/database/converters_test.go,internal/domain/goal/properties_test.go,internal/services/auth_service_sql.go,pkg/config/config_test.go,pkg/handlers/checkin_handler.go,pkg/handlers/reports_daily.go,pkg/handlers/reports_handler.go,pkg/mail/mailer.go,pkg/uniflow/common_test.go,pkg/uniflow/types_test.go,pkg/utils/id_test.go,test/job_application_simple_test.go,test/steps/auth_steps.go,test/steps/goals_steps.go
+accounting-pitch-deck	DRIFTED	retraction,exclusions,	18
+ActaFlow	DRIFTED	retraction,exclusions,	18
+ai-router-implementation	DRIFTED	retraction,exclusions,	18
+AI-Speed-Test	DRIFTED	retraction,exclusions,	18
+ai-task-prioritizer	DRIFTED	retraction,exclusions,	18
+AI-von-Art-Bench	DRIFTED	retraction,exclusions,	18
+architecture-diagrams	DRIFTED	run.go,retraction,exclusions,	27
+ArtCode	DRIFTED	retraction,exclusions,	18
+ast-state-analyzer	GATE_UNEXPECTED_FILES:.golangci.yml,internal/performance/benchmark.go
+AutoCart	DRIFTED	retraction,exclusions,	18
+auto-deduplicate	DRIFTED	retraction,exclusions,	18
+bank-sync	DRIFTED	retraction,exclusions,	29
+BerryBig	DRIFTED	retraction,exclusions,	27
+blog	DRIFTED	retraction,exclusions,	27
+branching-flow	DRIFTED	deprecation-swap,retraction,exclusions,	56
+BuildFlow	DRIFTED	retraction,exclusions,	35
+ChastityAPI	GATE_UNEXPECTED_FILES:.golangci.yml,cmd/devseed/main.go,cmd/server/main.go,internal/dashboard/keyholder_panel_handler.go,internal/metrics/metrics.go
+chats	DRIFTED	run.go,caps,deprecation-swap,deprecated-removed,retraction,formatters,exclusions,	58
+clean-wizard	UNEXPECTED_DIRTY
+cmdguard	GATE_UNEXPECTED_FILES:.golangci.yml,pkg/cmdguard/v4/cli_flag_reuse_test.go,pkg/cmdguard/v4/config_strict_test.go
+code-duplicate-analyzer	DRIFTED	retraction,exclusions,	18
+Code-Quality-Agent	DRIFTED	retraction,exclusions,	18
+Code-To-CV-Agent	DRIFTED	retraction,exclusions,	18
+cqrs-htmx	DRIFTED	retraction,exclusions,	38
+CreditReformBilanzampel	GATE_UNEXPECTED_FILES:.golangci.yml,infrastructure/compliance/compliance_types.go,infrastructure/compliance/compliance_types_kleinstkapitalvalidator.go,infrastructure/compliance/elster_integration.go,infrastructure/compliance/elster_integration_createelsterbalancesheet.go,infrastructure/compliance/elster_integration_test.go,infrastructure/compliance/hgb_compliance_framework_hrskillassessment.go,infrastructure/compliance/hgb_plausibility_handlers.go,infrastructure/compliance/hgb_plausibility_handlers_generatethresholdanalysis.go,infrastructure/compliance/hgb_reporting_requirements.go,infrastructure/compliance/hgb_service_assessregulatoryrisks.go,infrastructure/compliance/hgb_threshold_service.go,infrastructure/compliance/hgb_thresholds_compliancecostanalysis.go,infrastructure/compliance/kleinstkapital_classify_test.go,infrastructure/compliance/test_helpers.go,infrastructure/gobl/adapter.go,infrastructure/repositories/balance_sheet_repository.go,infrastructure/repositories/balance_sheet_repository_convertdbtobalancesheet.go,infrastructure/repositories/balance_sheet_repository_converttocreateparams.go,infrastructure/repositories/balance_sheet_repository_converttoupdateparams.go,infrastructure/repositories/balance_sheet_repository_listbalancesheetsbyquery.go,infrastructure/repositories/company_repository.go,infrastructure/repositories/company_repository_convertdbtocompanyinfo.go,infrastructure/repositories/company_repository_updatebusinessmetrics.go,infrastructure/repositories/crud_validation_test.go,infrastructure/repositories/database_result_service.go,infrastructure/repositories/database_result_service_deleteallfinancialdata.go,infrastructure/repositories/database_result_service_deletecompanyrecord.go,infrastructure/repositories/financial_ratios_repository.go,infrastructure/repositories/financial_ratios_repository_dbparams.go,infrastructure/repositories/financial_ratios_repository_getbycompanyandperiod.go,infrastructure/repositories/interfaces.go,infrastructure/repositories/optimized_queries.go,infrastructure/repositories/optimized_queries_getcompanieswithfinancial.go,infrastructure/repositories/polish_tax_repository.go,infrastructure/repositories/polish_tax_repository_getcalculationsbycompany.go,infrastructure/repositories/polish_tax_repository_test.go,infrastructure/repositories/profit_loss_repository.go,infrastructure/repositories/profit_loss_repository_update.go,infrastructure/repositories/type_check_test.go,internal/server/balance_sheet_optimization_handlers.go,internal/server/balance_sheet_optimization_handlers_createoptimizationplan.go,internal/server/balance_sheet_optimization_handlers_trackoptimizationprogress.go,internal/server/banking_presentation_handlers.go,internal/server/banking_server_handlers.go,internal/server/bwa_api_test.go,internal/server/bwa_renderer.go,internal/server/company_handlers.go,internal/server/financial_analysis_handlers.go,internal/server/financial_analysis_handlers_calculatecomprehensiverat.go,internal/server/financial_analysis_handlers_submit.go,internal/server/financial_analysis_handlers_submit_recalculateratioshandler.go,internal/server/handlers.go,internal/server/htmx_dashboard.go,internal/server/htmx_forms.go,internal/server/htmx_forms_convertsubmissiontostatem.go,internal/server/polish_tax_handlers.go,internal/server/polish_tax_handlers_getpolishtaxrateshandler.go,internal/server/ratio_optimization_handlers.go,internal/server/ratio_optimization_handlers_getoptimizationrecommenda.go,internal/server/upload_handlers.go,internal/server/upload_handlers_parseuploadedfile.go,internal/server/upload_handlers_validateparseddatawitherr.go,internal/services/balancesheet/balance_sheet_optimization_analysis.go,internal/services/balancesheet/balance_sheet_optimization_analysis_identifyoptimizationoppor.go,internal/services/balancesheet/balance_sheet_optimization_planning.go,internal/services/balancesheet/balance_sheet_optimization_planning_createcreditworthinessstr.go,internal/services/balancesheet/balance_sheet_optimization_planning_createliquidityoptimizati.go,internal/services/balancesheet/balance_sheet_optimization_projections.go,internal/services/balancesheet/balance_sheet_optimization_service.go,internal/services/banking/banking_presentation_analysis.go,internal/services/banking/banking_presentation_analysis_generatecreditworthinessa.go,internal/services/banking/banking_presentation_report.go,internal/services/banking/banking_presentation_types.go,internal/services/banking/creditworthiness_analyzer.go,internal/services/banking/creditworthiness_generator.go,internal/services/company/company_service.go,internal/services/company/company_service_searchbyindustry.go,internal/services/compliance/legal_compliance_service.go,internal/services/compliance/legal_compliance_service_validatepolishipboxcompli.go,internal/services/compliance/polish_ip_box_validator.go,internal/services/compliance/polish_ip_box_validator_calculateeligibleipincome.go,internal/services/debt/debt_equity_compliance_validator.go,internal/services/debt/debt_equity_conversion_service.go,internal/services/debt/debt_equity_conversion_service_test.go,internal/services/debt/debt_restructuring_recommendations_service.go,internal/services/debt/debt_restructuring_recommendations_service_identifyconversionopportu.go,internal/services/equity/equity_analyzer.go,internal/services/equity/equity_analyzer_identifycompetitiveadvant.go,internal/services/equity/equity_calculator.go,internal/services/equity/equity_optimizer.go,internal/services/ipvaluation/optimization_service.go,internal/services/ipvaluation/optimization_service_test.go,internal/services/polishtax/polish_cit_types.go,internal/services/ratiooptim/ratio_optimization_service.go,internal/services/ratiooptim/ratio_optimization_service_generateriskmitigationstr.go,internal/services/ratiooptim/ratio_optimization_test.go,internal/services/reporting/bwa_document_service.go,internal/services/reporting/bwa_document_service_checkpdftools.go,internal/services/reporting/bwa_document_service_performgeneration.go,internal/services/reporting/bwa_generator.go,internal/services/reporting/bwa_generator_data.go,internal/services/reporting/bwa_generator_metrics.go,internal/services/reporting/bwa_generator_rating.go,internal/services/reporting/bwa_generator_tax.go,internal/services/reporting/bwa_service.go,internal/services/transaction/banksync_integration_test.go,internal/services/transaction/transaction_data_processor.go,internal/services/transaction/transaction_data_processor_test.go,internal/services/transferpricing/types.go,internal/services/treasury/receivables_aging_optimizer.go,internal/services/treasury/receivables_optimization_service.go,internal/services/treasury/receivables_optimization_service_generateoptimizationstrat.go,internal/services/treasury/receivables_optimization_service_generateoptimizationtimel.go,internal/testutils/benchmark_helpers.go,internal/testutils/bwa_test_helpers.go,internal/testutils/calculation_test_helpers.go,internal/testutils/functional_polish_tax_helpers.go,internal/testutils/functional_profitability_helpers.go,internal/testutils/polish_tax_example_test.go,internal/testutils/test_factories.go,internal/validators/balance_sheet.go,internal/validators/balance_sheet_validatehgbstructuralrequ.go,internal/validators/company_validator.go,internal/validators/polish_tax_validator.go,templates/components/ratio_items_test.go,test/balance_sheet_repository_integration_test.go,test/e2e/e2e_comprehensive_integration_suite.go,test/e2e/e2e_working_flow_test.go,test/fixtures/builders.go,test/fixtures/bwa_helpers.go,test/fixtures/test_data.go,test/helpers/bdd_helpers.go,test/helpers/fixtures.go,test/integration/cross_border_reconciliation_test.go,test/integration/foundation_suite.go,test/integration/hgb_compliance_integration_test.go,test/integration/performance_test.go,test/integration/polish_ip_box_legal_compliance_test.go,test/integration/polish_tax_validation_test.go,test/integration/real_company_bwa_test.go,test/integration/tax_scenarios_test.go
+crm	CONVERGED
+crush-daily	DRIFTED	retraction,exclusions,	18
+Cyberdom	GATE_UNEXPECTED_FILES:.golangci.yml,internal/content/repository.go
+dependabot-auto-configure	CONVERGED
+desire-secrets	GATE_UNEXPECTED_FILES:.golangci.yml,internal/app/probe_contract_test.go,internal/converters/types.go,internal/domain/desire.go,internal/errors/api.go,internal/handlers/admin.go,internal/handlers/auth.go,internal/handlers/shared_utils.go,internal/middleware/error.go,internal/middleware/validation.go,internal/services/matching_service.go,internal/utils/events.go,test/admin_activities_test.go,test/csrf_comprehensive_test.go,test/csrf_debug_test.go,test/csrf_session_test.go,test/csrf_test.go,test/handlers_test.go,test/health_endpoints_test.go,test/user_management_test.go,test/user_preferences_api_test.go,test/user_settings_persistence_test.go
+DiscordSync	GATE_UNEXPECTED_FILES:.golangci.yml,internal/web/e2e_modern_web_test.go,internal/web/handlers_live.go,internal/web/view_transition_e2e_test.go
+dnsblockd	DRIFTED	retraction,exclusions,	157
+docs-organizer	DRIFTED	retraction,exclusions,	18
+dynamic-markdown-site	GATE_UNEXPECTED_FILES:.golangci.yml,internal/container/container_test.go
+emeet-pixyd	UNEXPECTED_DIRTY
+erraudit	DRIFTED	retraction,exclusions,	18
+file-and-image-renamer	DRIFTED	retraction,exclusions,	18
+german-business-contract-automation	DRIFTED	retraction,exclusions,	18
+gh-constellation	CONVERGED
+github-local-sync	DRIFTED	retraction,exclusions,	18
+GmbH	DRIFTED	retraction,exclusions,	18
+go-appkit	DRIFTED	retraction,exclusions,	18
+go-atomic-write	DRIFTED	retraction,exclusions,	18
+go-auto-upgrade	DRIFTED	retraction,exclusions,	18
+go-branded-id	DRIFTED	run.go,retraction,exclusions,	27
+go-business-rules	DRIFTED	retraction,exclusions,	18
+go-checker-helpers	CONVERGED
+go-codec	CONVERGED
+go-commit	DRIFTED	retraction,exclusions,	18
+go-composable-business-types	DRIFTED	retraction,exclusions,	18
+go-crush-data	DRIFTED	retraction,exclusions,	12
+go-daemon	CONVERGED
+go-dag-app	DRIFTED	retraction,exclusions,	18
+go-datastar	UNEXPECTED_DIRTY
+go-error-family	DRIFTED	retraction,exclusions,	18
+go-etag	DRIFTED	retraction,exclusions,	18
+go-filewatcher	DRIFTED	run.go,retraction,exclusions,	27
+go-finding	DRIFTED	retraction,exclusions,	18
+go-flightrecorder	CONVERGED
+go-github-kit	DRIFTED	retraction,exclusions,	12
+go-graph-rag	CONVERGED
+go-health-dashboard	CONVERGED
+go-health	CONVERGED
+go-hotspot	CONVERGED
+go-humanize-linter	CONVERGED
+go-idempotency	CONVERGED
+golangci-lint-auto-configure	CONVERGED
+go-linter-sdk	DRIFTED	retraction,exclusions,	18
+go-localsync	DRIFTED	retraction,exclusions,	18
+gomend	DRIFTED	retraction,exclusions,	18
+go-output	DRIFTED	retraction,exclusions,	18
+go-paperless	CONVERGED
+go-plugin-mvp	DRIFTED	retraction,exclusions,	18
+go-policy-dsl	DRIFTED	retraction,exclusions,	18
+GoReleaser-Wizard	DRIFTED	retraction,exclusions,	18
+go-retry	DRIFTED	run.go,	13
+go-sse	DRIFTED	retraction,exclusions,	18
+go-structure-linter	DRIFTED	retraction,exclusions,	18
+go-taskqueue	UNEXPECTED_DIRTY
+go-version-auto-configure	CONVERGED
+go-website-template	DRIFTED	retraction,exclusions,	27
+go-wizard-sdk	DRIFTED	retraction,exclusions,	18
+go-workflow-auditlog	GATE_UNEXPECTED_FILES:.golangci.yml,live/forward/forward.go
+graph-features-language	DRIFTED	retraction,exclusions,	12
+index	DRIFTED	run.go,caps,deprecation-swap,deprecated-removed,retraction,formatters,exclusions,	70
+invoices	DRIFTED	retraction,exclusions,	18
+journal	DRIFTED	retraction,exclusions,	18
+Kernovia	GATE_UNEXPECTED_FILES:.golangci.yml,examples/plugins/business-automation/brand-manager/service.go,examples/plugins/business-automation/domain-manager/client.go,examples/plugins/business-automation/domain-manager/cmd/demos/integration-test/main.go,examples/plugins/business-automation/domain-manager/event_publisher_impl.go,examples/plugins/business-automation/domain-manager/handlers.go,examples/plugins/business-automation/domain-manager/plugin_test.go,examples/plugins/business-automation/domain-manager/service.go,examples/plugins/business-automation/domain-manager/validation/domain_validator.go,examples/plugins/business-automation/domain-manager/validation/domain_validator_test.go,examples/plugins/business-automation/full-automation-test/phase2_full_automation.go,examples/plugins/business-automation/landing-manager/plugin.go,examples/plugins/business-automation/orchestrator/plugin.go,examples/plugins/business-automation/secrets-manager/plugin.go,pkg/testing/performance/optimization_validation_test.go,schemas/src/business-automation/type_validation.go
+KeyHolderAI	DRIFTED	retraction,exclusions,	27
+ksef-sandbox	DRIFTED	retraction,exclusions,	18
+learnings	DRIFTED	retraction,exclusions,	18
+library-policy	GATE_UNEXPECTED_FILES:.golangci.yml,policies/policies_new_bans_test.go
+licenseforge	DRIFTED	retraction,exclusions,	18
+linter-autoconfigure-sdk	CONVERGED
+md-go-validator	DRIFTED	run.go,caps,deprecation-swap,deprecated-removed,retraction,formatters,exclusions,	51
+mr-sync	DRIFTED	retraction,exclusions,	18
+nobletary	GATE_UNEXPECTED_FILES:.golangci.yml,packages/backend/cmd/seed-office-emails/main.go,packages/backend/db.go,packages/backend/dossier/dossier_test.go,packages/backend/handlers/authrequest.go,packages/backend/handlers/customer.go,packages/backend/handlers/interfaces.go,packages/backend/handlers/myevents.go,packages/backend/handlers/pagination.go,packages/backend/handlers/ratelimit.go,packages/backend/handlers/routes.go,packages/backend/helloworld.go,packages/backend/services/events.go,packages/backend/services/magiclink.go,packages/backend/stripe/stripe.go,packages/backend/tests/handlers/auth_flow_test.go,packages/backend/tests/handlers/auth_request_test.go,packages/backend/tests/handlers/contact_test.go,packages/backend/tests/handlers/gmbh_test.go,packages/backend/tests/handlers/handler_test_support_test.go,packages/backend/tests/handlers/hardening_test.go,packages/backend/tests/handlers/health_test.go,packages/backend/tests/handlers/lead_delivery_test.go,packages/backend/tests/handlers/newsletter_test.go,packages/backend/tests/handlers/pagination_test.go,packages/backend/tests/handlers/prices_test.go,packages/backend/tests/handlers/routes_test.go,packages/backend/tests/handlers/security_test.go,packages/backend/tests/pricing_test.go,packages/backend/tests/services/magiclink_test.go,packages/backend/tests/test_helper_test.go
+nsfw-classifier	CONVERGED
+overview	DRIFTED	retraction,exclusions,	18
+oxlint-auto-configure	DRIFTED	retraction,exclusions,	18
+PapDashboard	DRIFTED	retraction,exclusions,	27
+pbx-lens	CONVERGED
+playlist-intel	DRIFTED	retraction,exclusions,	18
+Polish-Customs	DRIFTED	retraction,exclusions,	18
+project-dependency-graph	DRIFTED	run.go,caps,deprecation-swap,deprecated-removed,enable-set,formatters,exclusions,	88
+project-discovery-daemon	CONVERGED
+project-meta	DRIFTED	retraction,exclusions,	18
+projects-management-automation	DRIFTED	retraction,exclusions,	18
+prompt-crusher	DRIFTED	retraction,exclusions,	18
+RedditParse	DRIFTED	retraction,exclusions,	18
+reports	DRIFTED	run.go,retraction,exclusions,	27
+rules	GATE_UNEXPECTED_FILES:.golangci.yml,docs/custom-linters/branded_types_test.go,docs/custom-linters/config_test.go,docs/custom-linters/consistent_library_usage_test.go,docs/custom-linters/is_binary_file_test.go,docs/custom-linters/is_model_file_test.go,docs/custom-linters/no_split_brain_types_test.go,docs/custom-linters/prefer_centralized_errors_test.go,docs/custom-linters/runner.go,docs/custom-linters/test_helpers_test.go
+samber-do-auditlog	DRIFTED	retraction,exclusions,	28
+samber-linter	CONVERGED
+smart-configs	GATE_UNEXPECTED_FILES:.golangci.yml,di/healthcheck_test.go,di/json_roundtrip_test.go
+sperrmuell-direct	CONVERGED
+SQLC-Wizzard	DRIFTED	retraction,exclusions,	18
+standard-bug-tracking-schema	GATE_UNEXPECTED_FILES:.golangci.yml,cmd/backup-run/prune.go,cmd/backup-run/serve.go,cmd/restore-export/main.go,cmd/restore-run/main.go,internal/adapters/issue_adapter_test.go,internal/backup/client_source_test.go,internal/backup/export_service.go,internal/backup/export_service_test.go,internal/backup/fetcher.go,internal/backup/fetcher_test.go,internal/backup/incremental.go,internal/backup/incremental_test.go,internal/backup/isolation_test.go,internal/backup/job_recorder_test.go,internal/backup/metadata_fetcher.go,internal/backup/metadata_fetcher_test.go,internal/backup/provisioning.go,internal/backup/provisioning_test.go,internal/backup/retention_test.go,internal/backup/runner.go,internal/backup/runner_test.go,internal/backup/scheduler.go,internal/backup/scheduler_test.go,internal/backup/status.go,internal/backup/token_vault.go,internal/backup/token_vault_test.go,internal/billing/billing_test.go,internal/githubrestore/restore_test.go,internal/githubrestore/roundtrip_test.go,internal/services/json_processor_integration_test.go,internal/services/processors_error_scenarios_test.go,internal/testutil/generic_test_runner.go,internal/webapp/handlers/settings_api.go,pkg/backup/envelope.go,pkg/backup/ndjson.go,pkg/backup/store.go,pkg/backup/store_test.go,pkg/ids/ids_test.go,pkg/schema/types.go,test/integration/event_sourcing_test.go,test/integration/export_scheduler_db_test.go,test/integration/unified_database_test.go
+Standup-Killer	DRIFTED	retraction,exclusions,	18
+StopTube	DRIFTED	retraction,exclusions,	27
+storbi	DRIFTED	retraction,exclusions,	18
+superb-gh-milestone-extention	DRIFTED	run.go,retraction,exclusions,	27
+template-air	DRIFTED	retraction,exclusions,	27
+template-arch-lint	DRIFTED	retraction,exclusions,	18
+template-AUTHORS	DRIFTED	retraction,exclusions,	18
+template-CLI	DRIFTED	retraction,exclusions,	18
+template-CONTRIBUTING	DRIFTED	retraction,exclusions,	18
+template-github-actions	DRIFTED	retraction,exclusions,	18
+template-graphs	DRIFTED	retraction,exclusions,	36
+template-readme	DRIFTED	deprecation-swap,retraction,exclusions,	99
+templates	DRIFTED	run.go,retraction,exclusions,	27
+terraform-diagrams-aggregator	DRIFTED	retraction,exclusions,	18
+terraform-to-d2	DRIFTED	retraction,exclusions,	18
+testing	DRIFTED	retraction,exclusions,	18
+timesheets	DRIFTED	retraction,exclusions,	18
+todo-list-ai-go	DRIFTED	retraction,exclusions,	18
+typespec-eventsourcing	GATE_UNEXPECTED_FILES:.golangci.yml,packages/typespec-eventsourcing-emitter/tests/integration/emitter/output/internal/domain/user.go
+universal-workflow	DRIFTED	retraction,exclusions,	18
+vision-review-agent	DRIFTED	retraction,exclusions,	18
+wise-go	DRIFTED	run.go,caps,retraction,formatters,exclusions,	44
+yt-history-intel	DRIFTED	retraction,exclusions,	18
+Zlota44	DRIFTED	retraction,exclusions,	18

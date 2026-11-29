@@ -1,0 +1,86 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index a9bf934..780d0fc 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -16,13 +16,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -379,7 +377,7 @@ linters:
+       - text: weak cryptographic primitive
+         linters:
+           - gosec
+-      - text: "unused-parameter: parameter .+ seems to be unused"
++      - text: 'unused-parameter: parameter .+ seems to be unused'
+         linters:
+           - revive
+       - path: _test\.go$
+@@ -545,9 +543,5 @@ formatters:
+       - _enum\.go$
+       - _templ\.go$
+ issues:
+-  # 0 = unlimited. Intentional (owner decision 2026-11-02): this repo targets 0
+-  # issues, so truncating the report would only hide real findings. Line length
+-  # is enforced by the golines formatter (max-len: 120), so the lll linter was
+-  # removed as redundant.
+   max-issues-per-linter: 0
+   max-same-issues: 0
+diff --git a/pkg/cmdguard/v4/cli_flag_reuse_test.go b/pkg/cmdguard/v4/cli_flag_reuse_test.go
+index d67d0c0..40f2558 100644
+--- a/pkg/cmdguard/v4/cli_flag_reuse_test.go
++++ b/pkg/cmdguard/v4/cli_flag_reuse_test.go
+@@ -6,13 +6,14 @@ import (
+ 	"io"
+ 	"testing"
+ 
+-	"github.com/larsartmann/cmdguard/v4/pkg/testutil"
+ 	"github.com/spf13/cobra"
++
++	"github.com/larsartmann/cmdguard/v4/pkg/testutil"
+ )
+ 
+ type reuseConfig struct {
+-	Apply     bool   `flag:"apply" help:"Apply changes"`
+-	Directory string `flag:"directory" default:"/tmp" help:"Working directory"`
++	Apply     bool   `flag:"apply"     help:"Apply changes"`
++	Directory string `flag:"directory" help:"Working directory" default:"/tmp"`
+ }
+ 
+ func TestExecuteWithArgs_FlagValuesDoNotLeakAcrossExecutes(t *testing.T) {
+diff --git a/pkg/cmdguard/v4/config_strict_test.go b/pkg/cmdguard/v4/config_strict_test.go
+index 5328b06..645a95b 100644
+--- a/pkg/cmdguard/v4/config_strict_test.go
++++ b/pkg/cmdguard/v4/config_strict_test.go
+@@ -17,9 +17,9 @@ type strictServerConfig struct {
+ }
+ 
+ type strictFixtureConfig struct {
+-	LogLevel string              `flag:"log-level" default:"info" env:"LOG_LEVEL" help:"Log level"`
++	LogLevel string               `flag:"log-level" default:"info" env:"LOG_LEVEL" help:"Log level"`
+ 	Servers  []strictServerConfig // no flag tag → array of config groups
+-	Server   strictServerConfig  // no flag tag → nested config group
++	Server   strictServerConfig   // no flag tag → nested config group
+ }
+ 
+ // writeConfigFile writes content to a uniquely named file inside a temp dir.
+@@ -175,7 +175,9 @@ func TestStrictConfigKeys_NoKeySuggestionWhenNothingIsClose(t *testing.T) {
+ func TestWithBatteries_EnablesStrictConfigKeys(t *testing.T) {
+ 	t.Parallel()
+ 
+-	type cfg struct{ Name string `flag:"name"` }
++	type cfg struct {
++		Name string `flag:"name"`
++	}
+ 
+ 	plain, err := NewCLI("app", "app", cfg{})
+ 	testutil.AssertNoError(t, err)

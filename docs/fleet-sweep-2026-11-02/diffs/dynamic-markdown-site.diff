@@ -1,0 +1,34 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index a2ef176..3bec90c 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -16,13 +16,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+diff --git a/internal/container/container_test.go b/internal/container/container_test.go
+index 6b10859..366fa3f 100644
+--- a/internal/container/container_test.go
++++ b/internal/container/container_test.go
+@@ -59,7 +59,10 @@ func runInSubprocess(t *testing.T) {
+ 		}
+ 	}
+ 
+-	cmd := exec.CommandContext(context.Background(), os.Args[0], args...) //nolint:golines // test binary path, not user input
++	cmd := exec.CommandContext(
++		context.Background(),
++		os.Args[0],
++		args...) //nolint:golines // test binary path, not user input
+ 
+ 	cmd.Env = append(os.Environ(), "GO_TEST_SUBPROCESS=1")
+ 

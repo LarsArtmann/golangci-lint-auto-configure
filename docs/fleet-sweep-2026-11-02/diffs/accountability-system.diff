@@ -1,0 +1,306 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index 5af4eec..7544473 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -1,7 +1,7 @@
+ version: "2"
+ run:
+   timeout: 5m
+-  go: 1.27.1
++  go: "1.27"
+   build-tags:
+     - goexperiment.arenas
+     - goexperiment.goroutineleakprofile
+@@ -16,13 +16,11 @@ output:
+   formats: {}
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -264,13 +262,12 @@ linters:
+     rules:
+       - path: _test\.go
+         linters:
+-          - exhaustruct
++          - exhaustruct_v5
+           - testpackage
+           - gochecknoglobals
+           - funlen
+           - cyclop
+           - goconst
+-          - exhaustruct_v5
+           - forcetypeassert
+           - gosec
+           - errcheck
+@@ -322,5 +319,5 @@ formatters:
+       - _templ\.go$
+       - internal/database/queries/
+ issues:
+-  max-issues-per-linter: 50
+-  max-same-issues: 10
++  max-issues-per-linter: 0
++  max-same-issues: 0
+diff --git a/internal/cqrs/persistence_test.go b/internal/cqrs/persistence_test.go
+index 50c00df..d8225bf 100644
+--- a/internal/cqrs/persistence_test.go
++++ b/internal/cqrs/persistence_test.go
+@@ -10,7 +10,6 @@ import (
+ 
+ 	"github.com/LarsArtmann/accountability-system/internal/domain/goal"
+ 	"github.com/larsartmann/go-cqrs-lite/id/v4"
+-
+ 	_ "github.com/mattn/go-sqlite3"
+ )
+ 
+diff --git a/internal/database/converters_test.go b/internal/database/converters_test.go
+index 8a71c3e..5ad0a4d 100644
+--- a/internal/database/converters_test.go
++++ b/internal/database/converters_test.go
+@@ -5,9 +5,8 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	. "github.com/onsi/gomega"
+-
+ 	"github.com/LarsArtmann/accountability-system/internal/database/queries"
++	. "github.com/onsi/gomega"
+ )
+ 
+ func TestNullStringToPtr(t *testing.T) {
+diff --git a/internal/domain/goal/properties_test.go b/internal/domain/goal/properties_test.go
+index df06e8d..ebb4fe0 100644
+--- a/internal/domain/goal/properties_test.go
++++ b/internal/domain/goal/properties_test.go
+@@ -101,7 +101,13 @@ func genPatch() gopter.Gen {
+ 	})
+ }
+ 
+-func mustCreateEvent(t *testing.T, eventType event.Type, streamID id.AggregateID, version event.Version, payload any) event.Event {
++func mustCreateEvent(
++	t *testing.T,
++	eventType event.Type,
++	streamID id.AggregateID,
++	version event.Version,
++	payload any,
++) event.Event {
+ 	t.Helper()
+ 
+ 	evt, err := event.New(eventType, streamID, AggregateType, version, payload)
+diff --git a/internal/services/auth_service_sql.go b/internal/services/auth_service_sql.go
+index b45a133..121a092 100644
+--- a/internal/services/auth_service_sql.go
++++ b/internal/services/auth_service_sql.go
+@@ -481,7 +481,8 @@ func (s *AuthService) RequestPasswordReset(req *models.PasswordResetRequest) err
+ 	subject := "Reset your accountability-system password"
+ 	body := fmt.Sprintf(
+ 		"Hello %s,\n\nYou requested a password reset. Use this one-time token within the next hour:\n\n%s\n\nIf you did not request this, you can safely ignore this email.",
+-		user.Username.String, resetToken,
++		user.Username.String,
++		resetToken,
+ 	)
+ 	if err := s.mailer.Send(context.Background(), req.Email, subject, body); err != nil {
+ 		return fmt.Errorf("failed to dispatch reset email: %w", err)
+diff --git a/pkg/config/config_test.go b/pkg/config/config_test.go
+index daaa80e..8303d06 100644
+--- a/pkg/config/config_test.go
++++ b/pkg/config/config_test.go
+@@ -1,8 +1,9 @@
+ package config
+ 
+ import (
+-	. "github.com/onsi/gomega"
+ 	"testing"
++
++	. "github.com/onsi/gomega"
+ )
+ 
+ func TestConfigLoad(t *testing.T) {
+diff --git a/pkg/handlers/checkin_handler.go b/pkg/handlers/checkin_handler.go
+index f95e30a..59da0fc 100644
+--- a/pkg/handlers/checkin_handler.go
++++ b/pkg/handlers/checkin_handler.go
+@@ -143,8 +143,14 @@ func (h *CheckInHandler) Submit(w http.ResponseWriter, r *http.Request) {
+ 	// Validate daily scores so bad requests fail with 400 instead of a
+ 	// database CHECK-constraint 500
+ 	if invalid := invalidScoreFields(req.Scores); len(invalid) > 0 {
+-		uniflow.RespondWithValidationError(w, strings.Join(invalid, ", "),
+-			fmt.Sprintf("invalid or missing scores: %s (each score must be between 1 and 10)", strings.Join(invalid, ", ")))
++		uniflow.RespondWithValidationError(
++			w,
++			strings.Join(invalid, ", "),
++			fmt.Sprintf(
++				"invalid or missing scores: %s (each score must be between 1 and 10)",
++				strings.Join(invalid, ", "),
++			),
++		)
+ 
+ 		return
+ 	}
+diff --git a/pkg/handlers/reports_daily.go b/pkg/handlers/reports_daily.go
+index 364b7e8..baa354a 100644
+--- a/pkg/handlers/reports_daily.go
++++ b/pkg/handlers/reports_daily.go
+@@ -3,13 +3,12 @@ package handlers
+ import (
+ 	"context"
+ 	"database/sql"
++	"errors"
+ 	"fmt"
+ 	"math"
+ 	"net/http"
+ 	"time"
+ 
+-	"errors"
+-
+ 	"github.com/LarsArtmann/accountability-system/internal/database/queries"
+ 	apperrors "github.com/LarsArtmann/accountability-system/pkg/errors"
+ 	"github.com/LarsArtmann/accountability-system/pkg/uniflow"
+diff --git a/pkg/handlers/reports_handler.go b/pkg/handlers/reports_handler.go
+index 33a5f21..5d6d18b 100644
+--- a/pkg/handlers/reports_handler.go
++++ b/pkg/handlers/reports_handler.go
+@@ -4,14 +4,13 @@ import (
+ 	"database/sql"
+ 	"log/slog"
+ 	"math"
+-
+-	"github.com/LarsArtmann/accountability-system/pkg/utils"
+ 	"net/http"
+ 	"time"
+ 
+ 	"github.com/LarsArtmann/accountability-system/internal/database/queries"
+ 	"github.com/LarsArtmann/accountability-system/internal/services"
+ 	"github.com/LarsArtmann/accountability-system/pkg/config"
++	"github.com/LarsArtmann/accountability-system/pkg/utils"
+ 	"github.com/samber/do/v2"
+ )
+ 
+diff --git a/pkg/mail/mailer.go b/pkg/mail/mailer.go
+index 74c71df..f3940be 100644
+--- a/pkg/mail/mailer.go
++++ b/pkg/mail/mailer.go
+@@ -64,8 +64,13 @@ func (m *SMTPMailer) Send(ctx context.Context, to, subject, body string) error {
+ 		from = m.config.Username
+ 	}
+ 
+-	msg := fmt.Sprintf("From: %s\r\nTo: %s\r\nSubject: %s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n%s",
+-		from, to, subject, body)
++	msg := fmt.Sprintf(
++		"From: %s\r\nTo: %s\r\nSubject: %s\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\n\r\n%s",
++		from,
++		to,
++		subject,
++		body,
++	)
+ 
+ 	auth := smtp.PlainAuth("", m.config.Username, m.config.Password, m.config.Host)
+ 
+diff --git a/pkg/uniflow/common_test.go b/pkg/uniflow/common_test.go
+index 7d9c437..ea7fdb7 100644
+--- a/pkg/uniflow/common_test.go
++++ b/pkg/uniflow/common_test.go
+@@ -2,8 +2,9 @@ package uniflow
+ 
+ import (
+ 	"errors"
+-	. "github.com/onsi/gomega"
+ 	"testing"
++
++	. "github.com/onsi/gomega"
+ )
+ 
+ // Static errors for testing to satisfy err113 lint rule.
+diff --git a/pkg/uniflow/types_test.go b/pkg/uniflow/types_test.go
+index e35d7d8..74eb903 100644
+--- a/pkg/uniflow/types_test.go
++++ b/pkg/uniflow/types_test.go
+@@ -2,8 +2,9 @@ package uniflow
+ 
+ import (
+ 	"errors"
+-	. "github.com/onsi/gomega"
+ 	"testing"
++
++	. "github.com/onsi/gomega"
+ )
+ 
+ // errTestTokenExpired is a static error for testing to satisfy err113 lint rule.
+diff --git a/pkg/utils/id_test.go b/pkg/utils/id_test.go
+index 7566e63..1b78f74 100644
+--- a/pkg/utils/id_test.go
++++ b/pkg/utils/id_test.go
+@@ -1,9 +1,10 @@
+ package utils
+ 
+ import (
+-	. "github.com/onsi/gomega"
+ 	"regexp"
+ 	"testing"
++
++	. "github.com/onsi/gomega"
+ )
+ 
+ const urlSafePattern = "^[A-Za-z0-9_-]+$"
+diff --git a/test/job_application_simple_test.go b/test/job_application_simple_test.go
+index 4e5668a..b9ff1eb 100644
+--- a/test/job_application_simple_test.go
++++ b/test/job_application_simple_test.go
+@@ -4,12 +4,12 @@ import (
+ 	"bytes"
+ 	"context"
+ 	"encoding/json/v2"
+-	. "github.com/onsi/gomega"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"testing"
+ 
+ 	"github.com/LarsArtmann/accountability-system/pkg/uniflow"
++	. "github.com/onsi/gomega"
+ )
+ 
+ // SimpleCheckInRequest represents a check-in submission without custom validation.
+diff --git a/test/steps/auth_steps.go b/test/steps/auth_steps.go
+index e5e7320..658117d 100644
+--- a/test/steps/auth_steps.go
++++ b/test/steps/auth_steps.go
+@@ -2,6 +2,7 @@ package steps
+ 
+ import (
+ 	"bytes"
++	"encoding/json"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -10,8 +11,6 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	"encoding/json"
+-
+ 	"github.com/cucumber/godog"
+ )
+ 
+diff --git a/test/steps/goals_steps.go b/test/steps/goals_steps.go
+index 57f6d09..b899b62 100644
+--- a/test/steps/goals_steps.go
++++ b/test/steps/goals_steps.go
+@@ -180,7 +180,10 @@ func InitializeGoalsScenario(sc *godog.ScenarioContext) {
+ 	sc.Step(`^the goals API should return status (\d+)$`, ctx.theResponseStatusShouldBe)
+ 	sc.Step(`^I fetch that goal by ID$`, ctx.iFetchThatGoalByID)
+ 	sc.Step(`^the fetched goal title should be "([^"]*)"$`, ctx.theFetchedGoalTitleShouldBe)
+-	sc.Step(`^the fetched goal title should be the captured goal title$`, ctx.theFetchedGoalTitleShouldBeTheCapturedTitle)
++	sc.Step(
++		`^the fetched goal title should be the captured goal title$`,
++		ctx.theFetchedGoalTitleShouldBeTheCapturedTitle,
++	)
+ 	sc.Step(`^I list all goals$`, ctx.iListAllGoals)
+ 	sc.Step(`^the goal list should contain at least (\d+) goals?$`, ctx.theGoalListShouldContainAtLeastGoals)
+ 	sc.Step(`^I update the goal title to "([^"]*)"$`, ctx.iUpdateTheGoalTitleTo)

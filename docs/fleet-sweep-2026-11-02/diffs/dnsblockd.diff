@@ -1,0 +1,157 @@
+diff --git a/.golangci.yml b/.golangci.yml
+index b7d2f567..e4021e1d 100644
+--- a/.golangci.yml
++++ b/.golangci.yml
+@@ -19,13 +19,11 @@ output:
+       path: stdout
+ linters:
+   enable:
+-    - arangolint
+     - asasalint
+     - asciicheck
+     - bidichk
+     - bodyclose
+     - canonicalheader
+-    - clickhouselint
+     - containedctx
+     - contextcheck
+     - copyloopvar
+@@ -142,15 +140,15 @@ linters:
+             - desc: the analytics engine stays below the unbound processor (T340 mid-layer DAG)
+               pkg: github.com/larsartmann/dnsblockd/internal/processor
+           files:
+-            - "!$test"
+-            - "**/internal/analytics/**"
++            - '!$test'
++            - '**/internal/analytics/**'
+         config-no-dns:
+           deny:
+             - desc: config feeds the DNS engine and must not depend on it (T340)
+               pkg: github.com/larsartmann/dnsblockd/internal/dns
+           files:
+-            - "!$test"
+-            - "**/internal/config/**"
++            - '!$test'
++            - '**/internal/config/**'
+         dns-engine-boundary:
+           deny:
+             - desc: the DNS engine stays below config (T340 mid-layer DAG)
+@@ -162,31 +160,31 @@ linters:
+             - desc: the DNS engine stays below the unbound processor (T340 mid-layer DAG)
+               pkg: github.com/larsartmann/dnsblockd/internal/processor
+           files:
+-            - "!$test"
+-            - "**/internal/dns/**"
++            - '!$test'
++            - '**/internal/dns/**'
+         leaf-packages-stay-leaf:
+           deny:
+             - desc: leaf packages stay at zero internal imports (docs/modularization)
+               pkg: github.com/larsartmann/dnsblockd/internal
+           files:
+-            - "!$test"
+-            - "**/internal/cluster/**"
+-            - "**/internal/cryptoutil/**"
+-            - "**/internal/db/**"
+-            - "**/internal/dnsblock/**"
+-            - "**/internal/device/**"
+-            - "**/internal/dns/outcome/**"
+-            - "**/internal/filterdomain/**"
+-            - "**/internal/logging/**"
+-            - "**/internal/opdomain/**"
+-            - "**/internal/otel/**"
+-            - "**/internal/pagination/**"
+-            - "**/internal/policy/**"
+-            - "**/internal/ratelimit/**"
+-            - "**/internal/requestctx/**"
+-            - "**/internal/sdnotify/**"
+-            - "**/internal/sqlutil/**"
+-            - "**/internal/validation/**"
++            - '!$test'
++            - '**/internal/cluster/**'
++            - '**/internal/cryptoutil/**'
++            - '**/internal/db/**'
++            - '**/internal/dnsblock/**'
++            - '**/internal/device/**'
++            - '**/internal/dns/outcome/**'
++            - '**/internal/filterdomain/**'
++            - '**/internal/logging/**'
++            - '**/internal/opdomain/**'
++            - '**/internal/otel/**'
++            - '**/internal/pagination/**'
++            - '**/internal/policy/**'
++            - '**/internal/ratelimit/**'
++            - '**/internal/requestctx/**'
++            - '**/internal/sdnotify/**'
++            - '**/internal/sqlutil/**'
++            - '**/internal/validation/**'
+         middleware-boundary:
+           deny:
+             - desc: HTTP middleware plumbing stays below config (T340 mid-layer DAG)
+@@ -200,8 +198,8 @@ linters:
+             - desc: HTTP middleware plumbing stays below analytics (T340 mid-layer DAG)
+               pkg: github.com/larsartmann/dnsblockd/internal/analytics
+           files:
+-            - "!$test"
+-            - "**/internal/middleware/**"
++            - '!$test'
++            - '**/internal/middleware/**'
+         processor-boundary:
+           deny:
+             - desc: the processor stays below config (T340 mid-layer DAG)
+@@ -213,21 +211,21 @@ linters:
+             - desc: the processor stays below analytics (T340 mid-layer DAG)
+               pkg: github.com/larsartmann/dnsblockd/internal/analytics
+           files:
+-            - "!$test"
+-            - "**/internal/processor/**"
++            - '!$test'
++            - '**/internal/processor/**'
+         server-hub-only-cmd:
+           deny:
+             - desc: server is the application hub; only cmd may import it (docs/modularization)
+               pkg: github.com/larsartmann/dnsblockd/internal/server
+           files:
+-            - "!**/cmd/**"
+-            - "!**/internal/server/**"
++            - '!**/cmd/**'
++            - '!**/internal/server/**'
+         testutil-test-only:
+           deny:
+             - desc: testutil is test-only infrastructure (FM#3)
+               pkg: github.com/larsartmann/dnsblockd/internal/testutil
+           files:
+-            - "!$test"
++            - '!$test'
+         tracking-boundary:
+           deny:
+             - desc: tracking stays below config (T340 mid-layer DAG)
+@@ -239,15 +237,15 @@ linters:
+             - desc: tracking stays below the unbound processor (T340 mid-layer DAG)
+               pkg: github.com/larsartmann/dnsblockd/internal/processor
+           files:
+-            - "!$test"
+-            - "**/internal/tracking/**"
++            - '!$test'
++            - '**/internal/tracking/**'
+         views-no-dns-engine:
+           deny:
+             - desc: views must not import the DNS engine; contract types live in internal/dnsblock (T334)
+               pkg: github.com/larsartmann/dnsblockd/internal/dns
+           files:
+-            - "!$test"
+-            - "**/internal/server/views/**"
++            - '!$test'
++            - '**/internal/server/views/**'
+     errcheck:
+       exclude-functions:
+         - (*os.File).Close
+@@ -474,7 +472,7 @@ linters:
+       - text: Function .*\$[0-9].* should pass the context parameter
+         linters:
+           - contextcheck
+-      - text: "^embedlit:"
++      - text: '^embedlit:'
+         linters:
+           - modernize
+       - path: _test\.go
