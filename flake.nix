@@ -132,7 +132,14 @@
                 export CGO_ENABLED=1
                 export GOEXPERIMENT=jsonv2
                 export GOPRIVATE=github.com/larsartmann/*,github.com/LarsArtmann/*
-                export GOCACHE="''${XDG_CACHE_HOME:-$HOME/.cache}/golangci-lint-auto-configure-lint"
+                # Go build cache: THE standard /mnt/buildcache/go-build (owner
+                # directive 2026-11-29 — no private ~/.cache/<project> Go
+                # caches). A caller's GOCACHE wins; machines without
+                # /mnt/buildcache keep go's own XDG default.
+                export GOCACHE="''${GOCACHE:-/mnt/buildcache/go-build}"
+                if [ "$GOCACHE" = /mnt/buildcache/go-build ] && [ ! -d "$GOCACHE" ]; then
+                  export GOCACHE="''${XDG_CACHE_HOME:-$HOME/.cache}/go-build"
+                fi
                 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
                 exec ${pkgs.golangci-lint}/bin/golangci-lint run --config=.golangci.yml --timeout=10m "$@"
               '';
