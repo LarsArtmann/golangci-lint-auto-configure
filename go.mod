@@ -4,14 +4,14 @@ go 1.27
 
 require (
 	charm.land/fang/v2 v2.0.1
-	charm.land/lipgloss/v2 v2.0.6
+	charm.land/lipgloss/v2 v2.1.1
 	charm.land/log/v2 v2.0.1
 	github.com/LarsArtmann/gogenfilter/v3 v3.7.0
 	github.com/a-h/templ v0.3.1118
-	github.com/larsartmann/go-atomic-write v0.6.2
+	github.com/larsartmann/go-atomic-write v0.7.0
 	github.com/larsartmann/go-error-family v0.12.0
-	github.com/larsartmann/go-finding v1.15.1
-	github.com/larsartmann/linter-autoconfigure-sdk v0.8.1
+	github.com/larsartmann/go-finding v1.16.0
+	github.com/larsartmann/linter-autoconfigure-sdk v0.9.0
 	github.com/onsi/ginkgo/v2 v2.34.0
 	github.com/onsi/gomega v1.44.0
 	github.com/pelletier/go-toml/v2 v2.4.3
