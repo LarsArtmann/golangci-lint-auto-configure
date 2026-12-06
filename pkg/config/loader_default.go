@@ -13,16 +13,6 @@ import (
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/types"
 )
 
-// LinterList represents the JSON output from golangci-lint linters command.
-type LinterList struct {
-	Enabled []struct {
-		Name string `json:"name"`
-	} `json:"Enabled"`
-	Disabled []struct {
-		Name string `json:"name"`
-	} `json:"Disabled"`
-}
-
 // getAllLinterNames fetches all available linter names from golangci-lint.
 func (l *Loader) getAllLinterNames(ctx context.Context) ([]types.LinterName, error) {
 	ctx, cancel := context.WithTimeout(ctx, LintersTimeout)

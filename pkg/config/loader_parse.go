@@ -1,34 +1,13 @@
 package config
 
 import (
-	"bytes"
-	"encoding/json/v2"
 	"maps"
 
 	"charm.land/log/v2"
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/types"
 	"github.com/pelletier/go-toml/v2"
 	"go.yaml.in/yaml/v3"
 )
-
-// unmarshalConfig unmarshals data into a types.Config based on the format.
-func unmarshalConfig(data []byte, format ConfigFormat, config *types.Config) error {
-	switch format {
-	case ConfigFormatTOML:
-		return toml.Unmarshal(data, config)
-	case ConfigFormatJSON:
-		return json.Unmarshal(data, config)
-	case ConfigFormatYAML:
-		decoder := yaml.NewDecoder(bytes.NewReader(data))
-		decoder.KnownFields(false)
-
-		return decoder.Decode(config)
-	default:
-		return errorfamily.WrapRejectionf(errUnsupportedConfigFormat, "config.unsupported_format",
-			"format %s", format)
-	}
-}
 
 func migrateLintersSettingsV1(config *types.Config, logger *log.Logger) {
 	if len(config.LintersSettingsV1) == 0 {

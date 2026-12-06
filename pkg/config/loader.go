@@ -1,7 +1,10 @@
 package config
 
 import (
+	"bytes"
 	"context"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"errors"
 	"os"
 	"path/filepath"
@@ -9,10 +12,13 @@ import (
 
 	"charm.land/log/v2"
 	atomicwrite "github.com/larsartmann/go-atomic-write"
+	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/constants"
 	apperrors "github.com/larsartmann/golangci-lint-auto-configure/pkg/errors"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/types"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/utils"
+	"github.com/pelletier/go-toml/v2"
+	"go.yaml.in/yaml/v3"
 )
 
 // ConfigFormat represents the format of a golangci-lint configuration file.
@@ -138,6 +144,24 @@ func detectFormat(path string) ConfigFormat {
 // errUnsupportedConfigFormat is returned for unknown config formats.
 var errUnsupportedConfigFormat = errors.New("unsupported config format")
 
+// unmarshalConfig unmarshals data into a types.Config based on the format.
+func unmarshalConfig(data []byte, format ConfigFormat, config *types.Config) error {
+	switch format {
+	case ConfigFormatTOML:
+		return toml.Unmarshal(data, config)
+	case ConfigFormatJSON:
+		return json.Unmarshal(data, config)
+	case ConfigFormatYAML:
+		decoder := yaml.NewDecoder(bytes.NewReader(data))
+		decoder.KnownFields(false)
+
+		return decoder.Decode(config)
+	default:
+		return errorfamily.WrapRejectionf(errUnsupportedConfigFormat, "config.unsupported_format",
+			"format %s", format)
+	}
+}
+
 // FindConfigFile searches for a golangci-lint config file in the current directory and parent directories.
 func (l *Loader) FindConfigFile(startDir string) (string, error) {
 	for _, name := range constants.DefaultConfigFileNames {
@@ -232,4 +256,48 @@ func (l *Loader) GetLintersEnabled(config *types.Config) []types.LinterName {
 // GetLintersDisabled returns the list of explicitly disabled linters.
 func (l *Loader) GetLintersDisabled(config *types.Config) []types.LinterName {
 	return config.Linters.Disable
+}
+
+// LinterList represents the JSON output from golangci-lint linters command.
+type LinterList struct {
+	Enabled []struct {
+		Name string `json:"name"`
+	} `json:"Enabled"`
+	Disabled []struct {
+		Name string `json:"name"`
+	} `json:"Disabled"`
+}
+
+// marshalConfig marshals a types.Config to bytes based on the format.
+// For YAML, the indent parameter controls the number of spaces per level.
+func marshalConfig(config *types.Config, format ConfigFormat, indent int) ([]byte, error) {
+	switch format {
+	case ConfigFormatTOML:
+		return toml.Marshal(config)
+	case ConfigFormatJSON:
+		return json.Marshal(config, jsontext.WithIndentPrefix(""), jsontext.WithIndent("  "), json.Deterministic(true))
+	case ConfigFormatYAML, "":
+		return marshalYAML(config, indent)
+	}
+
+	return nil, errorfamily.WrapRejectionf(errUnsupportedConfigFormat, "config.unsupported_format",
+		"format %s", format)
+}
+
+// marshalYAML encodes a config using a yaml.Encoder with the given indent.
+func marshalYAML(config *types.Config, indent int) ([]byte, error) {
+	var buf bytes.Buffer
+
+	encoder := yaml.NewEncoder(&buf)
+	encoder.SetIndent(indent)
+
+	if err := encoder.Encode(config); err != nil {
+		return nil, err
+	}
+
+	if err := encoder.Close(); err != nil {
+		return nil, err
+	}
+
+	return buf.Bytes(), nil
 }
