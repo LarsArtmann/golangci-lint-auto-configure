@@ -9,21 +9,17 @@
 package audit
 
 import (
-	"bufio"
 	"context"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json/v2"
-	"log/slog"
 	"os"
 	"path/filepath"
-	"strings"
 	"sync"
 	"time"
 
 	"charm.land/log/v2"
-	errorfamily "github.com/larsartmann/go-error-family"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/utils"
 )
 
@@ -310,179 +306,4 @@ func RepoHashOf(repoPath string) string {
 	sum := sha256.Sum256([]byte(abs))
 
 	return hex.EncodeToString(sum[:])[:repoHashHexDigits]
-}
-
-// ReadAll reads all entries from the ledger file at path.
-// Malformed lines are skipped (crash resilience, mirroring BuildFlow's loader).
-func ReadAll(path string) ([]Entry, error) {
-	file, err := os.Open(path)
-	if err != nil {
-		return nil, errorfamily.WrapTransientf(err, "audit.open_ledger",
-			"open audit ledger %q", path)
-	}
-	defer file.Close()
-
-	var entries []Entry
-
-	scanner := bufio.NewScanner(file)
-	scanner.Buffer(make([]byte, scannerMinBuffer), scannerMaxBuffer)
-
-	for scanner.Scan() {
-		if entry, ok := parseEntry(scanner.Text()); ok {
-			entries = append(entries, entry)
-		}
-	}
-
-	if err := scanner.Err(); err != nil {
-		return nil, errorfamily.WrapTransientf(err, "audit.scan_ledger",
-			"scan audit ledger %q", path)
-	}
-
-	return entries, nil
-}
-
-// parseEntry decodes one JSONL line into an Entry. Returns ok=false for blank or
-// malformed lines (malformed lines are skipped for crash resilience).
-func parseEntry(line string) (Entry, bool) {
-	line = strings.TrimSpace(line)
-	if line == "" {
-		return Entry{}, false
-	}
-
-	var entry Entry
-	if err := json.Unmarshal([]byte(line), &entry); err != nil {
-		return Entry{}, false
-	}
-
-	return entry, true
-}
-
-// PreviouslyAutoEnabled reads the ledger at path and returns the set of linter
-// names that the tool has auto-enabled (ActionAddedToEnable) for the given
-// repoHash. This is used by the fixer to detect regression loops: if a linter
-// was auto-enabled in a previous run and is now absent from both enable and
-// disable, the user deliberately removed it and the tool should not re-add it.
-//
-// Returns nil if path is empty, the file does not exist, or no entries match.
-// Errors are not returned — cycle detection is best-effort and must never block
-// a configure run.
-func PreviouslyAutoEnabled(path, repoHash string) map[string]bool {
-	if path == "" || repoHash == "" {
-		return nil
-	}
-
-	entries, err := ReadAll(path)
-	if err != nil {
-		return nil
-	}
-
-	result := make(map[string]bool)
-
-	for _, entry := range entries {
-		if entry.RepoHash == repoHash && entry.Action == ActionAddedToEnable {
-			result[entry.Linter] = true
-		}
-	}
-
-	return result
-}
-
-const (
-	retentionDays = 90
-	hoursPerDay   = 24
-)
-
-// DefaultRetention returns the default retention period for ledger entries.
-// Entries older than this are purged at the start of each run.
-func DefaultRetention() time.Duration {
-	return time.Duration(retentionDays) * hoursPerDay * time.Hour
-}
-
-// PurgeOlder removes entries older than maxAge from the ledger file and returns
-// the number of entries removed. If no entries are older than maxAge, the file
-// is left untouched.
-func PurgeOlder(path string, maxAge time.Duration) (int, error) {
-	entries, err := ReadAll(path)
-	if err != nil {
-		return 0, err
-	}
-
-	cutoff := time.Now().UTC().Add(-maxAge)
-	kept := make([]Entry, 0, len(entries))
-	purgedCount := 0
-
-	for _, entry := range entries {
-		if entry.Timestamp.Before(cutoff) {
-			purgedCount++
-
-			continue
-		}
-
-		kept = append(kept, entry)
-	}
-
-	if purgedCount == 0 {
-		return 0, nil
-	}
-
-	return purgedCount, rewriteLedger(path, kept)
-}
-
-// Clear truncates the ledger file at path to zero bytes.
-func Clear(path string) error {
-	file, err := os.OpenFile(path, os.O_TRUNC|os.O_CREATE|os.O_WRONLY, filePermissions)
-	if err != nil {
-		return errorfamily.WrapTransientf(err, "audit.clear_ledger",
-			"clear audit ledger %q", path)
-	}
-
-	defer file.Close()
-
-	return nil
-}
-
-// PurgeRetention removes entries older than maxAge from this ledger's file.
-// Best-effort: failures are logged, never returned to the caller.
-func (l *Ledger) PurgeRetention(maxAge time.Duration) {
-	if l == nil || !l.enabled {
-		return
-	}
-
-	purgedCount, err := PurgeOlder(l.path, maxAge)
-	if err != nil {
-		l.logger.Warnf("Audit ledger: retention purge failed: %v", err)
-
-		return
-	}
-
-	if purgedCount > 0 {
-		l.logger.Debugf("Audit ledger: purged %d entries older than %s", purgedCount, maxAge)
-	}
-}
-
-// rewriteLedger rewrites the entire ledger file with the given entries.
-// Used by PurgeOlder to compact the file after removing stale entries.
-func rewriteLedger(path string, entries []Entry) error {
-	file, err := os.Create(path)
-	if err != nil {
-		return errorfamily.WrapTransientf(err, "audit.rewrite_ledger",
-			"rewrite audit ledger %q", path)
-	}
-	defer file.Close()
-
-	for _, entry := range entries {
-		line, err := json.Marshal(entry, json.Deterministic(true))
-		if err != nil {
-			slog.Warn("audit ledger: skipping unmarshalable entry during compaction", "error", err)
-
-			continue
-		}
-
-		if _, err := file.Write(append(line, '\n')); err != nil {
-			return errorfamily.WrapTransientf(err, "audit.write_ledger",
-				"write audit ledger %q", path)
-		}
-	}
-
-	return nil
 }
