@@ -295,3 +295,4 @@ func (d *Detector) hasAPICodePatterns() bool {
 
 	return found
 }
+
