@@ -20,7 +20,7 @@
     };
 
     gogenfilter = {
-      url = "github:LarsArtmann/gogenfilter?ref=refs/tags/v3.6.0";
+      url = "github:LarsArtmann/gogenfilter?ref=refs/tags/v3.7.0";
       flake = false;
     };
   };
@@ -98,6 +98,10 @@
           pkgs.pre-commit
           pkgs.gcc
           pkgs.markdownlint-cli2
+          pkgs.vulnix
+          pkgs.shellcheck
+          pkgs.dprint
+          pkgs.lychee
         ];
 
         enableNixfmt = true;
