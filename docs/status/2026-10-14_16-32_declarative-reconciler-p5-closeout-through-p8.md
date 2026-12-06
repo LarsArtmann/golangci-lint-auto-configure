@@ -127,7 +127,7 @@ gone.
 
 ## c) NOT done (the honest list)
 
-1. **Legacy imperative engine deletion** (the big one, deliberately deferred as ONE future
+~~1. **Legacy imperative engine deletion** (the big one, deliberately deferred as ONE future
    commit): `SetEngine`/`Engine` field, `applyLintersFix`/`applyAllFixes`/`applyAndSave`,
    `runPreFlightChecks`, `checkDryRunEarlyReturns` + dry-run calculators, `fixCounts`,
    `configChangeRecorder`, `fixer_audit.go` snapshot diffing (`recordConfigChanges`,
@@ -139,27 +139,27 @@ gone.
    `fixer_config_internal_test.go` legacy specs, `TestParityCorpus` +
    `TestParityCorpusIdempotent` — keep `TestParityCorpusConverge`), and the CI `parity` job
    repoint. Est. ~1.7k lines plus test debris. Everything it needs to be safe (corpus,
-   pin matrix, self-host) is already green on the new engine.
-2. **Compat-view deletion** (T27.1 remainder): the legacy maps in
+   pin matrix, self-host) is already green on the new engine.~~ done at `0231397`, `a8ef863`, `8489d08`
+~~2. **Compat-view deletion** (T27.1 remainder): the legacy maps in
    `linter_policy_views.go`/`rules.go`/`config.go` (priorities, reasons, deprecated,
    disabled, never-auto-enable, noise, min-versions, project-specific, settings maps) and
    their views-parity goldens — after porting the ~40 remaining consumers to
-   `PolicyRecord`/table queries.
+   `PolicyRecord`/table queries.~~ done at `404dd02`, `57d1f69`
 3. **`analyze` command still on `AnalyzeConfig`/`ConfigAnalysis`** (text/json wire kept
    intentionally stable this release; SARIF/finding ports exist but are wired only into
    `report`). Decide and execute in the next release window.
-4. **Pin matrix other cells** (only the v2.14.0 cell was run this session).
-5. **AGENTS.md re-audit of remaining gotchas** that still describe the two-engine world
+~~4. **Pin matrix other cells** (only the v2.14.0 cell was run this session).~~ done at `ef60545`
+~~5. **AGENTS.md re-audit of remaining gotchas** that still describe the two-engine world
    (#21 golden workflow fine; #26/#30 legacy mentions; #28 generate-settings flag-default
-   sync not re-verified against the derived minimum).
-6. **`scripts/validate_linter_data.go`**: still referenced by docs; needs a pass to confirm
-   it reads only table/views (was out of scope today).
+   sync not re-verified against the derived minimum).~~ done at `e30d52f`, `22bcd07`
+~~6. **`scripts/validate_linter_data.go`**: still referenced by docs; needs a pass to confirm
+   it reads only table/views (was out of scope today).~~ done — verified: script imports pkg/constants only, reads LinterPolicies/PolicyRecord (scripts/validate_linter_data.go:26,41,47,94) and the view maps are gone; still the documented validator (AGENTS.md gotcha 11)
 7. **Evaluation golden corpus**: only the HTML golden exists; no golden fixtures for the
    JSON/SARIF evaluation outputs.
 8. **`ExclusionRuleConfig` dedupe hardening** (dedupe of successor listed twice in one rule
    is spec-pinned, but no fuzz coverage on the sweep).
-9. **Roadmap/README user-facing docs** still describe the legacy engine as default in
-   places (README quickstart output examples).
+~~9. **Roadmap/README user-facing docs** still describe the legacy engine as default in
+   places (README quickstart output examples).~~ done — README.md no longer mentions a legacy/second engine anywhere (rg legacy README.md = 0 hits; README de-drifted 2026-11-02, docs/status/2026-11-02_01-19 docs-health fifth sweep a8)
 10. **`DeriveTier` AsOf sourcing** (T24.1): Evidence rows for funlen/gochecknoglobals/
     ireturn/wrapcheck carry zero timestamps; only exhaustruct_v5 has a real measurement.
 
@@ -209,25 +209,25 @@ gone.
 
 ## f) Next steps (prioritized)
 
-1. Delete the legacy engine (scope in c.1) as one atomic commit; delete
+~~1. Delete the legacy engine (scope in c.1) as one atomic commit; delete
    `SetEngine`/`Engine`, repoint the CI parity job to `TestParityCorpusConverge`, drop the
-   legacy parity tests.
-2. Delete `Fixer.reader`/`ledgerReader` cycle detection and the dry-run early-return
+   legacy parity tests.~~ done at `0231397`, `a8ef863`, `8489d08`
+~~2. Delete `Fixer.reader`/`ledgerReader` cycle detection and the dry-run early-return
    machinery with it; update `audit` subcommand docs (PreviouslyAutoEnabled remains queryable
-   history).
-3. Port the ~40 remaining view consumers to the table and delete the compat views +
-   views-parity goldens (c.2).
+   history).~~ **NOT-DO — cycle detection was not deleted but REBUILT declaratively: ledgerReader stays in pkg/linter/fixer.go:84, cycleSuppressionCandidates + ConvergeOptions.CycleSuppressed + never-enable sidecar offer shipped at 634b904; audit subcommand docs already describe PreviouslyAutoEnabled as queryable history (AGENTS.md gotcha 17).**
+~~3. Port the ~40 remaining view consumers to the table and delete the compat views +
+   views-parity goldens (c.2).~~ done at `404dd02`, `57d1f69`
 4. Port the `analyze` command to `Evaluation` (or explicitly freeze it as the
    observation surface) — resolve the split input story (c.3).
 5. Add JSON/SARIF evaluation golden fixtures (c.7).
-6. Run the remaining pin-matrix cells (v2.12.0 binary) + a fleet-style smoke over 3-5
-   sibling repos' real configs (c.4, mirrors TODO_LIST "fleet sweep").
+~~6. Run the remaining pin-matrix cells (v2.12.0 binary) + a fleet-style smoke over 3-5
+   sibling repos' real configs (c.4, mirrors TODO_LIST "fleet sweep").~~ done — CI e2e-pin-matrix job runs 5 cells v2.10.1/v2.12.0/v2.13.2/v2.14.0/v2.15.0 (.github/workflows/ci.yml:106, ef60545); fleet smoke superseded by the full 143-repo sweep, docs/status/2026-11-02_13-12_fleet-sweep-complete-143-repos.md
 7. Fill Evidence AsOf/measurement provenance for the four derived noise linters (c.10).
-8. Re-audit AGENTS.md gotchas #26/#28/#30 and README quickstart against the one-engine
-   reality (c.5, c.9).
-9. Confirm `cmd/generate-settings -min-tool-version` default equals the derived minimum
-   (gotcha #28 rule).
-10. Re-run `scripts/validate_linter_data.go` (or retire it) once views are gone (c.6).
+~~8. Re-audit AGENTS.md gotchas #26/#28/#30 and README quickstart against the one-engine
+   reality (c.5, c.9).~~ done at `e30d52f`, `22bcd07`
+~~9. Confirm `cmd/generate-settings -min-tool-version` default equals the derived minimum
+   (gotcha #28 rule).~~ done — flag default is the derived constant itself: flag.String("min-tool-version", constants.MinGolangCILintVersion, ...) at cmd/generate-settings/main.go:59 (since 6748528), so the two cannot drift
+~~10. Re-run `scripts/validate_linter_data.go` (or retire it) once views are gone (c.6).~~ done — views are gone (404dd02); script reads only the policy table (scripts/validate_linter_data.go:26,41,47,94)
 11. Dogfood: run `configure` (non-check) on the repo once and commit the resulting
     ledger-visible audit trail as a demo of `audit` output.
     12-50. Remaining plan micro-tasks all live in the plan doc §6 (T27.3-T27.6 docs polish,

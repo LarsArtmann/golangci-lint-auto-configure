@@ -266,6 +266,7 @@ func (d *Detector) hasMainPackage() bool {
 
 	return found
 }
+
 func (d *Detector) hasAPICodePatterns() bool {
 	found := false
 
