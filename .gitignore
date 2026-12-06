@@ -3,6 +3,8 @@ bin/
 /golangci-lint-auto-configure
 /generate-settings
 /generate-schema-fixture
+/gen-policy-table
+/api-usage
 *.exe
 *.exe~
 *.dll

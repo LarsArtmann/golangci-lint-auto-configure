@@ -27,34 +27,35 @@ CONTEXTISH = re.compile(r"^[-+]\s*$")
 def classify(path):
     anomalies = []
     buckets = set()
-    for line in open(path):
-        line = line.rstrip("\n")
-        if line.startswith(("diff --git", "index ", "@@", "--- ", "+++ ")):
-            continue
-        if line.startswith(" ") or line == "":
-            continue
-        body = line[1:]
-        if COMMENT.match(line) or CONTEXTISH.match(line):
-            continue
-        if RETRACT.match(line):
-            buckets.add("retraction")
-            continue
-        if RUNGO.match(line):
-            buckets.add("run.go")
-            continue
-        if CAPS.search(body):
-            buckets.add("caps")
-            continue
-        if QUOTE.match(line.replace(" ", "", 0)):
-            buckets.add("quote-flip")
-            continue
-        if SWAP.search(body):
-            buckets.add("deprecation-sweep")
-            continue
-        if ENABLE.match(line):
-            buckets.add("structure")
-            continue
-        anomalies.append(line)
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            line = line.rstrip("\n")
+            if line.startswith(("diff --git", "index ", "@@", "--- ", "+++ ")):
+                continue
+            if line.startswith(" ") or line == "":
+                continue
+            body = line[1:]
+            if COMMENT.match(line) or CONTEXTISH.match(line):
+                continue
+            if RETRACT.match(line):
+                buckets.add("retraction")
+                continue
+            if RUNGO.match(line):
+                buckets.add("run.go")
+                continue
+            if CAPS.search(body):
+                buckets.add("caps")
+                continue
+            if QUOTE.match(line.replace(" ", "", 0)):
+                buckets.add("quote-flip")
+                continue
+            if SWAP.search(body):
+                buckets.add("deprecation-sweep")
+                continue
+            if ENABLE.match(line):
+                buckets.add("structure")
+                continue
+            anomalies.append(line)
     return sorted(buckets), anomalies
 
 

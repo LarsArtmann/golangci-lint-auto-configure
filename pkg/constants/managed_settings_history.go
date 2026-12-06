@@ -70,12 +70,13 @@ var ManagedSettingsHistory = []ManagedSettingsGeneration{
 }
 
 // HashSettingsBlock returns a canonical content hash for a settings block.
-// Canonical form is compact JSON: encoding/json sorts map keys at every
-// level, so structurally equal blocks hash identically regardless of Go map
-// iteration or YAML document order; list order is preserved because it is
-// semantic.
+// Canonical form is compact JSON: byte stability comes from the explicit
+// json.Deterministic(true) option (encoding/json/v2 does not sort map keys
+// by default), so structurally equal blocks hash identically regardless of
+// Go map iteration or YAML document order; list order is preserved because
+// it is semantic.
 func HashSettingsBlock(block map[string]any) string {
-	canonical, err := json.Marshal(block)
+	canonical, err := json.Marshal(block, json.Deterministic(true))
 	if err != nil {
 		// map[string]any with JSON-representable values cannot fail to
 		// marshal; a failure means a caller built an impossible block and

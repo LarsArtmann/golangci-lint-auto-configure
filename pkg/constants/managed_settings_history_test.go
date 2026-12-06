@@ -34,19 +34,55 @@ func currentCuratedLinterBlock(name string) map[string]any {
 	return block
 }
 
+// sixKeyBlock builds a six-key settings block by inserting the given keys in
+// order, so specs can hash the same block built under different insertions.
+func sixKeyBlock(insertionOrder []string) map[string]any {
+	values := map[string]any{
+		"ignore-sigs":        []any{".Errorf(", "errors.New("},
+		"ignore-sig-regexps": []any{"fmt\\.", "os\\."},
+		"min-len":            4,
+		"max-len":            80,
+		"line-length":        120,
+		"run-timeout":        "5m",
+	}
+
+	block := map[string]any{}
+	for _, key := range insertionOrder {
+		block[key] = values[key]
+	}
+
+	return block
+}
+
 var _ = Describe("Managed settings provenance", func() {
 	Describe("HashSettingsBlock", func() {
 		It("hashes structurally equal blocks identically regardless of key insertion order", func() {
-			a := map[string]any{
-				"ignore-sigs":        []any{".Errorf(", "errors.New("},
-				"ignore-sig-regexps": []any{"fmt\\.", "os\\."},
-			}
-			b := map[string]any{
-				"ignore-sig-regexps": []any{"fmt\\.", "os\\."},
-				"ignore-sigs":        []any{".Errorf(", "errors.New("},
+			orders := [][]string{
+				{"ignore-sigs", "ignore-sig-regexps", "min-len", "max-len", "line-length", "run-timeout"},
+				{"run-timeout", "line-length", "max-len", "min-len", "ignore-sig-regexps", "ignore-sigs"},
+				{"min-len", "run-timeout", "ignore-sigs", "line-length", "ignore-sig-regexps", "max-len"},
+				{"max-len", "min-len", "line-length", "run-timeout", "ignore-sigs", "ignore-sig-regexps"},
 			}
 
-			Expect(constants.HashSettingsBlock(a)).To(Equal(constants.HashSettingsBlock(b)))
+			hashes := make([]string, 0, len(orders))
+			for _, order := range orders {
+				hashes = append(hashes, constants.HashSettingsBlock(sixKeyBlock(order)))
+			}
+
+			for i, hash := range hashes {
+				Expect(hash).To(Equal(hashes[0]), "insertion order %d produced a different hash", i)
+			}
+		})
+
+		It("yields one identical hash across 50 repeated calls on the same block", func() {
+			block := sixKeyBlock([]string{
+				"run-timeout", "ignore-sigs", "line-length", "max-len", "ignore-sig-regexps", "min-len",
+			})
+			expected := constants.HashSettingsBlock(block)
+
+			for range 50 {
+				Expect(constants.HashSettingsBlock(block)).To(Equal(expected))
+			}
 		})
 
 		It("distinguishes blocks that differ in any value", func() {

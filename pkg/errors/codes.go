@@ -82,7 +82,7 @@ var RegisteredCodes = map[string]bool{
 	"converter.sarif":              true,
 	"converter.validation_finding": true,
 	// detector
-	"detector.plan":                  true,
+	"detector.evaluate":              true,
 	"evaluation.build_report":        true,
 	"evaluation.sarif":               true,
 	"evaluation.suppressed_finding":  true,
