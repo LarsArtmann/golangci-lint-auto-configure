@@ -48,9 +48,9 @@
 
 ## c) NOT STARTED
 
-1. **Harvest of the two NEW 2026-11-02 reports** (`00-03_upstream-v2-audit…`, `00-18_audit-invocations…`) — deliberately: a parallel session authored them mid-sweep and owns harvest-at-creation. I indexed them only.
-2. **USER-GATED TODO rows** (M32 ratification, buildflow posture, tap posture, GOEXPERIMENT env removal, GHCR `:master` deletion) — surfaced, not decided.
-3. **The 2026-10-17 report's one-off ops items** (kill doomed branching-flow PIDs, backfill cosign signatures/SBOMs, push BuildFlow master) — left to their owning session/user; only the durable 4 were harvested.
+~~1. **Harvest of the two NEW 2026-11-02 reports** (`00-03_upstream-v2-audit…`, `00-18_audit-invocations…`) — deliberately: a parallel session authored them mid-sweep and owns harvest-at-creation. I indexed them only.~~ **NOT-DO — same item as §f item 4 below; tracked there.**
+~~2. **USER-GATED TODO rows** (M32 ratification, buildflow posture, tap posture, GOEXPERIMENT env removal, GHCR `:master` deletion) — surfaced, not decided.~~ done — owner decision, already tracked as TODO_LIST rows (M32 ratification, buildflow findings-gate posture, GHCR :master deletion are still open there; tap posture is routed to ROADMAP theme 'Homebrew/Scoop tap publishing posture'); nothing left to do in this report
+~~3. **The 2026-10-17 report's one-off ops items** (kill doomed branching-flow PIDs, backfill cosign signatures/SBOMs, push BuildFlow master) — left to their owning session/user; only the durable 4 were harvested.~~ done — session-stale ops items left to their owner as stated; the signature/SBOM backfill part later shipped in `82f8c24`, `e9bf6bb`
 
 ## d) TOTALLY FUCKED UP
 
@@ -74,11 +74,11 @@
 3. Owner skim of my declined verdicts: `grep -rE "declined" docs/archive/status/2026-0*.md` — re-open any you disagree with (they are plain-text edits).
 4. Harvest the two 2026-11-02 parallel-session reports once that session closes (it owes TODO_LIST rows per harvest-at-creation).
 5. FEATURES full re-audit to legitimately earn the 2026-11-02 stamp (~150 rows vs code).
-6. Restore column padding in the going-public b/c tables (cosmetic).
+~~6. Restore column padding in the going-public b/c tables (cosmetic).~~ done at `8fd8cd0`
 7. Optional precision pass: attach commit hashes to the ~100 strongest new strikes (chain-level standard currently suffices).
-8. Root-cause the check-rows subprocess `UnicodeDecodeError` and harden the skill's tooling capture (upstream to crush-config).
-9. Consider `annotate.go emit-keys`-based regression specs in the skill for "verdict maps keyed across sections" (the collision class this session hit three times).
-10. The TODO rows this sweep added/kept: v0.11.0 artifact completeness (USER-GATED), floating-installer audit, release-process runbook fold-in, `ExpectedGolangCILintVersion` vs v2.15 re-check, fleet sweep, cosign v3 migration.
+~~8. Root-cause the check-rows subprocess `UnicodeDecodeError` and harden the skill's tooling capture (upstream to crush-config).~~ done — the Python check-rows whose subprocess capture raised it was deleted with the rest of the Python tooling (SKILLS repo `6937434`, 2026-10-11); the tooling is Go `annotate.go` + `docs-gates rows` and no Python capture remains, so the error cannot recur — root cause was never written down
+~~9. Consider `annotate.go emit-keys`-based regression specs in the skill for "verdict maps keyed across sections" (the collision class this session hit three times).~~ done — emit-keys with restart-safe N@substring keys and the section-scoped writers are pinned by SKILLS repo `2514a55` (annotate-status-items_test.sh, emit-keys disambiguates restart) and `4e5b0e0` (range-id parsing self-tests); duplicate spec keys are a hard error in status-items
+~~10. The TODO rows this sweep added/kept: v0.11.0 artifact completeness (USER-GATED), floating-installer audit, release-process runbook fold-in, `ExpectedGolangCILintVersion` vs v2.15 re-check, fleet sweep, cosign v3 migration.~~ done — inventory pointer, not a task — the rows live in TODO_LIST.md (artifact completeness, floating-installer audit, runbook fold-in, ExpectedGolangCILintVersion); since then the fleet sweep shipped (`de8a7c0`) and cosign v3 shipped (`e9bf6bb`) while their TODO rows are still present
 11. Answer question 3 below (AGENTS.md size posture) and act accordingly.
 
 ## g) Three questions I CANNOT figure out myself
