@@ -212,66 +212,66 @@ lint gate clean of new findings, migration 44/44).
 
 ## f) Up to 50 things to get done next
 
-1. Bump the schema snapshot to v2.15.0 (capture, regenerate, update CI
-   `-schema-version=v2.15.0` in the same commit).
+1. ~~Bump the schema snapshot to v2.15.0 (capture, regenerate, update CI
+   `-schema-version=v2.15.0` in the same commit). ~~ done at `e17261e`, `ef60545`
 ~~2. Decide + execute: bump `ExpectedGolangCILintVersion` v2.14.0 → v2.15.0.~~ done at `ef60545`
-3. Coordinated CI pin bump: lint + test jobs golangci-lint v2.14.0 → v2.15.0.
-4. Add an `exhaustivestruct` parity-corpus fixture (byte-level pin of the
-   chain collapse through the full FixConfig pipeline).
-5. Pin WHICH upstream v2 version introduced the single-criterion exclusion
-   validation (currently "v2 rejects..." without a version in CHANGELOG).
-6. Verify-before-filing, then file the upstream issue: v2.15.0 bare-dir
-   `linters` lists all linters under "Enabled by your configuration".
-7. Resolve the wrapcheck-on-v2.15 class: add `errorfamily` constructors to
+3. ~~Coordinated CI pin bump: lint + test jobs golangci-lint v2.14.0 → v2.15.0. ~~ done at `ef60545`
+4. ~~Add an `exhaustivestruct` parity-corpus fixture (byte-level pin of the
+   chain collapse through the full FixConfig pipeline). ~~ done at `ef60545`
+5. ~~Pin WHICH upstream v2 version introduced the single-criterion exclusion
+   validation (currently "v2 rejects..." without a version in CHANGELOG). ~~ done at `ea7e467`
+6. ~~Verify-before-filing, then file the upstream issue: v2.15.0 bare-dir
+   `linters` lists all linters under "Enabled by your configuration". ~~ done — non-issue: the "108/115 Enabled" listing came from an ambient `/tmp/.golangci.yml` picked up by golangci-lint's upward config search, not from v2.15.0 behavior; the probe now pins a minimal explicit config
+7. ~~Resolve the wrapcheck-on-v2.15 class: add `errorfamily` constructors to
    the tool's own wrapcheck ignore-sigs, or document the v2.14 pin as the
-   lint gate and record it in TODO_LIST as a deliberate non-fix.
-8. Cut release v0.12.0 (these are user-visible fixes: corrected migrations +
-   v2.15 compatibility).
-9. Fleet impact scan: grep the 160 sibling projects for
+   lint gate and record it in TODO_LIST as a deliberate non-fix. ~~ done at `1cff856`, `ef60545`
+8. ~~Cut release v0.12.0 (these are user-visible fixes: corrected migrations +
+   v2.15 compatibility). ~~ done — v0.12.0 published on GitHub 2026-11-02 (12 assets; CHANGELOG stamped at `bf362c3`)
+9. ~~Fleet impact scan: grep the 160 sibling projects for
    deadcode/varcheck/structcheck/exhaustivestruct/interfacer/nosnakecase in
-   their configs; report how many configs change behavior on next configure.
+   their configs; report how many configs change behavior on next configure. ~~ done at `de8a7c0`
 ~~10. Refresh TODO_LIST.md with items 1-15 of this list.~~ done at `f4df57a`, `de8a7c0`
-11. Check README for version-support claims; update if it names supported
-    golangci-lint versions.
-12. Probe unit fixtures per binary era: keep a v2.14-style and a v2.15-style
+11. ~~Check README for version-support claims; update if it names supported
+    golangci-lint versions. ~~ done at `90efec4`
+12. ~~Probe unit fixtures per binary era: keep a v2.14-style and a v2.15-style
     `linters --json` fixture as committed testdata (the guard test already
-    embeds one; make both explicit).
-13. Consider `KnownBadSettingsKeys` entries for USER configs carrying
+    embeds one; make both explicit). ~~ done at `2d126eb`
+13. ~~Consider `KnownBadSettingsKeys` entries for USER configs carrying
     upstream-soft-deprecated keys: `goconst.ignore-strings` →
     `ignore-string-values` (v2.1.0), IF we decide self-healing should cover
-    upstream deprecations too (currently strictly for our own bad keys).
+    upstream deprecations too (currently strictly for our own bad keys). ~~ **Won't implement — `KnownBadSettingsKeys` is strictly for keys that hard-fail golangci-lint config load; upstream-soft-deprecated keys stay out by its documented contract (`pkg/constants/config.go`).**
 14. Decide + document: we never emit `exhaustive` settings, so v2.15.0's
     `explicit-exhaustive` renames don't need handling — record that decision
     so a future session doesn't re-litigate.
-15. Audit `removedLinterSettings` (migration) against the guide's full
+15. ~~Audit `removedLinterSettings` (migration) against the guide's full
     removed-options list: `unused.exported-is-used`,
-    `usestdlibvars.os-dev-null`, `usestdlibvars.syslog-priority` are missing.
-16. Migration: `errcheck.exclude`/`errcheck.ignore` → `exclude-functions`
-    (guide prescribes; currently not handled at all).
+    `usestdlibvars.os-dev-null`, `usestdlibvars.syslog-priority` are missing. ~~ done at `20a749a`
+16. ~~Migration: `errcheck.exclude`/`errcheck.ignore` → `exclude-functions`
+    (guide prescribes; currently not handled at all). ~~ **Won't implement — the v2.15.0 schema has no 1:1 successor for `errcheck.exclude`/`ignore`; they are dropped via `removedLinterSettings` (`pkg/migration/rules.go`).**
 ~~17. Migration: `misspell.ignore-words` → `ignore-rules` rename.~~ done at `ef60545`
-18. Migration: `predeclared.q` → `qualified-name` + `predeclared.ignore`
-    string→slice conversion.
+18. ~~Migration: `predeclared.q` → `qualified-name` + `predeclared.ignore`
+    string→slice conversion. ~~ done at `ef60545`
 ~~19. Migration: `sloglint.context-only` → `context` rename.~~ done at `ef60545`
 20. Migration decision: `copyloopvar.ignore-alias` → `check-alias` has
     INVERTED semantics — decide drop-only (current) vs rename, document why.
 ~~21. Migration: `govet.check-shadowing` → `govet.enable: [shadow]`.~~ done at `ef60545`
 22. Migration: verify `staticcheck.go` → `run.go` is handled by
     `migrateRunSettings`; add a spec if not.
-23. Migration: `gocritic.settings.ruleguard.rules` `${configDir}` →
-    `${base-path}` rewrite.
+23. ~~Migration: `gocritic.settings.ruleguard.rules` `${configDir}` →
+    `${base-path}` rewrite. ~~ done at `ef60545`
 24. Migration: structural conversions (goconst.ignore-tests /
     cyclop.skip-tests / asasalint.ignore-test → `linters.exclusions.rules`
     path rules) — currently the keys are just dropped; decide whether to
     generate the equivalent exclusion rule instead.
-25. Add a spec pinning `forbidigo.forbid[].p` → `pattern` (step exists;
-    untested).
+25. ~~Add a spec pinning `forbidigo.forbid[].p` → `pattern` (step exists;
+    untested). ~~ done at `80e450b`
 26. Consider surfacing the terminal successor (not the first hop) in the
     analyzer's "deprecated linter enabled" finding message.
 27. Verify audit-ledger projections for chain-collapse changes (remove+add
     pairs) read sensibly via the `audit` subcommand; add an audit-vocabulary
     spec if needed.
-28. Check the HTML report renders the corrected supersession reasons
-    (report.templ untouched; finding reasons changed data-side).
+28. ~~Check the HTML report renders the corrected supersession reasons
+    (report.templ untouched; finding reasons changed data-side). ~~ done — `pkg/report/report.templ` renders `change.Reason` verbatim with no supersession wording of its own, so the corrected reasons flow through data-side
 29. Add "audit the upstream changelog" as a standing step in
     `docs/references/release-process.md`.
 30. Put a recurring upstream-audit cadence into TODO_LIST (next trigger:
@@ -287,8 +287,8 @@ lint gate clean of new findings, migration 44/44).
 34. Review the v2.15.0 changelog's `errcheck 1.20→1.30` for new exclude-
     function defaults that might make our curated errcheck `exclude-functions`
     redundant (possible simplification).
-35. Same for `wrapcheck 2.12→2.13`: any new default ignore-sigs affecting our
-    curated list.
+35. ~~Same for `wrapcheck 2.12→2.13`: any new default ignore-sigs affecting our
+    curated list. ~~ done at `ef60545`, `1cff856`
 36. `revive package-naming` breaking change (v2.11.0): we disable
     `package-comments` in curated revive settings — verify no interaction
     with the new `package-naming` rule split.
@@ -303,31 +303,31 @@ lint gate clean of new findings, migration 44/44).
 40. Save this session's upstream inventory (the 36-release digest) as
     `docs/research/golangci-lint-v2-changelog-audit-2026-11.md` so the next
     audit starts from data, not re-fetching.
-41. Verify the markdownlint CI passes on the edited FEATURES.md/AGENTS.md/
+41. ~~Verify the markdownlint CI passes on the edited FEATURES.md/AGENTS.md/
     CHANGELOG.md (long table rows — line-length rule is disabled, should be
-    fine, but confirm).
-42. Confirm the CI schema-compat fixture
+    fine, but confirm). ~~ done — the Markdown Lint workflow runs green on master (`gh run list --workflow markdownlint.yml`, 2026-12-06)
+42. ~~Confirm the CI schema-compat fixture
     (`pkg/constants/testdata/schema-fixture/.golangci.yml`) still verifies
     against v2.15.0's embedded schema (v2.15 embeds the JSON schema in the
-    binary — `config verify` may validate differently than v2.14).
-43. Decide whether `DefaultExclusionRules` should name `exhaustive` in the
+    binary — `config verify` may validate differently than v2.14). ~~ done at `bec0a98`, `ef60545`
+43. ~~Decide whether `DefaultExclusionRules` should name `exhaustive` in the
     test-file exclusion list given v2.15 made exhaustive a "slow" linter
-    (fast/lint-speed implications).
-44. Sweep `internal/cli` integration tests for hardcoded expectations about
-    supersession reasons (message assertions may pin old wording).
+    (fast/lint-speed implications). ~~ done — `exhaustive` is listed in the `_test\.go` exclusion rule (`DefaultExclusionRules`, `pkg/constants/config.go`)
+44. ~~Sweep `internal/cli` integration tests for hardcoded expectations about
+    supersession reasons (message assertions may pin old wording). ~~ done — no `internal/cli` test pins supersession-reason wording (only `cmd_deprecated_test.go` touches deprecated linters, without reason strings)
 45. Consider surfacing "this linter was removed upstream with no replacement"
     as a WARNING finding (not just a silent change) so users learn their
     config lost a check.
-46. Add the corrected mappings to `expected_v2_full.yml` / migration
-    testdata if any fixture carries the affected names (coverage check).
-47. Investigate BuildFlow's stale-binary finding replay (the 1m58s "failed"
+46. ~~Add the corrected mappings to `expected_v2_full.yml` / migration
+    testdata if any fixture carries the affected names (coverage check). ~~ done — no `pkg/migration/testdata/*.yml` fixture carries an affected name; the parity-corpus `deprecated-linters` and `exhaustivestruct-chain` fixtures pin the corrected mappings (`ef60545`)
+47. ~~Investigate BuildFlow's stale-binary finding replay (the 1m58s "failed"
     run vs 31s "passed" run on identical input) — file in the BuildFlow repo
-    if reproducible.
-48. Consider a CI job that runs the parity corpus against the matrix's NEWEST
-    binary explicitly (currently parity uses whatever the test job installs).
-49. housekeeping: `result`, `result-1`...`result-5`, `bin`, `coverage`,
+    if reproducible. ~~ done — root cause recorded as AGENTS.md gotcha 32 (BuildFlow runs this repo's code in-process, pinned by its flake.lock; a stale binary reports phantom findings); nothing filed
+48. ~~Consider a CI job that runs the parity corpus against the matrix's NEWEST
+    binary explicitly (currently parity uses whatever the test job installs). ~~ done at `ef60545`
+49. ~~housekeeping: `result`, `result-1`...`result-5`, `bin`, `coverage`,
     `coverprofile.out`, `golangci-lint-auto-configure`, `test.golangci.yml`
-    at repo root — untracked build artifacts; check .gitignore coverage.
+    at repo root — untracked build artifacts; check .gitignore coverage. ~~ done — verified by `git check-ignore`: `result`, `result-*`, `bin`, `coverage`, `coverprofile.out` and the root binary are ignored (`.gitignore`); `test.golangci.yml` is a tracked, CI-schema-verified fixture
 50. After the next release: verify `go get` + module proxy + Docker backfill
     per the release checklist (v0.12.0 follow-through).
 
