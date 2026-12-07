@@ -76,6 +76,12 @@ func TestUpdateGeneratedExclusions_Idempotent(t *testing.T) {
 		)
 	}
 
+	for section, paths := range map[string][]string{"linters": firstLinter, "formatters": firstFormatter} {
+		if !slices.Contains(paths, `_templ\.go$`) {
+			t.Errorf("%s exclusions lack the templ pattern %q: %v", section, `_templ\.go$`, paths)
+		}
+	}
+
 	// Default-injected paths (e.g. "vendor/") are deliberately unanchored
 	// constants; the anchoring rule guards only scan-derived directory patterns,
 	// which previously blanket-excluded hand-written neighbor directories.
@@ -99,5 +105,60 @@ func TestUpdateGeneratedExclusions_Idempotent(t *testing.T) {
 				t.Errorf("unanchored directory exclusion %q: directory patterns must be ^-anchored", p)
 			}
 		}
+	}
+}
+
+func TestMergeExclusionPaths(t *testing.T) {
+	logger := log.NewWithOptions(os.Stdout, log.Options{Level: log.ErrorLevel})
+
+	tests := []struct {
+		name      string
+		existing  []string
+		newPaths  []string
+		want      []string
+		wantAdded int
+	}{
+		{
+			name:      "deduplicates and sorts",
+			existing:  []string{`_templ\.go$`, `vendor/`},
+			newPaths:  []string{`vendor/`, `\.pb\.go$`},
+			want:      []string{`\.pb\.go$`, `_templ\.go$`, `vendor/`},
+			wantAdded: 1,
+		},
+		{
+			name:      "empty existing returns the new paths sorted",
+			newPaths:  []string{`wire_gen\.go$`, `\.pb\.go$`},
+			want:      []string{`\.pb\.go$`, `wire_gen\.go$`},
+			wantAdded: 2,
+		},
+		{
+			name:      "paths that all exist already leave the list untouched",
+			existing:  []string{`vendor/`, `_templ\.go$`},
+			newPaths:  []string{`vendor/`, `_templ\.go$`},
+			want:      []string{`vendor/`, `_templ\.go$`},
+			wantAdded: 0,
+		},
+		{
+			name:      "no new paths",
+			existing:  []string{`vendor/`},
+			want:      []string{`vendor/`},
+			wantAdded: 0,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			got := slices.Clone(test.existing)
+
+			added := mergeExclusionPaths(&got, test.newPaths, logger, "linters")
+
+			if added != test.wantAdded {
+				t.Errorf("added = %d, want %d", added, test.wantAdded)
+			}
+
+			if !slices.Equal(got, test.want) {
+				t.Errorf("paths = %v, want %v", got, test.want)
+			}
+		})
 	}
 }
