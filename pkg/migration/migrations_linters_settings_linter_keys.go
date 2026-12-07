@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 package migration
+
 // dropNullGosecExcludes removes a gosec.excludes key that only carries null.
 func dropNullGosecExcludes(settings map[string]any) int {
 	gosec, ok := settings["gosec"].(map[string]any)
