@@ -249,7 +249,7 @@ session.
 5. TODO_LIST.md refresh: harvest items 1–50 below, close audit items done.
 6. Full suite: `ginkgo -r -p -race` (all 18 suites) after 1–5.
 7. `nix fmt` + confirm treefmt green on all touched files.
-8. `nix build` + `nix flake check` — the twice-skipped gate.
+~~8. `nix build` + `nix flake check` — the twice-skipped gate.~~ done — `nix build` + `nix flake check` ALL PASSED in the 06-08 successor report; `nix flake check` is a standing ci.yml push job
 
 **Migrate completeness (schema-verified, one PR each):**
 9. `issues.exclude-use-default: false` → explicit empty
@@ -270,7 +270,7 @@ string→list helper.
 18. Per-entry provenance (source version/link) for `removedLinterSettings`.
 19. Table-driven weird-YAML-type test for `migrateLinterSettings` (string
 where list expected, nil maps, etc.).
-20. Split `migrateLinterSettings` (now 12 steps) per-linter before it hits
+~~20. Split `migrateLinterSettings` (now 12 steps) per-linter before it hits~~ done — verified non-issue: already decomposed into per-step helpers with no nolint on `migrateLinterSettings` (pkg/migration/migrations_linters_settings.go:37)
 the nolint ceiling.
 21. Consider `type ExcludeRule = ExclusionRule` alias now that the structs
 are identical (staticcheck already exploits convertibility).
@@ -292,8 +292,8 @@ loop will otherwise flag phantom findings).
 generated-file header version (single-source-of-truth test).
 29. Schema-verify job: assert the generated-file header version matches
 the `-schema-version` flag it was built with.
-30. coverage-check run for pkg/migration after new code (`-min=65` gate).
-31. Lychee link-check for the new CHANGELOG migration-guide link.
+~~30. coverage-check run for pkg/migration after new code (`-min=65` gate).~~ done — standing CI gate: `coverage-check -min=65` runs on every push (.github/workflows/ci.yml:88)
+~~31. Lychee link-check for the new CHANGELOG migration-guide link.~~ done — standing gate: link-check.yml runs lychee on every markdown push
 32. Differential test: upstream's own `golangci-lint migrate` vs ours on a
 shared v1 fixture set (compatibility witness).
 33. Spec: emptied multi-linter exclusion rule where only SOME linters are
@@ -304,7 +304,7 @@ behavior is pinned.
 already proven at v2.10.1).
 
 **Fleet (read-only scans are free; mutations need approval):**
-36. Supervised configure run on the 4 flagged fleet configs. ← approval
+~~36. Supervised configure run on the 4 flagged fleet configs. ← approval~~ done at `de8a7c0`
 37. Quantify wrapcheck-2.13 exposure across the 577 errorfamily consumers
 (estimate configs needing the ignore entry).
 38. Manual look at `template-arch-lint/template-configs/.golangci.yml`
@@ -315,7 +315,7 @@ crush-config/docs so every repo adopts it identically.
 beyond my scan list.
 41. go-error-family docs: "returns are pre-classified — wrapcheck config"
 pattern for consumers.
-42. Post-sweep drift inventory: `configure --check` across all 160 repos.
+~~42. Post-sweep drift inventory: `configure --check` across all 160 repos.~~ done at `de8a7c0`
 
 **Docs/process:**
 43. docs/references/release-process.md: "bump pins + schema snapshot +
