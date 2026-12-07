@@ -373,9 +373,6 @@ linters:
       - path: internal/cli/cmd_validate\.go
         linters:
           - funlen
-      - path: pkg/gogenfilter/scanner\.go
-        linters:
-          - funlen
       - path: pkg/linter/fixer_config\.go
         linters:
           - funlen
@@ -492,7 +489,6 @@ linters:
       - \.gen\.go$
       - ^pkg/constants/linter_settings_generated\.go$
       - _templ\.go$
-      - pkg/gogenfilter/
       - vendor/
       - wire_gen\.go$
 formatters:
@@ -510,7 +506,6 @@ formatters:
     paths:
       - ^pkg/constants/linter_settings_generated\.go$
       - _templ\.go$
-      - pkg/gogenfilter/
       - wire_gen\.go$
 issues:
   max-issues-per-linter: 0
