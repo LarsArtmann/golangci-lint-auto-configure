@@ -40,14 +40,14 @@
 
 ## b) PARTIALLY DONE
 
-1. **M4 migrate span pending** — ctx threading planned through
-   runMigrate → executeMigration → runMigrator (ADR-013 style).
-2. **Verification debt:** pkg/telemetry suite + `go build ./...` green
+1. ~~**M4 migrate span pending** — ctx threading planned through
+   runMigrate → executeMigration → runMigrator (ADR-013 style).~~ done at `98a74a1`
+2. ~~**Verification debt:** pkg/telemetry suite + `go build ./...` green
    (BUILD_EXIT=0 verified at 03:10), but the full test/lint gates (M9) have
-   not run since the M3/M4 edits.
-3. **vendorHash.nix is stale** relative to the new go.mod/go.sum — any
+   not run since the M3/M4 edits.~~ done — full suite + lint green and CI ci.yml green on 8bebd80, per docs/status/2026-11-02_10-17_superb-m4-m10-complete-ci-green.md
+3. ~~**vendorHash.nix is stale** relative to the new go.mod/go.sum — any
    `nix build` before running `scripts/vendorhash-guard.sh --fix` will fail
-   on the hash mismatch. Known, sequenced (F41), currently an open window.
+   on the hash mismatch. Known, sequenced (F41), currently an open window.~~ done at `f0726ef`
 4. **Parallel-session co-tenancy:** another session is actively editing
    `pkg/migration/*` (incl. a deleted internal test), `.golangci.yml`, and
    many archived docs. Nothing of mine touches those files; my commits stay
@@ -110,38 +110,38 @@
 
 | #  | Task (≤12 min each)                                                                                           | Master |
 | -- | ------------------------------------------------------------------------------------------------------------- | ------ |
-| 1  | Migrate span: thread ctx runMigrate→executeMigration→runMigrator; attrs dry_run/skip_validation/fixes_applied | M4     |
-| 2  | Lint-clean pass over all new span/telemetry code (wsl, wrapcheck)                                             | M4     |
-| 3  | Export `audit.EnvVarDisable`; alias the cli const to it                                                       | M5     |
-| 4  | Add `ActionConfigMigrated` + `ActionPresetApplied` actions with doc comments                                  | M5     |
-| 5  | Wire ledger into migrate command; emit `config-migrated` on non-dry success                                   | M5     |
-| 6  | Wire ledger into preset path; emit `preset-applied` on non-dry save                                           | M5     |
-| 7  | `client.Options.Recorder` + `SetLedger` when non-nil + privacy/cycle-detection doc comment                    | M5     |
-| 8  | Spec: migrate non-dry writes exactly one `config-migrated`; dry-run none                                      | M5     |
-| 9  | Spec: preset run writes `preset-applied`; check-mode preset writes none                                       | M5     |
-| 10 | Spec: client with Recorder emits entries on apply                                                             | M5     |
-| 11 | `rootCmd.SetFlagErrorFunc` → `WrapRejection("cli.flags")` — usage errors exit 1                               | M6     |
-| 12 | Spec: unknown flag exits 1 with family=rejection (was 75)                                                     | M6     |
-| 13 | Spec: installhook writes only the git hook, never `.golangci.yml`                                             | M7     |
-| 14 | Inspect exit_code_test.go; pin ErrChangesNeeded→1 if unpinned                                                 | M7     |
-| 15 | SECURITY.md telemetry paragraph (strictly opt-in, standard envs, default local-only)                          | M8     |
-| 16 | README "Optional OpenTelemetry" section + example                                                             | M8     |
-| 17 | FEATURES.md: OTEL row + audit-coverage rows                                                                   | M8     |
-| 18 | CHANGELOG: Added (OTEL, audit coverage, recorder) / Fixed (flag-error exit 1)                                 | M8     |
-| 19 | AGENTS.md: telemetry gotcha + gotcha-17 caveat refresh + lint-skew note                                       | M8     |
-| 20 | ROADMAP OTEL decision line; TODO_LIST coverage-row partial close                                              | M8     |
-| 21 | Focused suites: telemetry, cli, client, audit                                                                 | M9     |
-| 22 | Full `ginkgo -r -p -race` + cmd package tests                                                                 | M9     |
-| 23 | golangci-lint baseline diff vs CURRENT master = zero new findings                                             | M9     |
-| 24 | `scripts/vendorhash-guard.sh --fix`; commit vendorHash.nix WITH go.mod/go.sum                                 | M9     |
-| 25 | `nix build` + dogfood `configure --check` exit 0                                                              | M9     |
-| 26 | `nix fmt`; final `git status` review of MY files only                                                         | M9     |
-| 27 | Curated commits per chunk, pathspec-scoped, very detailed messages                                            | M10    |
-| 28 | `git push` (explicitly requested)                                                                             | M10    |
-| 29 | `gh run` verify: ci.yml green incl. schema gate                                                               | M10    |
-| 30 | Amend plan file: record F13→PersistentPreRun deviation                                                        | new    |
-| 31 | docs-health ANNOTATE the 00-18 self-review's false exit-code claim                                            | new    |
-| 32 | Decide/document the grpc transitive dependency acceptance                                                     | new    |
+| ~~1~~ done at `98a74a1` | ~~Migrate span: thread ctx runMigrate→executeMigration→runMigrator; attrs dry_run/skip_validation/fixes_applied~~ | ~~M4~~ |
+| ~~2~~ done at `8bebd80` | ~~Lint-clean pass over all new span/telemetry code (wsl, wrapcheck)~~ | ~~M4~~ |
+| ~~3~~ done at `98a74a1` | ~~Export `audit.EnvVarDisable`; alias the cli const to it~~ | ~~M5~~ |
+| ~~4~~ done at `98a74a1` | ~~Add `ActionConfigMigrated` + `ActionPresetApplied` actions with doc comments~~ | ~~M5~~ |
+| ~~5~~ done at `98a74a1` | ~~Wire ledger into migrate command; emit `config-migrated` on non-dry success~~ | ~~M5~~ |
+| ~~6~~ done at `98a74a1` | ~~Wire ledger into preset path; emit `preset-applied` on non-dry save~~ | ~~M5~~ |
+| ~~7~~ done at `98a74a1` | ~~`client.Options.Recorder` + `SetLedger` when non-nil + privacy/cycle-detection doc comment~~ | ~~M5~~ |
+| ~~8~~ done at `98a74a1` | ~~Spec: migrate non-dry writes exactly one `config-migrated`; dry-run none~~ | ~~M5~~ |
+| ~~9~~ done at `98a74a1` | ~~Spec: preset run writes `preset-applied`; check-mode preset writes none~~ | ~~M5~~ |
+| ~~10~~ done at `98a74a1` | ~~Spec: client with Recorder emits entries on apply~~ | ~~M5~~ |
+| ~~11~~ done at `044d75a` | ~~`rootCmd.SetFlagErrorFunc` → `WrapRejection("cli.flags")` — usage errors exit 1~~ | ~~M6~~ |
+| ~~12~~ done at `044d75a` | ~~Spec: unknown flag exits 1 with family=rejection (was 75)~~ | ~~M6~~ |
+| ~~13~~ done at `044d75a` | ~~Spec: installhook writes only the git hook, never `.golangci.yml`~~ | ~~M7~~ |
+| ~~14~~ done at `044d75a` | ~~Inspect exit_code_test.go; pin ErrChangesNeeded→1 if unpinned~~ | ~~M7~~ |
+| ~~15~~ done at `156041a` | ~~SECURITY.md telemetry paragraph (strictly opt-in, standard envs, default local-only)~~ | ~~M8~~ |
+| ~~16~~ done at `156041a` | ~~README "Optional OpenTelemetry" section + example~~ | ~~M8~~ |
+| ~~17~~ done at `156041a` | ~~FEATURES.md: OTEL row + audit-coverage rows~~ | ~~M8~~ |
+| ~~18~~ done at `156041a` | ~~CHANGELOG: Added (OTEL, audit coverage, recorder) / Fixed (flag-error exit 1)~~ | ~~M8~~ |
+| ~~19~~ done at `156041a` | ~~AGENTS.md: telemetry gotcha + gotcha-17 caveat refresh + lint-skew note~~ | ~~M8~~ |
+| ~~20~~ done at `156041a` | ~~ROADMAP OTEL decision line; TODO_LIST coverage-row partial close~~ | ~~M8~~ |
+| ~~21~~ done — focused specs 6/6 green per docs/status/2026-11-02_10-17_superb-m4-m10-complete-ci-green.md (Verification section); specs live in internal/cli/cmd_migrate_test.go, cmd_presets_test.go, pkg/client/client_test.go | ~~Focused suites: telemetry, cli, client, audit~~ | ~~M9~~ |
+| ~~22~~ done — full ginkgo -r -p -race (19 suites) + go test ./cmd/... green per docs/status/2026-11-02_10-17_superb-m4-m10-complete-ci-green.md; ci.yml green on 8bebd80 | ~~Full `ginkgo -r -p -race` + cmd package tests~~ | ~~M9~~ |
+| ~~23~~ done at `ef60545`, `8bebd80` | ~~golangci-lint baseline diff vs CURRENT master = zero new findings~~ | ~~M9~~ |
+| ~~24~~ done at `f0726ef` | ~~`scripts/vendorhash-guard.sh --fix`; commit vendorHash.nix WITH go.mod/go.sum~~ | ~~M9~~ |
+| ~~25~~ done — nix build exit 0 and dogfood configure --check exit 0 after c01d745, per docs/status/2026-11-02_10-17_superb-m4-m10-complete-ci-green.md and d0a719a | ~~`nix build` + dogfood `configure --check` exit 0~~ | ~~M9~~ |
+| ~~26~~ done — nix fmt no-op per docs/status/2026-11-02_10-17_superb-m4-m10-complete-ci-green.md Verification section | ~~`nix fmt`; final `git status` review of MY files only~~ | ~~M9~~ |
+| ~~27~~ done at `f0726ef`, `98a74a1`, `044d75a`, `156041a` | ~~Curated commits per chunk, pathspec-scoped, very detailed messages~~ | ~~M10~~ |
+| ~~28~~ done — pushed: 156041a is an ancestor of origin/master (git merge-base --is-ancestor) | ~~`git push` (explicitly requested)~~ | ~~M10~~ |
+| ~~29~~ done — ci.yml success (4m47s) on 8bebd80, recorded in docs/status/2026-11-02_10-17_superb-m4-m10-complete-ci-green.md | ~~`gh run` verify: ci.yml green incl. schema gate~~ | ~~M10~~ |
+| ~~30~~ done at `156041a` | ~~Amend plan file: record F13→PersistentPreRun deviation~~ | ~~new~~ |
+| ~~31~~ done at `156041a` | ~~docs-health ANNOTATE the 00-18 self-review's false exit-code claim~~ | ~~new~~ |
+| ~~32~~ done at `156041a` | ~~Decide/document the grpc transitive dependency acceptance~~ | ~~new~~ |
 
 (routed: the audit-coverage row already lives in TODO_LIST.md; nothing new to
 harvest from this snapshot beyond the plan file itself.)
