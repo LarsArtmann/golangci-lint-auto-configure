@@ -214,7 +214,7 @@ lint gate clean of new findings, migration 44/44).
 
 1. Bump the schema snapshot to v2.15.0 (capture, regenerate, update CI
    `-schema-version=v2.15.0` in the same commit).
-2. Decide + execute: bump `ExpectedGolangCILintVersion` v2.14.0 → v2.15.0.
+~~2. Decide + execute: bump `ExpectedGolangCILintVersion` v2.14.0 → v2.15.0.~~ done at `ef60545`
 3. Coordinated CI pin bump: lint + test jobs golangci-lint v2.14.0 → v2.15.0.
 4. Add an `exhaustivestruct` parity-corpus fixture (byte-level pin of the
    chain collapse through the full FixConfig pipeline).
@@ -230,7 +230,7 @@ lint gate clean of new findings, migration 44/44).
 9. Fleet impact scan: grep the 160 sibling projects for
    deadcode/varcheck/structcheck/exhaustivestruct/interfacer/nosnakecase in
    their configs; report how many configs change behavior on next configure.
-10. Refresh TODO_LIST.md with items 1-15 of this list.
+~~10. Refresh TODO_LIST.md with items 1-15 of this list.~~ done at `f4df57a`, `de8a7c0`
 11. Check README for version-support claims; update if it names supported
     golangci-lint versions.
 12. Probe unit fixtures per binary era: keep a v2.14-style and a v2.15-style
@@ -248,13 +248,13 @@ lint gate clean of new findings, migration 44/44).
     `usestdlibvars.os-dev-null`, `usestdlibvars.syslog-priority` are missing.
 16. Migration: `errcheck.exclude`/`errcheck.ignore` → `exclude-functions`
     (guide prescribes; currently not handled at all).
-17. Migration: `misspell.ignore-words` → `ignore-rules` rename.
+~~17. Migration: `misspell.ignore-words` → `ignore-rules` rename.~~ done at `ef60545`
 18. Migration: `predeclared.q` → `qualified-name` + `predeclared.ignore`
     string→slice conversion.
-19. Migration: `sloglint.context-only` → `context` rename.
+~~19. Migration: `sloglint.context-only` → `context` rename.~~ done at `ef60545`
 20. Migration decision: `copyloopvar.ignore-alias` → `check-alias` has
     INVERTED semantics — decide drop-only (current) vs rename, document why.
-21. Migration: `govet.check-shadowing` → `govet.enable: [shadow]`.
+~~21. Migration: `govet.check-shadowing` → `govet.enable: [shadow]`.~~ done at `ef60545`
 22. Migration: verify `staticcheck.go` → `run.go` is handled by
     `migrateRunSettings`; add a spec if not.
 23. Migration: `gocritic.settings.ruleguard.rules` `${configDir}` →
