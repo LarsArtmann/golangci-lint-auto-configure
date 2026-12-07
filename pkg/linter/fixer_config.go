@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 
 	"charm.land/log/v2"
+	gogenfilter "github.com/LarsArtmann/gogenfilter/v3"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/constants"
-	"github.com/larsartmann/golangci-lint-auto-configure/pkg/gogenfilter"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/types"
 )
 
@@ -54,7 +54,7 @@ func ApplyGeneratedExclusions(logger *log.Logger, cfg *types.Config, configPath 
 	if len(result.Exclusions) > 0 {
 		logger.Infof(
 			"Found %d generated file types (%d files scanned, %d generated): %v",
-			len(result.Generators), result.ScannedFiles, result.GeneratedFiles, result.Generators,
+			len(result.Generators), result.ScannedFiles, len(result.Files), result.Generators,
 		)
 
 		newPaths := gogenfilter.ExclusionPaths(result.Exclusions)
@@ -71,7 +71,12 @@ func mergeExclusionPaths(existing *[]string, newPaths []string, logger *log.Logg
 		return 0
 	}
 
-	merged := gogenfilter.MergeExclusionPaths(*existing, newPaths)
+	paths := types.NewSet(*existing...)
+	for _, newPath := range newPaths {
+		paths.Add(newPath)
+	}
+
+	merged := types.ToSortedSlice(paths)
 	added := len(merged) - len(*existing)
 
 	if added > 0 {

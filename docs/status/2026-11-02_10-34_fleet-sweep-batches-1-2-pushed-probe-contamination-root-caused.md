@@ -102,61 +102,61 @@ T13 (probe era fixtures — re-scoped by the contamination finding, see §e).
 
 **Sweep completion (T5/T6):**
 
-1. Heal 3 verify-failures (blog, code-duplicate-analyzer, Code-Quality-Agent) — same recipe as the healed three
-2. Batches 3–10: 80 drifted repos (10/batch, spot-verify 5 diffs each)
-3. 17 config+fmt repos (two-commit split: config / format)
-4. 4 fmt-only repos (clean-wizard, emeet-pixyd, go-datastar, go-taskqueue)
-5. F22: fold in 00-03 f9 grep scan (deadcode/varcheck/structcheck/exhaustivestruct/interfacer/nosnakecase counts)
-6. F23: fleet convergence status report (per-bucket totals, scars, skip list)
+~~1. Heal 3 verify-failures (blog, code-duplicate-analyzer, Code-Quality-Agent) — same recipe as the healed three~~ done at `de8a7c0`
+~~2. Batches 3–10: 80 drifted repos (10/batch, spot-verify 5 diffs each)~~ done at `de8a7c0`, `d2fd868`
+~~3. 17 config+fmt repos (two-commit split: config / format)~~ done at `de8a7c0`
+~~4. 4 fmt-only repos (clean-wizard, emeet-pixyd, go-datastar, go-taskqueue)~~ done at `de8a7c0`
+~~5. F22: fold in 00-03 f9 grep scan (deadcode/varcheck/structcheck/exhaustivestruct/interfacer/nosnakecase counts)~~ done at `de8a7c0`
+~~6. F23: fleet convergence status report (per-bucket totals, scars, skip list)~~ done at `de8a7c0`
 7. F24: harvest into TODO/CHANGELOG/FEATURES; update fleet-audit numbers
-8. F25: cross-repo audit-ledger story note
+~~8. F25: cross-repo audit-ledger story note~~ done at `de8a7c0`
 9. Re-run `configure --check` pre-scan post-sweep to prove fleet-wide convergence
-10. Record the sibling-behavior surprises (pre-commit hooks, quote-style churn) in the fleet report
+~~10. Record the sibling-behavior surprises (pre-commit hooks, quote-style churn) in the fleet report~~ done at `de8a7c0`
 
 **Tool truth + tail of the frontier:**
-11. Commit the hermetic-probe work (probe.go + tests + AGENTS/CHANGELOG corrections)
-12. T13 re-scoped: pin the guard spec against BOTH eras + the contaminated shape (rename fixture semantics, add a hermetic-probe integration spec)
+~~11. Commit the hermetic-probe work (probe.go + tests + AGENTS/CHANGELOG corrections)~~ done at `ea7e467`
+~~12. T13 re-scoped: pin the guard spec against BOTH eras + the contaminated shape (rename fixture semantics, add a hermetic-probe integration spec)~~ done at `ea7e467`, `2d126eb`
 13. Re-verify the "21 broken configs" fleet-audit number against sweep data (verify-failures so far: 6)
 14. Upstream-adjacent: file the REAL upstream issue candidate — golangci-lint v2.15.0's jsonschema file is stale vs its binary (exhaustive settings) — verify-then-file properly
-15. Consider yaml comment preservation (big; needs design)
+~~15. Consider yaml comment preservation (big; needs design)~~ **NOT-DO — ROADMAP.md §2 "Comment-preserving YAML round-trip" holds this design item.**
 16. Consider quote-style preservation in the yaml writer (smaller)
 17. `configure --check --format finding` wiring or docs fix
 18. interfacebloat/forbidigo/exhaustive v1-key heal: decide policy (F73 packet) then maybe implement as normalizer
 
 **T4 (curated refresh with provenance):**
-19. F11 design `# managed-by:` stamp
-20. F12 stamp write + comparison helper
-21. F13 refresh pass (stamp-matched → current curated; diverged untouched + audited)
-22. F14 specs (round-trip, tuning preservation, --force-settings wins)
-23. F15 CHANGELOG + AGENTS gotcha
+~~19. F11 design `# managed-by:` stamp~~ **NOT-DO — the comment stamp was rejected in favour of the canonical-hash provenance table (`constants.ManagedSettingsHistory`), shipped at `1d6b445`.**
+~~20. F12 stamp write + comparison helper~~ **NOT-DO — superseded by the historical-hash provenance table and its comparison helper in `pkg/constants` (`ManagedSettingsHistory`), shipped at `1d6b445`.**
+~~21. F13 refresh pass (stamp-matched → current curated; diverged untouched + audited)~~ done at `1d6b445`
+~~22. F14 specs (round-trip, tuning preservation, --force-settings wins)~~ done at `1d6b445`, `9b81d9c`
+~~23. F15 CHANGELOG + AGENTS gotcha~~ done at `1d6b445`
 
 **Release/ops trust cluster:**
-24. T14/F42 cosign v3 signs migration in .goreleaser.yaml
-25. F43 unpin cosign-release; goreleaser check + local snapshot sign
+~~24. T14/F42 cosign v3 signs migration in .goreleaser.yaml~~ done at `e9bf6bb`
+~~25. F43 unpin cosign-release; goreleaser check + local snapshot sign~~ done at `e9bf6bb`, `9b8aa1a`
 26. F44 release-dry-run exercises sign step
-27. F45 CHANGELOG + release-process.md note
-28. T16/F50 inventory latest-resolving workflow steps
-29. F51 pin installers; runbook table
+~~27. F45 CHANGELOG + release-process.md note~~ done at `e9bf6bb`
+~~28. T16/F50 inventory latest-resolving workflow steps~~ done at `835667f`
+~~29. F51 pin installers; runbook table~~ **Won't implement — the T16 audit (`835667f`) decided the installer and GoReleaser floats are deliberate and caught by the `goreleaser check` gate; release.yml documents it at each use.**
 30. F52 action-SHA bump automation decision
-31. T17/F53 fold tag-failed runbook into release-process.md
-32. F54 extend post-release-verify.sh (signatures, SBOMs, cask, GHCR)
-33. F55 dry-run extended script against v0.11.0
-34. T19/F58 Dependabot × vendorHash policy (prefer continue-on-error on dependabot actors)
+~~31. T17/F53 fold tag-failed runbook into release-process.md~~ done at `e9bf6bb`
+~~32. F54 extend post-release-verify.sh (signatures, SBOMs, cask, GHCR)~~ done at `e9bf6bb`, `664fa1b`
+~~33. F55 dry-run extended script against v0.11.0~~ **NOT-DO — superseded by the real v0.12.0 run: `post-release-verify.sh` green with 11 checks (2026-11-02 21-55 report §a.12).**
+~~34. T19/F58 Dependabot × vendorHash policy (prefer continue-on-error on dependabot actors)~~ done at `a995a97`
 35. F59 implement + watch one scheduled run green
-36. T15/F46-F49 (USER-GATED) cosign sign-blob backfill 12 assets, SBOMs, release-note caveat, GHCR smoke
-37. T18/F56-F57 (USER-GATED) GHCR :master deletion + backfill-image throwaway-tag test
+~~36. T15/F46-F49 (USER-GATED) cosign sign-blob backfill 12 assets, SBOMs, release-note caveat, GHCR smoke~~ done at `82f8c24`
+~~37. T18/F56-F57 (USER-GATED) GHCR :master deletion + backfill-image throwaway-tag test~~ done at `202cdb0`
 
 **v0.12.0:**
-38. F60 CHANGELOG versioned section, FEATURES stamp, TODO prune
+~~38. F60 CHANGELOG versioned section, FEATURES stamp, TODO prune~~ done at `bf362c3`
 39. F61 pre-release-check.sh (TMPDIR-safe)
 40. F62 full gates: ginkgo -r -p -race, lint, nix build, dogfood --check, vendorhash guard
-41. F63 tag + push + watch pipeline + curated notes
-42. F64 post-release verify + clean go-get proxy check
+~~41. F63 tag + push + watch pipeline + curated notes~~ done at `bf362c3`, `d9010ee`
+~~42. F64 post-release verify + clean go-get proxy check~~ done at `664fa1b`
 
 **Docs/truth tail:**
-43. F65/F66 markdownlint nested-config investigation + fix or upstream issue
+~~43. F65/F66 markdownlint nested-config investigation + fix or upstream issue~~ done at `f62b3ff`
 44. F67 FEATURES full re-audit (earn 2026-11-02 stamp)
-45. F68 restore going-public b/c table padding (cosmetic)
+~~45. F68 restore going-public b/c table padding (cosmetic)~~ done at `f62b3ff`
 
 **Decision packets + calendar (T22):**
 46. F69 buildflow findings-gate posture packet
