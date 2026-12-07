@@ -262,7 +262,7 @@ func applyStringList(target *[]string, change Change) {
 		return
 	}
 
-	// Legacy merge semantics (gogenfilter.MergeExclusionPaths): the merged
+	// Legacy merge semantics (mergeExclusionPaths in fixer_config.go): the merged
 	// list is sorted whenever anything was added; untouched lists keep the
 	// user's order.
 	*target = append(*target, change.Element)

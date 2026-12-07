@@ -6,9 +6,9 @@ import (
 	"sort"
 	"strings"
 
+	gogenfilter "github.com/LarsArtmann/gogenfilter/v3"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/constants"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/detection"
-	"github.com/larsartmann/golangci-lint-auto-configure/pkg/gogenfilter"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/types"
 )
 
@@ -312,7 +312,7 @@ func collectGeneratedExclusions(configPath string) []string {
 
 	patterns := make([]string, 0, len(result.Exclusions))
 	for _, exclusion := range result.Exclusions {
-		patterns = append(patterns, exclusion.Path)
+		patterns = append(patterns, exclusion.Pattern)
 	}
 
 	sort.Strings(patterns)
