@@ -312,6 +312,7 @@ func (f *Fixer) convergeOptions(
 		ForceSettings:   f.forceSettings,
 		Pragmatic:       f.pragmatic,
 		CycleSuppressed: f.cycleSuppressionCandidates(cfg),
+		NeverEnable:     f.pol.IsNeverEnable,
 	}
 }
 
