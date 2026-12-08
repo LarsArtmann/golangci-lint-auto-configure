@@ -159,34 +159,35 @@ func (d *Detector) HasSwaggo() (bool, error) {
 
 // HasClickHouse returns true if the project imports a ClickHouse driver.
 func (d *Detector) HasClickHouse() bool {
-	_, imports, err := d.analyzeGoModWithError()
+	imports, err := d.analyzeGoModWithError()
 	if err != nil {
 		return false
 	}
 
-	return hasAnyImport(imports, ClickHouseImports)
+	return hasAnyDirectImport(imports, ClickHouseImports)
 }
 
 // HasArangoDB returns true if the project imports an ArangoDB driver.
 func (d *Detector) HasArangoDB() bool {
-	_, imports, err := d.analyzeGoModWithError()
+	imports, err := d.analyzeGoModWithError()
 	if err != nil {
 		return false
 	}
 
-	return hasAnyImport(imports, ArangoDBImports)
+	return hasAnyDirectImport(imports, ArangoDBImports)
 }
 
-// HasGoHumanize returns true if the project depends on dustin/go-humanize.
+// HasGoHumanize returns true if the project imports dustin/go-humanize.
 // Used to gate the gohumanize linter (a golangci-lint v2 module plugin) —
-// the linter only makes sense when the project already uses the library.
+// the linter only makes sense when the project's own code uses the library,
+// so an `// indirect` requirement deliberately does not count.
 func (d *Detector) HasGoHumanize() bool {
-	_, imports, err := d.analyzeGoModWithError()
+	imports, err := d.analyzeGoModWithError()
 	if err != nil {
 		return false
 	}
 
-	return hasAnyImport(imports, GoHumanizeImports)
+	return hasAnyDirectImport(imports, GoHumanizeImports)
 }
 
 func (d *Detector) detect() ProjectType {
@@ -194,12 +195,12 @@ func (d *Detector) detect() ProjectType {
 		return ProjectTypeMonorepo
 	}
 
-	modulePath, imports, _ := d.analyzeGoModWithError()
+	info, _ := d.analyzeGoModWithError()
 	hasMain := d.hasMainPackage()
-	hasHTTP := d.hasHTTPFramework(imports)
-	hasCLI := d.hasCLIFramework(imports)
+	hasHTTP := d.hasHTTPFramework(info.imports)
+	hasCLI := d.hasCLIFramework(info.imports)
 
-	return classifyProject(modulePath, hasMain, hasHTTP, hasCLI, d.hasAPICodePatterns())
+	return classifyProject(info.modulePath, hasMain, hasHTTP, hasCLI, d.hasAPICodePatterns())
 }
 
 func classifyProject(modulePath string, hasMain, hasHTTP, hasCLI, hasAPI bool) ProjectType {
