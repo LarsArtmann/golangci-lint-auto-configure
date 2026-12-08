@@ -86,6 +86,35 @@ var _ = Describe("Desired renderer capability gate", func() {
 			"a manual enable of an unknown linter is the heal normalizer's job, not a recommendation")
 	})
 
+	It("silences the unsupported report for never-enable sidecar entries", func() {
+		desired := Desired(stockEnv(), WithNeverEnable(func(name types.LinterName) bool {
+			return name == "gohumanize"
+		}))
+
+		Expect(desired.Unsupported).To(BeEmpty(),
+			"a declared-off-limits linter is not recommended, not even as a withheld advisory")
+	})
+
+	It("honors the sidecar's never-enable section in the enable set", func() {
+		desired := Desired(stockEnv(), WithNeverEnable(func(name types.LinterName) bool {
+			return name == "gosec"
+		}))
+
+		Expect(contains(desired.EnableLinters, "gosec")).To(BeFalse(),
+			"the strongest protection signal blocks the recommendation itself, not just its settings")
+		Expect(contains(desired.EnableLinters, "errcheck")).To(BeTrue())
+	})
+
+	It("does not report removed v1 linters as unsupported plugin recommendations", func() {
+		desired := Desired(stockEnv())
+
+		for _, removed := range []string{"deadcode", "golint", "gomnd", "structcheck"} {
+			Expect(contains(desired.Unsupported, removed)).To(BeFalse(),
+				"%s was removed from golangci-lint; the capability gate reports plugin linters only, "+
+					"so a removed linter must be excluded by the supersession/version gates", removed)
+		}
+	})
+
 	It("withholds settings for unknown-to-binary linters", func() {
 		env := stockEnv()
 		delete(env.BinaryKnown, "cyclop")
