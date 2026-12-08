@@ -198,6 +198,16 @@ type LinterPolicy struct {
 	Gate Gate
 }
 
+// Retired reports whether the linter no longer exists in the current tool:
+// either it was renamed/superseded (SupersededBy set) or it was removed
+// upstream with no replacement (SupersessionReason alone — interfacer,
+// nosnakecase, ifshort, execinquery). A retired linter is never a
+// recommendation; the deprecation sweep rewrites or drops it in the OBSERVED
+// config instead.
+func (p LinterPolicy) Retired() bool {
+	return p.SupersededBy != "" || p.SupersessionReason != ""
+}
+
 // Validate checks the record's structural invariants. It is called on every
 // table entry at package init; a violation is a programming error in curated
 // data and panics there.
