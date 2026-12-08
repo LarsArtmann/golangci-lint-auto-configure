@@ -120,3 +120,9 @@ numbered item struck, routed, or consciously declined) and archived to
 | 2026-11-02 | `03-10_SUPERB-otel-execution-mid-flight-status`               | OTEL execution interrupted mid-M4 (M2-M4 done, M5-M10 open)                      |
 | 2026-11-02 | `03-36_upstream-v2-15-baseline-migration-depth-status`        | v2.15 baseline, migrate depth, chain fixture (interrupted session)               |
 | 2026-11-02 | `06-09_fleet-convergence-d0-green-t1-t2-landed-t3-mid-flight` | Fleet-convergence execution: D0 green, T1/T2 landed, T3 mid-flight               |
+
+### Plugin Linters & Recommendation Hygiene (2026-12)
+
+| Date       | Report                                                   | Key Outcome                                                                                                                                                  |
+| ---------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-12-08 | `19-31_gohumanize-indirect-gate-plugin-advisory-removal` | Indirect deps no longer recommend plugin linters; repair-less finding removed; never-enable finally gates the renderer; retired v1 records never recommended |
