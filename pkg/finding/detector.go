@@ -49,9 +49,10 @@ func (d *DeviationDetector) Name() string {
 
 // Detect evaluates the convergence (report-only) and converts the
 // evaluation into findings: one per planned Change, plus the
-// suppressed-re-enable and unsupported-recommendation findings a bare
-// change list cannot carry (audit-only events, no config change behind
-// them).
+// suppressed-re-enable findings a bare change list cannot carry
+// (audit-only event, no config change behind them). Withheld plugin-linter
+// recommendations stay out of the report — no repair exists, so they would
+// repeat on every scan forever.
 func (d *DeviationDetector) Detect(ctx context.Context) ([]finding.Finding, error) {
 	evaluation, err := d.planner.Evaluate(ctx, d.configPath, d.priority)
 	if err != nil {

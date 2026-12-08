@@ -18,6 +18,10 @@ type ConvergeOptions struct {
 	// (linters the tool added before and the user removed). The renderer
 	// declines to re-recommend them and reports each decline.
 	CycleSuppressed []types.LinterName
+	// NeverEnable is the sidecar's never-enable predicate. It blocks every
+	// recommendation and silences the unsupported-recommendation advisory,
+	// so a repo that declared a linter off-limits hears nothing about it.
+	NeverEnable func(types.LinterName) bool
 }
 
 // ConvergeResult reports what one convergence run decided.
@@ -40,7 +44,7 @@ type ConvergeResult struct {
 	CycleSuppressed []types.LinterName
 	// Unsupported lists recommendable linters the detected binary cannot
 	// name (plugin linters). Nothing was written for them; the fixer logs a
-	// warning and finding-based reports carry one finding each.
+	// warning. No finding: it has no repair and would repeat every scan.
 	Unsupported []types.LinterName
 	// Merged is the converged configuration (nil for dry runs).
 	Merged *types.Config
@@ -261,6 +265,7 @@ func renderDesired(
 		WithUserEnabled(working.Linters.Enable),
 		WithUserDisabled(userDisabled),
 		WithCycleSuppressed(options.CycleSuppressed),
+		WithNeverEnable(options.NeverEnable),
 	)
 }
 

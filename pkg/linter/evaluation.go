@@ -27,8 +27,9 @@ type Evaluation struct {
 	// re-enable (audit-only events, no config change).
 	Suppressed []types.LinterName
 	// Unsupported lists recommendable linters the detected binary cannot
-	// name (plugin linters). Nothing was written for them; each carries an
-	// unsupported-recommendation finding.
+	// name (plugin linters). Nothing was written for them; the fixer warns
+	// once per configure run. Deliberately not a finding: it carries no
+	// repair, so a finding would repeat on every scan forever.
 	Unsupported []types.LinterName
 	// Converged reports whether the observed config already matched.
 	Converged bool
