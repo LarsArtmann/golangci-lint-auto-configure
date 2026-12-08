@@ -80,6 +80,7 @@ type desiredRequest struct {
 	userEnabled       map[types.LinterName]bool
 	userDisabled      map[types.LinterName]bool
 	cycleSuppressed   map[types.LinterName]bool
+	neverEnable       func(types.LinterName) bool
 	enabledFormatters []types.FormatterName
 }
 
@@ -126,6 +127,14 @@ func WithCycleSuppressed(names []types.LinterName) DesiredOption {
 // WithPragmatic drops the pragmatic-noise tier from the enable set.
 func WithPragmatic(pragmatic bool) DesiredOption {
 	return func(r *desiredRequest) { r.pragmatic = pragmatic }
+}
+
+// WithNeverEnable seeds the sidecar's never-enable predicate, the strongest
+// protection signal. Beyond blocking every recommendation, it silences the
+// unsupported-recommendation advisory: a repo that declared a linter
+// off-limits should not hear about it on every configure run.
+func WithNeverEnable(neverEnable func(types.LinterName) bool) DesiredOption {
+	return func(r *desiredRequest) { r.neverEnable = neverEnable }
 }
 
 // WithMinPriority only recommends linters at or above the given priority
@@ -188,6 +197,7 @@ func newDesiredRequest(env Env) desiredRequest {
 		analyzerEnabled:   env.AnalyzerEnabled,
 		binaryKnown:       env.BinaryKnown,
 		cycleSuppressed:   nil,
+		neverEnable:       nil,
 		userEnabled:       map[types.LinterName]bool{},
 		userDisabled:      map[types.LinterName]bool{},
 		enabledFormatters: []types.FormatterName{},
@@ -264,28 +274,60 @@ func dropSuperseded(enabled []types.LinterName, formatters []types.FormatterName
 
 // capabilityBlocked reports whether the ONLY thing keeping a record out of
 // the render is the capability probe: a binary that cannot name the linter.
-// User-enables are excluded from the report — a manual enable of an unknown
-// linter is handled by the heal normalizer (removal + audit), not framed as
-// a tool recommendation. Used to distinguish "unsupported recommendation"
-// from the ordinary suppression reasons (tier, priority, user disable, tech
-// gate).
+// It is shouldRender with the capability gate lifted, so every other
+// suppression reason (tier, priority, user intent, never-enable, tech gate,
+// version/language interval, retired records) is honoured identically —
+// hand-listing them here drifted: removed v1 linters (deadcode, golint,
+// gomnd, ...) were reported as "unsupported plugin recommendations" because
+// the copy forgot the retirement and interval gates.
 func capabilityBlocked(record types.LinterPolicy, request desiredRequest) bool {
-	return len(request.binaryKnown) > 0 && !request.binaryKnown[record.Name] &&
-		tierAdmits(record, request) &&
-		!request.userDisabled[record.Name] &&
-		!request.userEnabled[record.Name] &&
-		record.Priority <= request.minPriority &&
-		!request.analyzerEnabled[record.Name] &&
-		(record.ValidTool.IsUnbounded() || record.ValidTool.Contains(request.tool)) &&
-		(record.Lang.IsUnbounded() || projectGoOf(request).IsZero() || record.Lang.Contains(projectGoOf(request))) &&
+	if len(request.binaryKnown) == 0 || request.binaryKnown[record.Name] {
+		return false
+	}
+
+	// A manual enable of an unknown linter is the heal normalizer's job
+	// (removal + audit), not a tool recommendation.
+	if request.userEnabled[record.Name] {
+		return false
+	}
+
+	ungated := request
+	ungated.binaryKnown = nil
+
+	return shouldRender(record, ungated)
+}
+
+// neverEnabled reports whether the sidecar's never-enable section covers the
+// linter. No sidecar means no predicate: nothing is suppressed.
+func neverEnabled(request desiredRequest, name types.LinterName) bool {
+	return request.neverEnable != nil && request.neverEnable(name)
+}
+
+// shouldRender evaluates one record against the user's declared intent and
+// the environment. Zero tool version fails validity checks open (an unknown
+// tool gates nothing) — the same conservative behavior the categorizer
+// applies today.
+func shouldRender(record types.LinterPolicy, request desiredRequest) bool {
+	return intentAdmits(record, request) &&
+		environmentAdmits(record, request) &&
 		gateOpens(record.Gate, request)
 }
 
-// shouldRender evaluates one record against the environment. Zero tool
-// version fails validity checks open (an unknown tool gates nothing) — the
-// same conservative behavior the categorizer applies today.
-func shouldRender(record types.LinterPolicy, request desiredRequest) bool {
+// intentAdmits applies the management tier and the user's declared intent:
+// tier, retirement, user disable, sidecar never-enable, priority threshold.
+func intentAdmits(record types.LinterPolicy, request desiredRequest) bool {
 	if !tierAdmits(record, request) {
+		return false
+	}
+
+	// A retired record (a linter upstream renamed, deprecated or removed) is
+	// never a recommendation: the deprecation sweep rewrites or drops it in
+	// the OBSERVED config, so recommending it fights that sweep. It also
+	// matters on a fail-open probe (empty binary vocabulary), where the
+	// capability gate is lifted and the dead v1 names would otherwise be
+	// written into a config golangci-lint refuses to load ("unknown
+	// linters").
+	if record.Retired() {
 		return false
 	}
 
@@ -296,10 +338,21 @@ func shouldRender(record types.LinterPolicy, request desiredRequest) bool {
 		return false
 	}
 
-	if record.Priority > request.minPriority {
+	// The sidecar's never-enable section is the strongest protection signal:
+	// the linter is not recommended, not even as a withheld advisory (the
+	// ADR-017 contract — the renderer and the enforcement overlay both
+	// honour it).
+	if neverEnabled(request, record.Name) {
 		return false
 	}
 
+	return record.Priority <= request.minPriority
+}
+
+// environmentAdmits applies the environment facts: what the binary already
+// runs, what it can name, and whether the linter exists for this tool/Go
+// version.
+func environmentAdmits(record types.LinterPolicy, request desiredRequest) bool {
 	// Linters the binary already enables are never re-rendered: writing them
 	// would churn every config for no behavioral change.
 	if request.analyzerEnabled[record.Name] {
@@ -324,7 +377,7 @@ func shouldRender(record types.LinterPolicy, request desiredRequest) bool {
 		return false
 	}
 
-	return gateOpens(record.Gate, request)
+	return true
 }
 
 func tierAdmits(record types.LinterPolicy, request desiredRequest) bool {
