@@ -7,6 +7,8 @@
     "**/docs/archive/**",
     "**/docs/status/**",
     "**/docs/brainstorming/**",
+    "**/docs/fleet-sweep-*/**",
+    "**/pkg/linter/testdata/parity-corpus/**",
     "**/*_templ.go",
     "**/vendor/**",
     "**/bin/**",
