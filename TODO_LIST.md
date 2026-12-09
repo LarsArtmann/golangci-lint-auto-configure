@@ -100,3 +100,7 @@ rows, and harvested the two 2026-10-17 release/incident reports.
 | Formatter-side `never-enable` sidecar support (`EnableCoreFormatters` + policy schema + specs) | Low-Medium — the sidecar protects linters only; formatters have no equivalent guard | M | `docs/status/2026-10-11_19-39…` f2 |
 | (repo: go-appkit) CI/data guard: no `DisabledLinters`-class linter (at least noinlineerr) under any `enable:` across the 12 module configs | Low — blocks copy-paste re-introduction; go-appkit side change | S | `docs/status/2026-10-13_16-02…` f18 |
 | Document the dogfood-vs-surgical-edit decision rule (when to run the tool on downstream repos vs hand-edit) in AGENTS.md | Low — the rule was re-derived twice in the 2026-10-13 session | S | `docs/status/2026-10-13_16-02…` f25 |
+| README claims hygiene: sweep stale gci / 4-formatter examples (2026-12-09 grep: 115 gci mentions), carry a \I
+want
+gci
+back\ migration note, and consider docs-integrity specs for preset/formatter claims | Low — README is the user-facing surface; the gci removal shipped without a named migration note | S/M | `docs/status/2026-10-11_19-39…` f5/f6/f7 |
