@@ -196,8 +196,7 @@ New / unrouted:
 ~~11. Inspect whether JSON/HTML reports expose the planned Change set (not~~ routed to TODO_LIST Low Priority row: Change set in JSON/HTML reports <!-- fresh:skip: routed -->
     just findings); if not, consider exposing the plan for machine
     consumers.
-12. docs-health ANNOTATE the archived 2026-07-08 report: item 48's
-    "~~OTel trace spans~~ done" strike-through is false as written.
+~~12. docs-health ANNOTATE the archived 2026-07-08 report: item 48's "~~OTel trace spans~~ done" strike-through is false as written.~~ done — corrected in place: the archived 2026-07-08 report's OTel-trace item now carries an errorfamily-based resolution note (docs/archive/status/2026-07-08_06-26_structured-error-migration.md)
 ~~13. Give the recurring "add OTEL" idea a durable home: one ROADMAP line~~ done — ROADMAP Open questions records the decision: OTEL scope (decided 2026-11-02): traces shipped, strictly opt-in
     recording the decision (local-only posture) so 2026-03-era TODO
     resurrections stop.
