@@ -66,5 +66,5 @@ jobs:
       - name: Assert artifacts exist and nothing was published
         run: |
           test -d dist || { echo "✗ no dist/ produced"; exit 1; }
-          ls dist/ | head -20
+          find dist -maxdepth 1 -not -name dist | sort | head -20
           echo "✓ snapshot artifacts produced (sign/sbom/docker skipped: real releases prove those on tag push)"
