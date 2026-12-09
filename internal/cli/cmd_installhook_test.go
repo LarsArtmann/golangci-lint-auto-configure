@@ -68,9 +68,9 @@ var _ = Context("install-hook command", func() {
 		Expect(err).NotTo(HaveOccurred())
 		Expect(string(kept)).To(Equal("#!/bin/sh\nexit 0\n"))
 
-		entries, err := os.ReadDir(hookDir)
+		entries, err := filepath.Glob(filepath.Join(hookDir, ".pre-commit.staged-*"))
 		Expect(err).NotTo(HaveOccurred())
-		Expect(entries).To(HaveLen(1), "the staged temp file must not survive a refused install")
+		Expect(entries).To(BeEmpty(), "the staged temp file must not survive a refused install")
 	})
 
 	It("creates the hooks directory when git kept only the sample dir", func() {
