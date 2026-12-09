@@ -273,7 +273,7 @@ fields on the analyze wire).
 ~~30. Check `internal/cli/cmd_presets.go` prose for view-era wording.~~ done — no view-era wording left in internal/cli/cmd_presets.go (grep for view, legacy, compat: 0 hits, 2026-12-09)
 31. `make`-style verification: run `golangci-lint "config verify"` against the schema fixture
     once locally (CI does it; local sanity after fixture regen).
-32. Add the reconciliation of `ExhaustructV5Settings` ignore-patterns list to the exhaustruct_v5 record's `Evidence` (measurement provenance overlaps item 10). **→ routed to TODO_LIST Low Priority row: ExhaustructV5Settings Evidence provenance** <!-- fresh:skip: routed -->
+~~32. Add the reconciliation of `ExhaustructV5Settings` ignore-patterns list to the exhaustruct_v5 record's `Evidence` (measurement provenance overlaps item 10).~~ routed to TODO_LIST Low Priority row: ExhaustructV5Settings Evidence provenance <!-- fresh:skip: routed -->
 33. Decide whether `LinterSettings`/`FormatterSettings` accessors should live on
     `types` (method on LinterPolicy) instead of package-level funcs in constants — API
     polish, low priority.
@@ -293,7 +293,7 @@ fields on the analyze wire).
     (they were in constants, not client — but a quick `go doc` skim is cheap).
 41. Consider `//nolint:gochecknoglobals` audit: package-level view vars are gone; remaining
     globals are tables + accessors (fine) — confirm no new nolint was left behind.
-42. `deriveLinterTiers` mutates `LinterPolicies` in place at var-init — now that views are gone, consider freezing the slice (return copies from accessors) — hardening, low prio. **→ routed to TODO_LIST Low Priority row: deriveLinterTiers in-place mutation** <!-- fresh:skip: routed -->
+~~42. `deriveLinterTiers` mutates `LinterPolicies` in place at var-init — now that views are gone, consider freezing the slice (return copies from accessors) — hardening, low prio.~~ routed to TODO_LIST Low Priority row: deriveLinterTiers in-place mutation <!-- fresh:skip: routed -->
 43. Check whether any doc references `UPDATE_VIEWS=1` (the deleted golden regen flag).
 44. Check `CONVERGE_DUMP` env var doc mentions (parity test helper) for README/dev-docs.
 45. Decide the fate of `types.LinterReplacement` (now referenced only by… nothing? the

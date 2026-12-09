@@ -218,17 +218,16 @@ history).~~ **NOT-DO — cycle detection was not deleted but REBUILT declarative
 ~~3. Port the ~40 remaining view consumers to the table and delete the compat views +
 views-parity goldens (c.2).~~ done at `404dd02`, `57d1f69`
 ~~4. Port the `analyze` command to `Evaluation` (or explicitly freeze it as the observation surface) — resolve the split input story (c.3).~~ done — analyze reads the evaluation surface: findings are built from the plan's deviations (pkg/finding/evaluation.go, DeviationsToFindings); the split is resolved in favor of Evaluation
-5. Add JSON/SARIF evaluation golden fixtures (c.7).
+~~5. Add JSON/SARIF evaluation golden fixtures (c.7).~~ Won't implement — superseded by the parity corpus: TestParityCorpusConverge pins the full config bytes and pkg/report/testdata/golden pins rendered output
 ~~6. Run the remaining pin-matrix cells (v2.12.0 binary) + a fleet-style smoke over 3-5
 sibling repos' real configs (c.4, mirrors TODO_LIST "fleet sweep").~~ done — CI e2e-pin-matrix job runs 5 cells v2.10.1/v2.12.0/v2.13.2/v2.14.0/v2.15.0 (.github/workflows/ci.yml:106, ef60545); fleet smoke superseded by the full 143-repo sweep, docs/status/2026-11-02_13-12_fleet-sweep-complete-143-repos.md
-7. Fill Evidence AsOf/measurement provenance for the four derived noise linters (c.10).
+~~7. Fill Evidence AsOf/measurement provenance for the four derived noise linters (c.10).~~ routed to TODO_LIST Low Priority row: Evidence AsOf provenance <!-- fresh:skip: routed -->
 ~~8. Re-audit AGENTS.md gotchas #26/#28/#30 and README quickstart against the one-engine
 reality (c.5, c.9).~~ done at `e30d52f`, `22bcd07`
 ~~9. Confirm `cmd/generate-settings -min-tool-version` default equals the derived minimum
 (gotcha #28 rule).~~ done — flag default is the derived constant itself: flag.String("min-tool-version", constants.MinGolangCILintVersion, ...) at cmd/generate-settings/main.go:59 (since 6748528), so the two cannot drift
 ~~10. Re-run `scripts/validate_linter_data.go` (or retire it) once views are gone (c.6).~~ done — views are gone (404dd02); script reads only the policy table (scripts/validate_linter_data.go:26,41,47,94)
 ~~11. Dogfood: run `configure` (non-check) on the repo once and commit the resulting ledger-visible audit trail as a demo of `audit` output.~~ done — the dogfood gate proves the own config is optimal (ci.yml "Dogfood gate (own config is optimal)", green in CI run 47743309803); a non-check run would plan zero changes, so there is no ledger demo entry to commit
-ledger-visible audit trail as a demo of `audit` output.
 12-50. Remaining plan micro-tasks all live in the plan doc §6 (T27.3-T27.6 docs polish,
 ROADMAP harvest for "no CUE / no key-level merge surgery" non-goals, docs-health sweep
 to fold this report, CHANGELOG release-date stamping when cutting the next version).
