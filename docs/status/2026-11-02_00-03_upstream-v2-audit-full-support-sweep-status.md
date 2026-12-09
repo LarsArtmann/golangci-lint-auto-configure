@@ -255,8 +255,7 @@ lint gate clean of new findings, migration 44/44).
 16. Migration decision: `copyloopvar.ignore-alias` → `check-alias` has
     INVERTED semantics — decide drop-only (current) vs rename, document why.
     ~~21. Migration: `govet.check-shadowing` → `govet.enable: [shadow]`.~~ done at `ef60545`
-17. Migration: verify `staticcheck.go` → `run.go` is handled by **→ routed to TODO_LIST Low Priority row: staticcheck.go to run.go migration check <!-- fresh:skip: routed -->**
-    `migrateRunSettings`; add a spec if not.
+17. Migration: verify `staticcheck.go` → `run.go` is handled by `migrateRunSettings`; add a spec if not. **→ routed to TODO_LIST Low Priority row: staticcheck.go to run.go migration check <!-- fresh:skip: routed -->**
 18. ~~Migration: `gocritic.settings.ruleguard.rules` `${configDir}` →
     `${base-path}` rewrite. ~~ done at `ef60545`
 19. Migration: structural conversions (goconst.ignore-tests /
@@ -300,8 +299,7 @@ lint gate clean of new findings, migration 44/44).
     (a) auto-commit daemon makes HEAD a moving target — verify before
     worktree comparisons; (b) never triage multi-suite runs from truncated
     output.
-35. Save this session's upstream inventory (the 36-release digest) as **→ routed to TODO_LIST Low Priority row: Save the 36-release upstream inventory digest <!-- fresh:skip: routed -->**
-    `docs/research/golangci-lint-v2-changelog-audit-2026-11.md` so the next
+35. Save this session's upstream inventory (the 36-release digest) as `docs/research/golangci-lint-v2-changelog-audit-2026-11.md` so the next **→ routed to TODO_LIST Low Priority row: Save the 36-release upstream inventory digest <!-- fresh:skip: routed -->**
     audit starts from data, not re-fetching.
 36. ~~Verify the markdownlint CI passes on the edited FEATURES.md/AGENTS.md/
     CHANGELOG.md (long table rows — line-length rule is disabled, should be
