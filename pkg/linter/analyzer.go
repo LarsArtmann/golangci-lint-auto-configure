@@ -1,28 +1,22 @@
 package linter
 
+import (
+	"context"
+	"fmt"
+	"path/filepath"
+	"strings"
+	"sync"
+
+	"charm.land/log/v2"
+	"github.com/larsartmann/golangci-lint-auto-configure/pkg/types"
+)
+
 // Package linter provides analysis capabilities for golangci-lint configurations.
 //
 // This file contains the core Analyzer type and main analysis logic.
 // Related functionality has been split into separate files:
 //   - version_checker.go: Version checking functionality
 //
-
-import (
-	"context"
-	"encoding/json/v2"
-	"fmt"
-	"os"
-	"os/exec"
-	"path/filepath"
-	"strings"
-	"sync"
-
-	"charm.land/log/v2"
-	"github.com/larsartmann/golangci-lint-auto-configure/pkg/constants"
-	apperrors "github.com/larsartmann/golangci-lint-auto-configure/pkg/errors"
-	"github.com/larsartmann/golangci-lint-auto-configure/pkg/types"
-	"golang.org/x/sync/errgroup"
-)
 
 // Analyzer analyzes golangci-lint configurations and provides recommendations.
 // Detected versions are stored as branded types internally and surfaced as
@@ -100,93 +94,6 @@ func (a *Analyzer) DetectedBuildGoVersion() types.GoVersion {
 	return a.detectedGoVersion
 }
 
-// golangciLinterEntry matches the JSON wire format of golangci-lint's linterHelp struct.
-// golangci-lint uses lowercase JSON keys for linter fields but capitalized keys for the
-// Enabled/Disabled wrapper. This is decoupled from types.LinterInfo (a Report type with
-// PascalCase json) to avoid conflicting tag requirements.
-type golangciLinterEntry struct {
-	Name        string   `json:"name"`
-	Description string   `json:"description"`
-	Groups      []string `json:"groups,omitempty"`
-	Fast        bool     `json:"fast,omitzero"`
-	AutoFix     bool     `json:"autoFix,omitzero"`
-	Deprecated  bool     `json:"deprecated"`
-	Since       string   `json:"since"`
-	OriginalURL string   `json:"originalURL"`
-}
-
-func (e golangciLinterEntry) toLinterInfo() types.LinterInfo {
-	return types.LinterInfo{
-		Name:        types.LinterName(e.Name),
-		Description: e.Description,
-		Groups:      e.Groups,
-		Fast:        e.Fast,
-		AutoFix:     e.AutoFix,
-		Deprecated:  e.Deprecated,
-		Since:       e.Since,
-		OriginalURL: e.OriginalURL,
-	}
-}
-
-type golangciLintOutput struct {
-	Enabled  []golangciLinterEntry `json:"Enabled"`
-	Disabled []golangciLinterEntry `json:"Disabled"`
-}
-
-// golangciFormatterEntry matches the JSON wire format of golangci-lint's formatterHelp struct.
-type golangciFormatterEntry struct {
-	Name        string `json:"name"`
-	Description string `json:"description"`
-	AutoFix     bool   `json:"autoFix,omitzero"`
-}
-
-func (e golangciFormatterEntry) toFormatterInfo() types.FormatterInfo {
-	return types.FormatterInfo{
-		Name:        types.FormatterName(e.Name),
-		Description: e.Description,
-		AutoFix:     e.AutoFix,
-	}
-}
-
-// golangciLintFormattersOutput represents JSON output from golangci-lint formatters command.
-type golangciLintFormattersOutput struct {
-	Enabled  []golangciFormatterEntry `json:"Enabled"`
-	Disabled []golangciFormatterEntry `json:"Disabled"`
-}
-
-// FindBinary finds the golangci-lint binary in PATH.
-// It warns if multiple golangci-lint binaries are found in different PATH entries —
-// exactly once: resolution is memoized per Analyzer, and the converge pipeline
-// calls this five times per fix run (detectVersion, verifyAnalyzerContract,
-// phase-one env, phase-two env, AnalyzeConfig), each of which re-scanned PATH
-// and re-emitted the duplicate-binary warning (2026-11-15 BuildFlow report).
-// A failed lookup keeps the memo empty so a later call retries for real.
-func (a *Analyzer) FindBinary(_ context.Context) error {
-	a.resolveMu.Lock()
-	defer a.resolveMu.Unlock()
-
-	if a.golangciLintPath != "" {
-		return nil
-	}
-
-	path, err := exec.LookPath(constants.GolangciLintBinaryName)
-	if err != nil {
-		return apperrors.NewAnalysisError("golangci-lint not found in PATH", "", err)
-	}
-
-	a.golangciLintPath = path
-
-	if allPaths := lookupAll(constants.GolangciLintBinaryName); len(allPaths) > 1 {
-		a.logger.Warnf(
-			"Multiple golangci-lint binaries found in PATH (%s); "+
-				"using %s — consider removing duplicates to avoid ambiguity",
-			strings.Join(allPaths, ", "), path,
-		)
-	}
-
-	return nil
-}
-
 // AnalyzeConfig analyzes the current golangci-lint configuration.
 func (a *Analyzer) AnalyzeConfig(ctx context.Context, configPath string) (*types.ConfigAnalysis, error) {
 	if err := a.FindBinary(ctx); err != nil {
@@ -203,39 +110,6 @@ func (a *Analyzer) AnalyzeConfig(ctx context.Context, configPath string) (*types
 	}
 
 	return a.buildAnalysis(configPath, linterOutput, formatterOutput), nil
-}
-
-// parseConfigOutputs runs linter and formatter parsing in parallel using errgroup.
-func (a *Analyzer) parseConfigOutputs(
-	ctx context.Context,
-	configPath string,
-) (*golangciLintOutput, *golangciLintFormattersOutput, error) {
-	errGroup, ctx := errgroup.WithContext(ctx)
-
-	var (
-		linterOutput *golangciLintOutput
-		linterErr    error
-	)
-
-	errGroup.Go(func() error {
-		linterOutput, linterErr = a.parseLintersOutput(ctx, configPath)
-
-		return linterErr
-	})
-
-	var formatterOutput *golangciLintFormattersOutput
-
-	errGroup.Go(func() error {
-		formatterOutput = a.parseFormattersOutput(ctx, configPath)
-
-		return nil
-	})
-
-	if err := errGroup.Wait(); err != nil {
-		return nil, nil, err
-	}
-
-	return linterOutput, formatterOutput, nil
 }
 
 // buildAnalysis constructs the ConfigAnalysis from parsed outputs.
@@ -264,24 +138,6 @@ func (a *Analyzer) buildAnalysis(
 	a.calculateDeprecatedLinters(analysis)
 
 	return analysis
-}
-
-func convertLinters(entries []golangciLinterEntry) []types.LinterInfo {
-	result := make([]types.LinterInfo, 0, len(entries))
-	for _, e := range entries {
-		result = append(result, e.toLinterInfo())
-	}
-
-	return result
-}
-
-func convertFormatters(entries []golangciFormatterEntry) []types.FormatterInfo {
-	result := make([]types.FormatterInfo, 0, len(entries))
-	for _, e := range entries {
-		result = append(result, e.toFormatterInfo())
-	}
-
-	return result
 }
 
 // GetLintersByPriority returns recommendations filtered by priority.
@@ -336,69 +192,4 @@ func summaryParts(analysis *types.ConfigAnalysis) []string {
 	}
 
 	return parts
-}
-
-func (a *Analyzer) parseLintersOutput(ctx context.Context, configPath string) (*golangciLintOutput, error) {
-	lintOutput, err := a.runLintersCommand(ctx, configPath)
-	if err != nil {
-		return nil, apperrors.NewAnalysisError("failed to run golangci-lint linters", "", err)
-	}
-
-	var output golangciLintOutput
-
-	if err := json.Unmarshal(lintOutput, &output); err != nil {
-		return nil, apperrors.NewAnalysisError("failed to parse golangci-lint linters JSON output", "", err)
-	}
-
-	return &output, nil
-}
-
-func (a *Analyzer) parseFormattersOutput(ctx context.Context, configPath string) *golangciLintFormattersOutput {
-	formatOutput, err := a.runFormattersCommand(ctx, configPath)
-	if err != nil {
-		a.logger.Debugf("Formatters analysis skipped: %v", err)
-
-		formatOutput = []byte(`{"Enabled": [], "Disabled": []}`)
-	}
-
-	var output golangciLintFormattersOutput
-
-	if err := json.Unmarshal(formatOutput, &output); err != nil {
-		a.logger.Debugf("Failed to parse formatters JSON, skipping: %v", err)
-
-		output = golangciLintFormattersOutput{
-			Enabled:  []golangciFormatterEntry{},
-			Disabled: []golangciFormatterEntry{},
-		}
-	}
-
-	return &output
-}
-
-// lookupAll searches every directory in PATH for the named executable
-// and returns all matching absolute paths in order.
-func lookupAll(name string) []string {
-	pathEnv := os.Getenv("PATH")
-	if pathEnv == "" {
-		return nil
-	}
-
-	var found []string
-
-	for _, dir := range filepath.SplitList(pathEnv) {
-		candidate := filepath.Join(dir, name)
-		if info, err := os.Stat(candidate); err == nil && //nolint:gosec // PATH entries are trusted
-			!info.IsDir() && isExecutable(info) {
-			if abs, err := filepath.Abs(candidate); err == nil {
-				found = append(found, abs)
-			}
-		}
-	}
-
-	return found
-}
-
-// isExecutable checks whether the file mode has any execute bit set.
-func isExecutable(info os.FileInfo) bool {
-	return info.Mode().Perm()&0o111 != 0
 }
