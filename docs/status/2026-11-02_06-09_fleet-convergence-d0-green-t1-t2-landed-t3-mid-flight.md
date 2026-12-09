@@ -170,31 +170,31 @@
 | --- | ------------------------------------------------------------------------------------------------- | ----------- |
 | 1   | Finish T3: build, captureRecorder.PreviouslyAutoEnabled + e2e + unit specs, docs, commit, push    | T3          |
 | ~~2~~ done — CI green since: run 47743309803 (2026-12-07) success with the full race suite ("Test and Build") | ~~Watch CI on 89a87b3 (T1) + T3 push; full 19-suite race re-run~~ | ~~gates~~ |
-| 3   | Dogfood: run built CLI `configure` on THIS repo → land arangolint/clickhouselint retractions      | T5-pre      |
-| 4   | F16 fleet pre-scan script: per-repo `configure --check --dry-run` bucket counts                   | T5          |
-| 5   | F17 record expectation table across ~/projects/*                                                  | T5          |
+| ~~3~~ done — this repo's config is converged (CI dogfood gate green, run 47743309803); the retraction normalizer shipped in v0.12.0 (RemoveStaleTechGatedLinters) | ~~Dogfood: run built CLI `configure` on THIS repo → land arangolint/clickhouselint retractions~~ | ~~T5-pre~~ |
+| ~~4~~ done — the sweep tooling shipped in the workspace: docs/fleet-sweep-2026-11-02/ (phaseA.sh/phaseB.sh/classify.py) | ~~F16 fleet pre-scan script: per-repo `configure --check --dry-run` bucket counts~~ | ~~T5~~ |
+| ~~5~~ done — docs/fleet-sweep-2026-11-02/inventory.txt + eligible.txt carry the per-repo expectation data | ~~F17 record expectation table across ~/projects/*~~ | ~~T5~~ |
 | 6–9 | F18–F21 fleet sweep batches 1–4 (20/40/40/rest + skip-list with reasons)                          | T5          |
-| 10  | F22 fold in 00-03 f9 scan (deadcode/varcheck/structcheck/exhaustivestruct/interfacer/nosnakecase) | T5          |
-| 11  | F23–F25 fleet report + harvest into TODO/CHANGELOG/FEATURES + cross-repo audit-ledger note        | T6          |
+| ~~10~~ done — the dead-name scan shipped as normalizers: RemoveStaleTechGatedLinters + RenameDeprecatedInExclusionRules (CHANGELOG 0.12.0) | ~~F22 fold in 00-03 f9 scan (deadcode/varcheck/structcheck/exhaustivestruct/interfacer/nosnakecase)~~ | ~~T5~~ |
+| ~~11~~ done — docs/fleet-sweep-2026-11-02/README.md is the report; the harvest landed in TODO_LIST and CHANGELOG 0.12.0 | ~~F23–F25 fleet report + harvest into TODO/CHANGELOG/FEATURES + cross-repo audit-ledger note~~ | ~~T6~~ |
 | 12  | F26–F29 schema v2.15 residual: MinGolangCILintVersion derivation re-check (verify 03-36 claim)    | T7          |
 | ~~13~~  **→ routed to TODO_LIST Low Priority row: README requirements/claims sweep <!-- fresh:skip: routed --> | F30–F32 T8 residue: README requirements/claims sweep for version names | T8 |
 | ~~14~~ done — at `ea7e467` — the single-criterion rejection version was pinned and noted (see the 2026-11-02 00-03 report item 4 verdict in docs/status/2026-11-02_00-03…) | ~~F37–F38 bisect upstream for the single-criterion rejection version; CHANGELOG + spec note~~ | ~~T11~~ |
 | 15  | F39–F40 verify v2.15 bare-dir behavior at source, then file upstream issue (github-voice)         | T12         |
 | ~~16~~ done — the both-binary-eras probe fixture is pinned (pkg/linter/probe_internal_test.go:191, defaultEraLintersJSON) | ~~F41 commit v2.14-style + v2.15-style probe fixtures; parameterize guard spec~~ | ~~T13~~ |
-| 17  | F11–F15 T4: provenance stamp (`# managed-by:` marker), refresh pass, specs, CHANGELOG + gotcha    | T4          |
-| 18  | F42–F45 cosign v3 signs migration, unpin, snapshot sign run, release-dry-run gate                 | T14         |
-| 19  | F50–F52 floating-installer inventory, pin them, action-SHA bump automation decision               | T16         |
-| 20  | F53–F55 release-process.md tag-failure runbook + extended post-release-verify + dry-run vs v0.11  | T17         |
-| 21  | F58–F59 Dependabot policy (prefer continue-on-error for dependabot actors) + green scheduled run  | T19         |
-| 22  | F46–F49 USER-GATED: cosign backfill sigs, syft SBOMs, release-notes caveat, GHCR smoke            | T15         |
-| 23  | F56–F57 USER-GATED: GHCR :master deletion, backfill-image throwaway dispatch                      | T18         |
-| 24  | F60–F64 v0.12.0: CHANGELOG cut, pre-release checklist, full gates, tag, watch, post-verify        | T20         |
+| ~~17~~ done — v0.12.0 shipped managed-settings provenance as a historical-hash table (constants.ManagedSettingsHistory; CHANGELOG 0.12.0; specs managed_settings_history_test.go) | ~~F11–F15 T4: provenance stamp (`# managed-by:` marker), refresh pass, specs, CHANGELOG + gotcha~~ | ~~T4~~ |
+| ~~18~~ done — CHANGELOG 0.12.0: v3 bundle format, installer unpinned, backfill workflow (AGENTS gotcha 33) | ~~F42–F45 cosign v3 signs migration, unpin, snapshot sign run, release-dry-run gate~~ | ~~T14~~ |
+| 19 **→ routed to TODO_LIST Medium Priority row: floating version installers audit and action-SHA automation <!-- fresh:skip: routed -->** | F50–F52 floating-installer inventory, pin them, action-SHA bump automation decision | T16 |
+| 20 **→ routed to TODO_LIST Medium Priority row: tag-failed-after-push runbook fold-in <!-- fresh:skip: routed -->** | F53–F55 release-process.md tag-failure runbook + extended post-release-verify + dry-run vs v0.11 | T17 |
+| ~~21~~ done — CHANGELOG 0.12.0: vendorHash.nix is committed straight to Dependabot PRs, so go_modules updates are green by construction | ~~F58–F59 Dependabot policy (prefer continue-on-error for dependabot actors) + green scheduled run~~ | ~~T19~~ |
+| ~~22~~ done — backfill-signing.yml ran green: the release carries 34 signature/SBOM assets (run 41492816642; 21-55 report item 20 verdict) | ~~F46–F49 USER-GATED: cosign backfill sigs, syft SBOMs, release-notes caveat, GHCR smoke~~ | ~~T15~~ |
+| ~~23~~ done — ghcr-cleanup.yml deleted the stray :master tag (run 41492954992); backfill-image doubles as the smoke proof | ~~F56–F57 USER-GATED: GHCR :master deletion, backfill-image throwaway dispatch~~ | ~~T18~~ |
+| ~~24~~ done — v0.12.0 shipped 2026-11-02 (CHANGELOG 0.12.0; gh metadata-check 2026-12-09: latest is v0.13.0) | ~~F60–F64 v0.12.0: CHANGELOG cut, pre-release checklist, full gates, tag, watch, post-verify~~ | ~~T20~~ |
 | 25  | F65–F66 markdownlint nested-config repro (boolean vs object keys)                                 | T21         |
 | ~~26~~ done — FEATURES.md carries "Last Audited: 2026-11-02" (FEATURES.md:4) | ~~F67 FEATURES full re-audit → earn the 2026-11-02 stamp~~ | ~~T21~~ |
 | ~~27~~ done — the going-public archive file was re-padded (measured 2026-12-07 per the 21-55 report item 4 verdict) | ~~F68 restore going-public b/c table padding (cosmetic, archive)~~ | ~~T21~~ |
-| 28  | F69–F73 decision packets: buildflow posture, M32, AGENTS size, declined-verdict veto list, KBSK   | T22         |
-| 29  | F74 flake.nix golangci-lint check output; F75 check-rows upstream fix; F76 erraudit calendar      | T22         |
-| 30  | Absorb the live parallel session's landing (M5–M7) into docs/CHANGELOG when it commits            | co-tenant   |
+| ~~28~~ done — docs/decisions/2026-11-02_decision-packets-t22.md covers F69–F73 (buildflow posture, M32, AGENTS size, declined-verdict veto, KBSK) | ~~F69–F73 decision packets: buildflow posture, M32, AGENTS size, declined-verdict veto list, KBSK~~ | ~~T22~~ |
+| 29 **→ routed to TODO_LIST Low Priority rows: flake check output (F74) and Swallowed-error governance audit (F76); F75 shipped as the docs-gates Go binary <!-- fresh:skip: routed -->** | F74 flake.nix golangci-lint check output; F75 check-rows upstream fix; F76 erraudit calendar | T22 |
+| ~~30~~ done — CHANGELOG 0.12.0 records the OTEL work (strictly opt-in tracing; AGENTS gotcha 34) | ~~Absorb the live parallel session's landing (M5–M7) into docs/CHANGELOG when it commits~~ | ~~co-tenant~~ |
 | 31  | README "Optional OpenTelemetry" section + SECURITY telemetry paragraph (OTEL session's M8 debt)   | M8-debt     |
 | ~~32~~ done — the OTEL work shipped in v0.12.0 (CHANGELOG 0.12.0 opt-in tracing; AGENTS gotcha 34) | ~~OTEL session's M9/M10 residue: their full-gates + curated push when their tree settles~~ | ~~M9-M10-debt~~ |
 
