@@ -109,16 +109,32 @@ func createHookExclusive(hookPath, content string) error {
 		return err
 	}
 
-	hook, err := os.OpenFile(hookPath, os.O_WRONLY|os.O_CREATE|os.O_EXCL, hookFilePermission)
+	staged, err := os.CreateTemp(filepath.Dir(hookPath), ".pre-commit.staged-*")
 	if err != nil {
 		return err
 	}
+	stagedPath := staged.Name()
+	defer os.Remove(stagedPath)
 
-	if _, err := hook.WriteString(content); err != nil {
-		hook.Close()
+	if err := writeHook(staged, content); err != nil {
+		return err
+	}
+
+	return os.Link(stagedPath, hookPath)
+}
+
+func writeHook(staged *os.File, content string) error {
+	if _, err := staged.WriteString(content); err != nil {
+		staged.Close()
 
 		return err
 	}
 
-	return hook.Close()
+	if err := staged.Chmod(hookFilePermission); err != nil {
+		staged.Close()
+
+		return err
+	}
+
+	return staged.Close()
 }
