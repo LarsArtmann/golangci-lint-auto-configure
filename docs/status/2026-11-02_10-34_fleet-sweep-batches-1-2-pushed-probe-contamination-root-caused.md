@@ -108,16 +108,16 @@ T13 (probe era fixtures — re-scoped by the contamination finding, see §e).
 ~~4. 4 fmt-only repos (clean-wizard, emeet-pixyd, go-datastar, go-taskqueue)~~ done at `de8a7c0`
 ~~5. F22: fold in 00-03 f9 grep scan (deadcode/varcheck/structcheck/exhaustivestruct/interfacer/nosnakecase counts)~~ done at `de8a7c0`
 ~~6. F23: fleet convergence status report (per-bucket totals, scars, skip list)~~ done at `de8a7c0`
-7. F24: harvest into TODO/CHANGELOG/FEATURES; update fleet-audit numbers
+~~7. F24: harvest into TODO/CHANGELOG/FEATURES; update fleet-audit numbers~~ done — harvested by the 2026-11-02 fifth docs-health sweep (its item 4 verdict covers the parallel-session reports)
 ~~8. F25: cross-repo audit-ledger story note~~ done at `de8a7c0`
-9. Re-run `configure --check` pre-scan post-sweep to prove fleet-wide convergence
+~~9. Re-run `configure --check` pre-scan post-sweep to prove fleet-wide convergence~~ done — the converged end state is on disk: docs/fleet-sweep-2026-11-02/converged.txt (22 repos converged at head)
 ~~10. Record the sibling-behavior surprises (pre-commit hooks, quote-style churn) in the fleet report~~ done at `de8a7c0`
 
 **Tool truth + tail of the frontier:**
 ~~11. Commit the hermetic-probe work (probe.go + tests + AGENTS/CHANGELOG corrections)~~ done at `ea7e467`
 ~~12. T13 re-scoped: pin the guard spec against BOTH eras + the contaminated shape (rename fixture semantics, add a hermetic-probe integration spec)~~ done at `ea7e467`, `2d126eb`
 ~~13. Re-verify the "21 broken configs" fleet-audit number against sweep data (verify-failures so far: 6)~~ done — the sweep results are on disk: docs/fleet-sweep-2026-11-02/results.tsv carries per-repo verify outcomes (VERIFY_FAIL rows) and README numbers are derived from it
-14. Upstream-adjacent: file the REAL upstream issue candidate — golangci-lint v2.15.0's jsonschema file is stale vs its binary (exhaustive settings) — verify-then-file properly
+14. Upstream-adjacent: file the REAL upstream issue candidate — golangci-lint v2.15.0's jsonschema file is stale vs its binary (exhaustive settings) — verify-then-file properly **→ routed to TODO_LIST Low Priority row: (repo: golangci-lint) jsonschema staleness <!-- fresh:skip: routed -->**
 ~~15. Consider yaml comment preservation (big; needs design)~~ **NOT-DO — ROADMAP.md §2 "Comment-preserving YAML round-trip" holds this design item.**
 16. Consider quote-style preservation in the yaml writer (smaller) **→ routed to ROADMAP theme 2 row: Comment-preserving YAML round-trip <!-- fresh:skip: routed -->**
 17. `configure --check --format finding` wiring or docs fix **→ routed to TODO_LIST Low Priority row: configure --check --format finding <!-- fresh:skip: routed -->**
@@ -133,34 +133,34 @@ T13 (probe era fixtures — re-scoped by the contamination finding, see §e).
 **Release/ops trust cluster:**
 ~~24. T14/F42 cosign v3 signs migration in .goreleaser.yaml~~ done at `e9bf6bb`
 ~~25. F43 unpin cosign-release; goreleaser check + local snapshot sign~~ done at `e9bf6bb`, `9b8aa1a`
-26. F44 release-dry-run exercises sign step
+~~26. F44 release-dry-run exercises sign step~~ **NOT-DO — NOT-DO — by design: the dry-run is goreleaser snapshot mode, no publish and no signing-for-release (.github/workflows/release-dry-run.yml:4-6); signing is exercised by the real release and backfill-signing.yml.**
 ~~27. F45 CHANGELOG + release-process.md note~~ done at `e9bf6bb`
 ~~28. T16/F50 inventory latest-resolving workflow steps~~ done at `835667f`
 ~~29. F51 pin installers; runbook table~~ **Won't implement — the T16 audit (`835667f`) decided the installer and GoReleaser floats are deliberate and caught by the `goreleaser check` gate; release.yml documents it at each use.**
-30. F52 action-SHA bump automation decision
+30. F52 action-SHA bump automation decision **→ routed to TODO_LIST Medium Priority row: floating version installers audit and action-SHA automation <!-- fresh:skip: routed -->**
 ~~31. T17/F53 fold tag-failed runbook into release-process.md~~ done at `e9bf6bb`
 ~~32. F54 extend post-release-verify.sh (signatures, SBOMs, cask, GHCR)~~ done at `e9bf6bb`, `664fa1b`
 ~~33. F55 dry-run extended script against v0.11.0~~ **NOT-DO — superseded by the real v0.12.0 run: `post-release-verify.sh` green with 11 checks (2026-11-02 21-55 report §a.12).**
 ~~34. T19/F58 Dependabot × vendorHash policy (prefer continue-on-error on dependabot actors)~~ done at `a995a97`
-35. F59 implement + watch one scheduled run green
+~~35. F59 implement + watch one scheduled run green~~ done — the scheduled Gitleaks Secret Scan ran green (gh run list: schedule success 2026-12-03)
 ~~36. T15/F46-F49 (USER-GATED) cosign sign-blob backfill 12 assets, SBOMs, release-note caveat, GHCR smoke~~ done at `82f8c24`
 ~~37. T18/F56-F57 (USER-GATED) GHCR :master deletion + backfill-image throwaway-tag test~~ done at `202cdb0`
 
 **v0.12.0:**
 ~~38. F60 CHANGELOG versioned section, FEATURES stamp, TODO prune~~ done at `bf362c3`
 ~~39. F61 pre-release-check.sh (TMPDIR-safe)~~ done — pre-release-check.sh honors TMPDIR (scripts/pre-release-check.sh:91,144)
-40. F62 full gates: ginkgo -r -p -race, lint, nix build, dogfood --check, vendorhash guard
+~~40. F62 full gates: ginkgo -r -p -race, lint, nix build, dogfood --check, vendorhash guard~~ done — CI run 47743309803 (2026-12-07) green across the full gate set; nix flake check green on e602079 (2026-12-09)
 ~~41. F63 tag + push + watch pipeline + curated notes~~ done at `bf362c3`, `d9010ee`
 ~~42. F64 post-release verify + clean go-get proxy check~~ done at `664fa1b`
 
 **Docs/truth tail:**
 ~~43. F65/F66 markdownlint nested-config investigation + fix or upstream issue~~ done at `f62b3ff`
-44. F67 FEATURES full re-audit (earn 2026-11-02 stamp)
+~~44. F67 FEATURES full re-audit (earn 2026-11-02 stamp)~~ done — FEATURES.md "Last Audited: 2026-11-02" (FEATURES.md:4)
 ~~45. F68 restore going-public b/c table padding (cosmetic)~~ done at `f62b3ff`
 
 **Decision packets + calendar (T22):**
 ~~46. F69 buildflow findings-gate posture packet~~ done — decision packet exists: docs/decisions/2026-11-02_decision-packets-t22.md §F69 (BuildFlow findings-gate posture)
-47. F70 M32 never-enable ratification packet
+47. F70 M32 never-enable ratification packet **→ routed to TODO_LIST Low Priority row: Ratify or revert the M32 never-enable replacement guard <!-- fresh:skip: routed -->**
 ~~48. F71 AGENTS.md size posture packet~~ done — decision packet exists: docs/decisions/2026-11-02_decision-packets-t22.md §F71 (AGENTS.md size posture)
 ~~49. F73 KnownBadSettingsKeys scope packet (now enriched by the sweep heals)~~ done — decision packet exists: docs/decisions/2026-11-02_decision-packets-t22.md §F73 (KnownBadSettingsKeys scope)
 50. F74 flake.nix golangci-lint check output; F75 upstream skill-tooling check-rows fix; F76 erraudit ~2027-01 calendar note; F72 declined-verdict owner-review grep **→ routed to TODO_LIST Low Priority rows: Surface golangci-lint run as a flake check output (F74) and Swallowed-error governance audit (F76); F75 shipped as the docs-gates Go binary <!-- fresh:skip: routed -->**
