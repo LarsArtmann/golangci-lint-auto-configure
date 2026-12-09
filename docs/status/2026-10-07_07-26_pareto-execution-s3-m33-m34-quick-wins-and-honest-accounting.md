@@ -89,7 +89,7 @@ No data loss, no broken main, no user-facing regression. The genuinely risky thi
 ~~11. M7 fleet sweep with the rehearsal protocol (scratch-clone diff per repo).~~ done — the fleet sweep reached all 143 eligible siblings in v0.12.0 (CHANGELOG 0.12.0; docs/status/2026-11-02_13-12_fleet-sweep-complete-143-repos.md)
 12. M13 implement vendorHash Option A (guard --fix + conditional commit on Dependabot PRs; sketch is in the memo).
 13. M15 implement findings-gate posture (document expected-red in buildflow config).
-14. M20 implement the detect-error-contract decision (keep + document). **→ routed to TODO_LIST Medium Priority row: Document the Detector.Detect() error-path contract**
+14. M20 implement the detect-error-contract decision (keep + document). **→ routed to TODO_LIST Medium Priority row: Document the Detector.Detect() error-path contract** <!-- fresh:skip: routed -->
 15. M14 delete the stray GHCR `:master` tag (needs `delete:packages` scope) + backfill-image smoke on a fresh tag.
 
 **From TODO_LIST open rows (Medium/Low, real value):**
@@ -120,7 +120,7 @@ No data loss, no broken main, no user-facing regression. The genuinely risky thi
 33. lychee: decide whether templ/HTML report output should be link-checked.
 ~~34. Path-filter release-dry-run to skip md-only changes (save CI minutes).~~ done — release-dry-run.yml carries a paths filter (befb780)
 35. Add fuzz + e2e-pin-matrix as required checks in branch protection once proven green.
-36. PR template: mention link-check + fuzz expectations. **→ routed to TODO_LIST Low Priority row: Pull-request template**
+36. PR template: mention link-check + fuzz expectations. **→ routed to TODO_LIST Low Priority row: Pull-request template** <!-- fresh:skip: routed -->
 37. Integration test that the FEATURES lockstep spec failure message names the exact missing row.
 38. Synthetic-ledger test for the 90-day audit purge (verify retention actually fires).
 39. Rerun the fuzz suite at 60s/target once before tagging (M23 verified at 10s).
