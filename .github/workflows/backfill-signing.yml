@@ -55,7 +55,7 @@ jobs:
           for artifact in *.tar.gz *.zip *.deb *.rpm *.apk; do
             syft "${artifact}" --file "${artifact}.sbom.json"
           done
-          ls -la *.sbom.json
+          find . -maxdepth 1 -name '*.sbom.json' -printf '%M %u %g %s %TY-%Tm-%Td %TH:%TM %p\n'
 
       - name: Sign all assets (cosign v3 bundles)
         working-directory: assets
@@ -65,13 +65,13 @@ jobs:
           # Exact argument shape of .goreleaser.yaml's signs pipe (keyless,
           # bundle output, no service URLs — v3 fetches them from the TUF
           # signing config).
-          for artifact in *; do
+          for artifact in ./*; do
             case "${artifact}" in
               *.sigstore.json) continue ;;
             esac
             cosign sign-blob --bundle "${artifact}.sigstore.json" "${artifact}"
           done
-          ls -la *.sigstore.json | head -20
+          find . -maxdepth 1 -name '*.sigstore.json' -printf '%f\n' | sort | head -20
 
       - name: Verify a sample bundle before uploading
         working-directory: assets
@@ -90,7 +90,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         working-directory: assets
         run: |
-          gh release upload "${TAG}" *.sigstore.json *.sbom.json \
+          gh release upload "${TAG}" ./*.sigstore.json ./*.sbom.json \
             --repo "${GITHUB_REPOSITORY}" --clobber
 
       - name: Summary
