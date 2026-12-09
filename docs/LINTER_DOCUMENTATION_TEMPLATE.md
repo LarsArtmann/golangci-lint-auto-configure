@@ -24,6 +24,7 @@
 ### Examples
 
 ```go
+// skip-validate: illustrative template snippet, not a compilable unit
 // ❌ BAD: Example of issue this linter detects
 [Brief explanation]
 
@@ -173,6 +174,7 @@ linters:
 ### Example of Linter Synergy
 
 ```go
+// skip-validate: illustrative template snippet, not a compilable unit
 // [linter1] catches:
 [Code example with issue]
 
@@ -199,6 +201,7 @@ linters:
 ### ✅ Example 1: [Example Title]
 
 ```go
+// skip-validate: illustrative template snippet, not a compilable unit
 // ❌ BAD: [Brief description]
 [Code example showing issue]
 [Brief explanation]
@@ -211,6 +214,7 @@ linters:
 ### ✅ Example 2: [Example Title]
 
 ```go
+// skip-validate: illustrative template snippet, not a compilable unit
 // ❌ BAD: [Brief description]
 [Code example showing issue]
 
@@ -222,6 +226,7 @@ linters:
 ### ✅ Example 3: [Example Title]
 
 ```go
+// skip-validate: illustrative template snippet, not a compilable unit
 // ❌ BAD: [Brief description]
 [Code example showing issue]
 
@@ -233,6 +238,7 @@ linters:
 ### ✅ Example 4: [Example Title]
 
 ```go
+// skip-validate: illustrative template snippet, not a compilable unit
 // ❌ BAD: [Brief description]
 [Code example showing issue]
 
@@ -244,6 +250,7 @@ linters:
 ### ✅ Example 5: [Example Title]
 
 ```go
+// skip-validate: illustrative template snippet, not a compilable unit
 // ❌ BAD: [Brief description]
 [Code example showing issue]
 

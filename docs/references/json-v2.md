@@ -52,6 +52,7 @@ This is the **most common source of json/v2 test failures.** json/v1 treated `fa
 To omit a zero-valued bool or number under json/v2, use `omitzero` instead:
 
 ```go
+// skip-validate: illustrative template snippet, not a compilable unit
 // v1: false was omitted (worked)
 Fast bool `json:",omitempty"`
 
