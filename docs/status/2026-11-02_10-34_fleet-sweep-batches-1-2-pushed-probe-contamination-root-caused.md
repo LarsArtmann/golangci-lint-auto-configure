@@ -120,7 +120,7 @@ T13 (probe era fixtures — re-scoped by the contamination finding, see §e).
 14. Upstream-adjacent: file the REAL upstream issue candidate — golangci-lint v2.15.0's jsonschema file is stale vs its binary (exhaustive settings) — verify-then-file properly
 ~~15. Consider yaml comment preservation (big; needs design)~~ **NOT-DO — ROADMAP.md §2 "Comment-preserving YAML round-trip" holds this design item.**
 16. Consider quote-style preservation in the yaml writer (smaller)
-17. `configure --check --format finding` wiring or docs fix
+17. `configure --check --format finding` wiring or docs fix **→ routed to TODO_LIST Low Priority row: configure --check --format finding <!-- fresh:skip: routed -->**
 18. interfacebloat/forbidigo/exhaustive v1-key heal: decide policy (F73 packet) then maybe implement as normalizer
 
 **T4 (curated refresh with provenance):**
@@ -148,7 +148,7 @@ T13 (probe era fixtures — re-scoped by the contamination finding, see §e).
 
 **v0.12.0:**
 ~~38. F60 CHANGELOG versioned section, FEATURES stamp, TODO prune~~ done at `bf362c3`
-39. F61 pre-release-check.sh (TMPDIR-safe)
+~~39. F61 pre-release-check.sh (TMPDIR-safe)~~ done — pre-release-check.sh honors TMPDIR (scripts/pre-release-check.sh:91,144)
 40. F62 full gates: ginkgo -r -p -race, lint, nix build, dogfood --check, vendorhash guard
 ~~41. F63 tag + push + watch pipeline + curated notes~~ done at `bf362c3`, `d9010ee`
 ~~42. F64 post-release verify + clean go-get proxy check~~ done at `664fa1b`
@@ -161,7 +161,7 @@ T13 (probe era fixtures — re-scoped by the contamination finding, see §e).
 **Decision packets + calendar (T22):**
 46. F69 buildflow findings-gate posture packet
 47. F70 M32 never-enable ratification packet
-48. F71 AGENTS.md size posture packet
+~~48. F71 AGENTS.md size posture packet~~ done — decision packet exists: docs/decisions/2026-11-02_decision-packets-t22.md §F71 (AGENTS.md size posture)
 49. F73 KnownBadSettingsKeys scope packet (now enriched by the sweep heals)
 50. F74 flake.nix golangci-lint check output; F75 upstream skill-tooling check-rows fix; F76 erraudit ~2027-01 calendar note; F72 declined-verdict owner-review grep
 

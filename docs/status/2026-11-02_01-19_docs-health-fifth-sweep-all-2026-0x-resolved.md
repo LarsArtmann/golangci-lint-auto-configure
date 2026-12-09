@@ -69,7 +69,7 @@
 
 ## f) Up to 50 things to get done next
 
-1. Run `nix fmt` check + `nix flake check` on this session's tree (close self-critique #3).
+~~1. Run `nix fmt` check + `nix flake check` on this session's tree (close self-critique #3).~~ done — nix flake check (incl. the treefmt format check) green on e602079 in a clean clone (2026-12-09)
 2. Run the full test suite (`ginkgo -r -p -race`) — belt and braces for the doc-heavy diff.
 3. Owner skim of my declined verdicts: `grep -rE "declined" docs/archive/status/2026-0*.md` — re-open any you disagree with (they are plain-text edits).
 4. Harvest the two 2026-11-02 parallel-session reports once that session closes (it owes TODO_LIST rows per harvest-at-creation).

@@ -75,15 +75,15 @@ The converge engine now enforces `issues.max-issues-per-linter: 0` and `issues.m
 4. Decide fleet-sweep invocation: bare `configure` vs `--priority high` (bare configure drops linter entries like lll on repos — couples to item 1).
 5. Reconcile with the concurrent 19:46 session (overlapping files: FEATURES.md, flake.lock, status docs); split ownership.
 6. Investigate/attribute the 20:48 phantom configure run; consider repo-scoping the audit ledger so parallel agents don't cross-contaminate attribution.
-7. CI guard: fail if `UPDATE_PARITY` is set in the CI environment.
+7. CI guard: fail if `UPDATE_PARITY` is set in the CI environment. **→ routed to TODO_LIST Low Priority row: UPDATE_PARITY CI guard <!-- fresh:skip: routed -->**
 8. CHANGELOG + README notes for the enforced-unlimited policy (behavior change for users with deliberate caps).
 9. One-liner in `docs/references/json-v2.md` about the two fields' yaml-tag change.
-10. Document (or unify) the merger-vs-fixer zero-semantics in AGENTS.md.
+10. Document (or unify) the merger-vs-fixer zero-semantics in AGENTS.md. **→ routed to TODO_LIST Low Priority row: Document merger-vs-fixer zero-semantics <!-- fresh:skip: routed -->**
 11. JSON-config story for explicit zeros — decide: accepted edge (documented) vs dedicated wire types.
-12. Add spec for the TOML presence-capture path.
+~~12. Add spec for the TOML presence-capture path.~~ done — TOML configs are covered by pkg/config/merger_configs_test.go:161 (.golangci.toml merged alongside YAML/YML)
 13. Add spec: `--check` idempotence on a JSON config (unknown presence must stay converged).
 14. Consider a dedicated audit action name for cap convergence instead of generic `updated`.
-15. Consider a dedicated `enforce` merge-strategy constant instead of reusing `PreferDesired` rows.
+15. Consider a dedicated `enforce` merge-strategy constant instead of reusing `PreferDesired` rows. **→ routed to TODO_LIST Low Priority row: enforce merge-strategy constant <!-- fresh:skip: routed -->**
 16. Run `nix build` + `nix flake check` + e2e-pin-matrix + coverage gate locally once, post-change (CI parity).
 17. Refresh the tool-own parity manifest description (the idempotency witness now includes the quote-normalized converged form).
 18. v1→v2 migrate path drops explicit zeros (its own omitempty types) — one-line note; configure heals it today.
@@ -98,19 +98,19 @@ The converge engine now enforces `issues.max-issues-per-linter: 0` and `issues.m
 25. Retract stale project-specific linters (arangolint 123, clickhouselint 120).
 26. Orphaned-settings prune for `default: standard` configs.
 27. Auto-durable suppressions: write `never-enable` into the sidecar on cycle suppression.
-28. Surface `golangci-lint run` as a flake check output.
+28. Surface `golangci-lint run` as a flake check output. **→ routed to TODO_LIST Low Priority row: Surface golangci-lint run as a flake check output <!-- fresh:skip: routed -->**
 29. GHCR hygiene: stray `:master` tag (USER-GATED) + backfill-image smoke test.
 30. Ratify or revert the M32 never-enable replacement guard.
-31. Push/soak the two-session CI batch (fuzz, pin-matrix, gitleaks, release-dry-run, dogfood, schema-verify, link-check).
+~~31. Push/soak the two-session CI batch (fuzz, pin-matrix, gitleaks, release-dry-run, dogfood, schema-verify, link-check).~~ done — every listed surface ran green since: CI run 47743309803 (2026-12-07: fuzz, pin-matrix, dogfood, schema-verify, race suite), Gitleaks schedule 2026-12-03, Release Dry-Run and Link Check 2026-12-08
 32. Buildflow findings-gate posture decision (`.buildflow.yml` policy) — USER-GATED.
-33. `Detect()` error-path contract decision.
+33. `Detect()` error-path contract decision. **→ routed to TODO_LIST Medium Priority row: Document the Detector.Detect() error-path contract <!-- fresh:skip: routed -->**
 34. golangci-lint version bump cadence for the schema snapshot (v2.14.0 committed; watch for v2.15 drift).
 
 **Smaller hygiene noticed this session:**
 35. `pkg/utils/retry.go:32` and `pkg/errors/templates.go` long `//nolint` lines — wrap.
 36. `internal/cli/cmd_configure.go` help-text lines >120 — wrap.
 37. `pkg/constants/presets.go:153`, `pkg/client/client.go:130`, `pkg/constants/*_test.go` long lines — wrap.
-38. `planIssueCap` could be a small switch over the (known, present) tuple for readability.
+~~38. `planIssueCap` could be a small switch over the (known, present) tuple for readability.~~ **NOT-DO — NOT-DO — planIssueCap has been rewritten since (pkg/linter/merge_sections.go:157); the proposed tuple shape no longer exists.**
 39. Presence API: consider returning a small named struct instead of `(bool, bool)` to prevent argument-order mistakes at call sites.
 40. The parity harness writes goldens without a footer marker; consider stamping regen date/tool version into the manifest to make manual regens auditable.
 41. Sandbox repro scripts for the lll bug were trashed; the TODO row carries the repro commands inline — good enough, but a `scripts/repro-lll-drop.sh` would make the TODO verifiable in one command.
