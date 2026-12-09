@@ -84,6 +84,7 @@ golangci-lint-auto-configure/
 │   │   ├── cmd_configure.go        # Configure command
 │   │   ├── cmd_analyze.go          # Analyze command
 │   │   ├── cmd_validate.go         # Validate command
+│   │   ├── cmd_validate_output.go # Validate command: health/SARIF output rendering
 │   │   ├── cmd_report.go           # Report command
 │   │   ├── cmd_audit.go            # Audit query command (--json, --since, --clear)
 │   │   ├── cmd_builder.go          # CommandBuilder type
