@@ -136,7 +136,7 @@ No data loss, no broken main, no user-facing regression. The genuinely risky thi
 45. Verify no living doc references the archived reports by full path (lychee will catch it Monday; cheaper to grep now).
 46. Re-run `bash ~/.config/crush/scripts/check-skill-fanout.sh` at next session start (standing guard).
     ~~48. After the next `go.mod` change, remember `scripts/vendorhash-guard.sh --fix` (standing reminder).~~ done — AGENTS.md gotcha 3 documents the automated vendorHash update
-47. Decide whether `docs/planning/2026-09-11_09-28_SUPERB-pareto-execution-plan.md` (v1) should also carry a status column or be archived as superseded.
+~~47. Decide whether `docs/planning/2026-09-11_09-28_SUPERB-pareto-execution-plan.md` (v1) should also carry a status column or be archived as superseded.~~ done — archived as superseded by the v2 plan: the v1 plan now lives at docs/archive/planning/2026-09-11_09-28_SUPERB-pareto-execution-plan.md, the live plan is docs/planning/2026-10-07_03-26_SUPERB-pareto-execution-plan-v2.md
     ~~50. Prune the 50-item list above aggressively at the next pareto-planning pass — items 31–43 are polish; the 1% is items 1–10.~~ **NOT-DO — no later pareto-planning pass was held; the list's residue was closed report by report by the 2026-11-02 and 2026-12-09 docs-health sweeps.**
 
 ## g) THREE QUESTIONS I CANNOT ANSWER MYSELF
