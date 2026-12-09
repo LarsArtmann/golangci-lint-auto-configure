@@ -162,25 +162,25 @@ The user asked two things: _"`~/projects/go-humanize-linter/` is my linter and n
 **Correctness / tests**
 
 1. Add a `pkg/finding` spec asserting `EvaluationToFindings` returns **only** deviation + suppressed findings when `Unsupported` is non-empty.
-2. Add an e2e spec that a fail-open probe (`BinaryKnown == nil`) never renders a retired record (`deadcode`, `golint`).
+2. Add an e2e spec that a fail-open probe (`BinaryKnown == nil`) never renders a retired record (`deadcode`, `golint`). **→ routed to TODO_LIST Low Priority row: Spec fail-open probe never renders a retired record <!-- fresh:skip: routed -->**
 3. Add a swaggo direct-vs-indirect spec to `pkg/detection/detector_indirect_test.go`.
 4. Add a golden snapshot of `Desired(stockEnv()).EnableLinters` (and one for `--pragmatic`).
 5. Spec the single-line `require foo v1 // indirect` form (my fixture only writes require blocks).
 6. Spec `never-enable` + `--force-settings` interaction (does the settings strategy still emit settings for a never-enabled linter?).
 7. Spec `never-enable` + preset (`--preset house`) — presets bypass the priority filter but must not bypass never-enable.
 8. Run `ginkgo -r -p -race --skip-package=cmd/` and confirm green.
-9. Run `nix build` and `nix flake check`.
-10. Run `nix fmt` and commit any treefmt delta.
+~~9. Run `nix build` and `nix flake check`.~~ done — nix build and nix flake check green on e602079 in a clean clone (2026-12-09; 8 checks pass, x86_64-linux)
+~~10. Run `nix fmt` and commit any treefmt delta.~~ done — the treefmt check inside nix flake check is green on e602079 (2026-12-09); no treefmt delta to commit
 
 **Behavioral decisions**
 11. Decide §g.2 (project-type detection on direct deps only).
 12. Decide §g.3 (keep / gate / drop the withheld-plugin advisory).
-13. If dropped: delete `Unsupported` from `DesiredConfig`, `ConvergeResult`, `linter.Evaluation` and `warnUnsupportedRecommendations` (one coherent removal).
+13. If dropped: delete `Unsupported` from `DesiredConfig`, `ConvergeResult`, `linter.Evaluation` and `warnUnsupportedRecommendations` (one coherent removal). **→ routed to ROADMAP Open questions row: Withheld-plugin advisory posture <!-- fresh:skip: routed -->**
 14. Make the advisory mention `--priority` when the threshold filtered other candidates.
 15. Consider surfacing "N recommendations withheld (plugin-only)" as a one-line summary instead of per-linter warnings.
 
 **Data layer**
-16. Move `Retired()` consumption into the categorizer's linter classification so all consumers agree.
+16. Move `Retired()` consumption into the categorizer's linter classification so all consumers agree. **→ routed to TODO_LIST Low Priority row: Move Retired() into the categorizer classification <!-- fresh:skip: routed -->**
 17. Audit the policy table for other records with `SupersessionReason` but no `SupersededBy` (removed) and confirm each is intentional.
 18. Add a data-integrity spec: every record with `SupersededBy == ""` and `SupersessionReason != ""` must not be renderable.
 19. Consider a `Removed` explicit field instead of inferring retirement from `SupersessionReason`.
@@ -196,14 +196,14 @@ The user asked two things: _"`~/projects/go-humanize-linter/` is my linter and n
 25. Add the `docs/status` index row for this report.
 26. Write `CHANGELOG.md` entry (behavior change: finding removed; direct-dep gate; never-enable enforced).
 27. Write ADR: "withheld plugin recommendations are advisory, never findings".
-28. Write ADR (or amend ADR-017): "never-enable is enforced by the renderer, not only the disable overlay".
+28. Write ADR (or amend ADR-017): "never-enable is enforced by the renderer, not only the disable overlay". **→ routed to TODO_LIST Low Priority row: Amend ADR-017 renderer never-enable <!-- fresh:skip: routed -->**
 29. Add a sentence to `docs/DOMAIN_LANGUAGE.md` Never-Enable row about the renderer enforcement date.
 30. Update `README.md` if it documents the finding rule/output formats.
 31. Add the "a finding without a repair is a defect" rule to AGENTS.md (a generalizing gotcha, not a one-off).
 
 **Code hygiene**
 32. Squash the 12 daemon commits into one semantic commit (permission needed).
-33. Remove `/dev/shm` scratch binaries and the `dep-probe` fixture dir.
+~~33. Remove `/dev/shm` scratch binaries and the `dep-probe` fixture dir.~~ done — the scratch binaries (glac, glac2–glac5, glacdbg1–4) and the dep-probe.CubE fixture dir were trashed on 2026-12-09
 34. Consider `.gitignore`/house rule for debug binaries (build to `./bin/` instead of `/dev/shm`).
 35. Replace the remaining `//nolint` free-for-alls in scripts with the documented validator directive only (unchanged, verify).
 36. Split `intentAdmits` further if it grows past the funlen budget again (it is at ~35 lines).
@@ -213,13 +213,13 @@ The user asked two things: _"`~/projects/go-humanize-linter/` is my linter and n
 38. Add a CI job that runs the capability gate with a **custom** binary carrying gohumanize (the e2e spec currently auto-skips).
 39. Add a fail-open regression job that stubs an empty probe and runs `config verify` on the output.
 40. Assert in CI that no rule ID is referenced outside `pkg/finding` (dead-rule detection).
-41. Add a spec that every `RuleID*` constant has a documented repair or is explicitly advisory.
+41. Add a spec that every `RuleID*` constant has a documented repair or is explicitly advisory. **→ routed to TODO_LIST Low Priority row: RuleID* documented-repair spec <!-- fresh:skip: routed -->**
 
 **Longer-horizon**
 42. Unify `Enabled/Disabled/Unsupported/Suppressed/CycleSuppressed` into one `Recommendation{Name, Outcome, Reason}` slice.
 43. Introduce a `Dependency(module) Kind{Direct, Indirect, Absent}` detection API used by every gate (kills §b.1 and §e.9).
 44. Make the policy table's validity windows verifiable against a pinned upstream schema (extend `cmd/generate-schema-fixture`).
-45. Evaluate whether `gohumanize` should be recommended at all when no `.custom-gcl.yml` exists (it cannot be adopted otherwise).
+45. Evaluate whether `gohumanize` should be recommended at all when no `.custom-gcl.yml` exists (it cannot be adopted otherwise). **→ routed to ROADMAP Open questions row: gohumanize strategy sub-question (custom-gcl) <!-- fresh:skip: routed -->**
 46. Document in `docs/references/` how a user adopts a plugin linter (custom binary recipe), since we no longer emit a finding pointing at it.
 47. Consider emitting the advisory into the HTML report (not as a finding) so `report` users still see it.
 48. Re-audit `erraudit --type-aware` (quarterly due ~2027-01; check for `context_loss` noise in the new code).
