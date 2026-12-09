@@ -2,6 +2,7 @@ package cli
 
 import (
 	"context"
+	"errors"
 	"os"
 	"slices"
 
@@ -93,12 +94,12 @@ func cloneConfig(reader configReader, configFile string, logger *log.Logger) *ty
 }
 
 func backupConfigFile(logger *log.Logger, configFile string) error {
-	if _, err := os.Stat(configFile); os.IsNotExist(err) {
-		return nil
-	}
-
 	data, err := os.ReadFile(configFile)
 	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			return nil
+		}
+
 		return apperrors.WrapClassified(err, "configure.backup_read", "read config for backup")
 	}
 

@@ -2,9 +2,9 @@ package cli
 
 import (
 	"context"
-	"os"
 
 	"charm.land/log/v2"
+	atomicwrite "github.com/larsartmann/go-atomic-write"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/config"
 	apperrors "github.com/larsartmann/golangci-lint-auto-configure/pkg/errors"
 	appfinding "github.com/larsartmann/golangci-lint-auto-configure/pkg/finding"
@@ -124,7 +124,7 @@ func writeJSONReport(
 }
 
 func writeReportFile(outputPath, configFile, label string, data []byte) error {
-	writeErr := os.WriteFile(outputPath, data, filePermOwnerOnly)
+	writeErr := atomicwrite.WriteWithPerm(outputPath, data, filePermOwnerOnly)
 	if writeErr != nil {
 		return apperrors.WrapClassifiedf(writeErr, "report.write_file",
 			"failed to write %s report (configPath=%s, outputPath=%s)",

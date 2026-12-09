@@ -1,6 +1,7 @@
 package cmd
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 
@@ -79,14 +80,15 @@ func runInstallHook(logger *log.Logger) error {
 
 	hookPath := filepath.Join(".git", "hooks", "pre-commit")
 
-	if _, err := os.Stat(hookPath); err == nil {
-		logger.Warnf("Pre-commit hook already exists at %s", hookPath)
-		logger.Infof("Use --force to overwrite (not implemented yet)")
+	err := createHookExclusive(hookPath, preCommitHookContent)
+	if err != nil {
+		if errors.Is(err, os.ErrExist) {
+			logger.Warnf("Pre-commit hook already exists at %s", hookPath)
+			logger.Infof("Use --force to overwrite (not implemented yet)")
 
-		return apperrors.ErrHookAlreadyExists
-	}
+			return apperrors.ErrHookAlreadyExists
+		}
 
-	if err := os.WriteFile(hookPath, []byte(preCommitHookContent), 0o755); err != nil {
 		return apperrors.WrapClassified(err, "hook.write", "failed to write hook")
 	}
 
@@ -95,4 +97,28 @@ func runInstallHook(logger *log.Logger) error {
 	logger.Infof("To remove: rm %s", hookPath)
 
 	return nil
+}
+
+const (
+	hookDirPermission  = 0o755
+	hookFilePermission = 0o755
+)
+
+func createHookExclusive(hookPath, content string) error {
+	if err := os.MkdirAll(filepath.Dir(hookPath), hookDirPermission); err != nil {
+		return err
+	}
+
+	hook, err := os.OpenFile(hookPath, os.O_WRONLY|os.O_CREATE|os.O_EXCL, hookFilePermission)
+	if err != nil {
+		return err
+	}
+
+	if _, err := hook.WriteString(content); err != nil {
+		hook.Close()
+
+		return err
+	}
+
+	return hook.Close()
 }
