@@ -22,6 +22,7 @@ import (
 	"strconv"
 	"strings"
 
+	atomicwrite "github.com/larsartmann/go-atomic-write"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/constants"
 )
 
@@ -132,7 +133,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	if err := os.WriteFile(*outputPath, formatted, 0o644); err != nil {
+	if err := atomicwrite.WriteWithPerm(*outputPath, formatted, 0o644); err != nil {
 		fmt.Fprintf(os.Stderr, "write output: %v\n", err)
 		os.Exit(1)
 	}
