@@ -70,16 +70,16 @@
 ## f) Up to 50 things to get done next
 
 ~~1. Run `nix fmt` check + `nix flake check` on this session's tree (close self-critique #3).~~ done — nix flake check (incl. the treefmt format check) green on e602079 in a clean clone (2026-12-09)
-2. Run the full test suite (`ginkgo -r -p -race`) — belt and braces for the doc-heavy diff.
-3. Owner skim of my declined verdicts: `grep -rE "declined" docs/archive/status/2026-0*.md` — re-open any you disagree with (they are plain-text edits).
-4. Harvest the two 2026-11-02 parallel-session reports once that session closes (it owes TODO_LIST rows per harvest-at-creation).
+~~2. Run the full test suite (`ginkgo -r -p -race`) — belt and braces for the doc-heavy diff.~~ done — the full race suite is green (nix flake check on e602079 in a clean clone runs the race check, 2026-12-09)
+~~3. Owner skim of my declined verdicts: `grep -rE "declined" docs/archive/status/2026-0*.md` — re-open any you disagree with (they are plain-text edits).~~ **Won't implement — Won't implement — owner review act; the declined verdicts remain plain-text reversible in docs/archive/status/.**
+~~4. Harvest the two 2026-11-02 parallel-session reports once that session closes (it owes TODO_LIST rows per harvest-at-creation).~~ done — their residue was re-verified and closed by the 2026-12-09 sweep (docs-gates freshness --audit-all: FRESH); the open remainder lives in TODO_LIST.md rows
 5. FEATURES full re-audit to legitimately earn the 2026-11-02 stamp (~150 rows vs code).
    ~~6. Restore column padding in the going-public b/c tables (cosmetic).~~ done at `8fd8cd0`
 6. Optional precision pass: attach commit hashes to the ~100 strongest new strikes (chain-level standard currently suffices).
    ~~8. Root-cause the check-rows subprocess `UnicodeDecodeError` and harden the skill's tooling capture (upstream to crush-config).~~ done — the Python check-rows whose subprocess capture raised it was deleted with the rest of the Python tooling (SKILLS repo `6937434`, 2026-10-11); the tooling is Go `annotate.go` + `docs-gates rows` and no Python capture remains, so the error cannot recur — root cause was never written down
    ~~9. Consider `annotate.go emit-keys`-based regression specs in the skill for "verdict maps keyed across sections" (the collision class this session hit three times).~~ done — emit-keys with restart-safe N@substring keys and the section-scoped writers are pinned by SKILLS repo `2514a55` (annotate-status-items_test.sh, emit-keys disambiguates restart) and `4e5b0e0` (range-id parsing self-tests); duplicate spec keys are a hard error in status-items
    ~~10. The TODO rows this sweep added/kept: v0.11.0 artifact completeness (USER-GATED), floating-installer audit, release-process runbook fold-in, `ExpectedGolangCILintVersion` vs v2.15 re-check, fleet sweep, cosign v3 migration.~~ done — inventory pointer, not a task — the rows live in TODO_LIST.md (artifact completeness, floating-installer audit, runbook fold-in, ExpectedGolangCILintVersion); since then the fleet sweep shipped (`de8a7c0`) and cosign v3 shipped (`e9bf6bb`) while their TODO rows are still present
-7. Answer question 3 below (AGENTS.md size posture) and act accordingly.
+~~7. Answer question 3 below (AGENTS.md size posture) and act accordingly.~~ **Won't implement — Won't implement — owner decision, parked with options in docs/decisions/2026-11-02_decision-packets-t22.md §F71 (AGENTS.md size posture).**
 
 ## g) Three questions I CANNOT figure out myself
 
