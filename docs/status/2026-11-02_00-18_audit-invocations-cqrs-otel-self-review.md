@@ -163,47 +163,47 @@ one TODO row harvested. Test suites for the touched packages green.
 
 Already tracked (do not duplicate):
 
-1. **[tracked: TODO_LIST 2026-11-02 row]** Close audit-ledger coverage gaps:
+~~1. **[tracked: TODO_LIST 2026-11-02 row]** Close audit-ledger coverage gaps:~~ routed to TODO_LIST Medium Priority row: audit-ledger run-lifecycle events <!-- fresh:skip: routed -->
    migrate/preset/SDK mutations unaudited, no run-lifecycle events.
-2. **[tracked: ROADMAP exclusion-merge bullet]** `--reset-exclusions`,
+~~2. **[tracked: ROADMAP exclusion-merge bullet]** `--reset-exclusions`,~~ routed to ROADMAP theme 2 row: Exclusion-merge control and observability <!-- fresh:skip: routed -->
    `--validate-merge`, versioned default exclusion rules (remaining open
    parts).
 
 New / unrouted:
 
-3. Recorder injection API: `client.Options.Recorder audit.Recorder` so
+~~3. Recorder injection API: `client.Options.Recorder audit.Recorder` so~~ done — client.Options.Recorder ships (pkg/client/client.go:29); the doc comment documents the nil-privacy default
    embedded consumers (BuildFlow) can opt into auditing; document the
    privacy-preserving NoopRecorder default.
-4. Decide the ledger's action vocabulary for the missing paths
+~~4. Decide the ledger's action vocabulary for the missing paths~~ done — the vocabulary landed: preset-applied and config-migrated are recorded (the TODO row's evidence: all 4 mutating paths centralized in audit.OpenRunLedger since 2026-11-02)
    (`preset-applied`, `migrated-v1-to-v2`) OR explicitly declare the ledger
    fixer-path-only in README/`--help` so the invariant is honest by
    documentation.
-5. Run-lifecycle events decision: a per-run `run-completed` entry (mode,
+~~5. Run-lifecycle events decision: a per-run `run-completed` entry (mode,~~ routed to TODO_LIST Medium Priority row: audit-ledger run-lifecycle events <!-- fresh:skip: routed -->
    change count, tool version) would make "invocation tracking" real;
    weigh ledger noise against 90-day retention and the no-telemetry
    posture.
-6. Chase and pin the 75-vs-1 exit code difference for "changes needed"
+~~6. Chase and pin the 75-vs-1 exit code difference for "changes needed"~~ routed to TODO_LIST Low Priority row: exit-code semantics per command <!-- fresh:skip: routed -->
    across check modes; add exit-code specs per command path.
-7. FEATURES.md: audit-ledger row update (check-mode suppression) —
+~~7. FEATURES.md: audit-ledger row update (check-mode suppression) —~~ done — FEATURES.md:20 carries the audit-ledger row and the file is stamped Last Audited 2026-11-02
    coordinate with the concurrent docs-health session.
-8. Verify ci.yml's dogfood step still behaves as intended under check-mode
+~~8. Verify ci.yml's dogfood step still behaves as intended under check-mode~~ done — the dogfood gate is green under check-mode suppression (CI run 47743309803, 2026-12-07)
    ledger suppression (expected no-op; confirm by reading the workflow).
-9. Lint version skew triage: run the CI-pinned golangci-lint (v2.14)
+~~9. Lint version skew triage: run the CI-pinned golangci-lint (v2.14)~~ done — moot: the CI lint job is green and the pin matrix covers v2.13.2/v2.14.0/v2.15.0 (CI run 47743309803)
    locally on master; if green, the 61 wrapcheck findings are v2.15
    behavior drift — decide bump-or-curate.
-10. Empirically verify SECURITY.md's "no third-party network calls" (sandbox
+~~10. Empirically verify SECURITY.md's "no third-party network calls" (sandbox~~ routed to TODO_LIST Low Priority row: SECURITY no-telemetry egress test <!-- fresh:skip: routed -->
     egress test) and audit charm.land deps for any telemetry hooks.
-11. Inspect whether JSON/HTML reports expose the planned Change set (not
+~~11. Inspect whether JSON/HTML reports expose the planned Change set (not~~ routed to TODO_LIST Low Priority row: Change set in JSON/HTML reports <!-- fresh:skip: routed -->
     just findings); if not, consider exposing the plan for machine
     consumers.
 12. docs-health ANNOTATE the archived 2026-07-08 report: item 48's
     "~~OTel trace spans~~ done" strike-through is false as written.
-13. Give the recurring "add OTEL" idea a durable home: one ROADMAP line
+~~13. Give the recurring "add OTEL" idea a durable home: one ROADMAP line~~ done — ROADMAP Open questions records the decision: OTEL scope (decided 2026-11-02): traces shipped, strictly opt-in
     recording the decision (local-only posture) so 2026-03-era TODO
     resurrections stop.
-14. One spec pinning that `installhook` never mutates configs (completes the
+~~14. One spec pinning that `installhook` never mutates configs (completes the~~ done — pinned: internal/cli/cmd_installhook_test.go:46 ("installhook must never create or mutate .golangci.yml")
     mutation-path map from this audit).
-15. pkg/client doc comment noting: sidecar enforcement travels with the
+~~15. pkg/client doc comment noting: sidecar enforcement travels with the~~ done — documented in the Options.Recorder comment (pkg/client/client.go:24-28): sidecar enforcement travels with the fixer; ledger-based cycle detection needs an injected Recorder
     fixer (works embedded), but ledger-based cycle detection silently
     degrades to off without a recorder — consumers should know.
 

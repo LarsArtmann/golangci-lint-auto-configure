@@ -245,7 +245,7 @@ session.
 3. AGENTS.md: Where-to-Find-Detail item 6 (snapshot v2.14.0 → v2.15.0 +
    CI command), gotcha 20 append (migrate conversions complete),
    wrapcheck-2.13 fact + house fix.
-4. FEATURES.md: migrate-conversions row + v2.15.0-baseline row. **→ routed to TODO_LIST Low Priority row: FEATURES migrate-conversions and v2.15.0-baseline rows <!-- fresh:skip: routed -->**
+~~4. FEATURES.md: migrate-conversions row + v2.15.0-baseline row.~~ routed to TODO_LIST Low Priority row: FEATURES migrate-conversions and v2.15.0-baseline rows <!-- fresh:skip: routed -->
 5. TODO_LIST.md refresh: harvest items 1–50 below, close audit items done.
 6. Full suite: `ginkgo -r -p -race` (all 18 suites) after 1–5.
 7. `nix fmt` + confirm treefmt green on all touched files.
@@ -259,13 +259,13 @@ intent). ← q3
 11. `issues.include` → `linters.exclusions.presets` conversion.
 12. `output.format` (line-number/colored-*/tab variants) → `output.formats`
 keyed structure instead of silent drop.
-13. `issues.exclude-generated(-strict)` → `linters.exclusions.generated`. **→ routed to TODO_LIST Low Priority row: exclude-generated to linters.exclusions.generated <!-- fresh:skip: routed -->**
+~~13. `issues.exclude-generated(-strict)` → `linters.exclusions.generated`.~~ routed to TODO_LIST Low Priority row: exclude-generated to linters.exclusions.generated <!-- fresh:skip: routed -->
 14. Migrate: emit a summary WARNING listing every key dropped with no
 successor (`errcheck.exclude`, …) so loss is visible, never silent.
 15. `scripts/e2e-pin-matrix.sh`: add "migrated config loads" step per cell.
 16. Extend the parity corpus (or a migrate corpus) to cover the NEW
 conversions — migrate currently has no golden snapshots at all.
-17. Unify `normalizeLocalPrefixes` + `normalizeStringToSlice` into one **→ routed to TODO_LIST Low Priority row: Unify string-to-list helpers, spec nil/empty <!-- fresh:skip: routed -->**
+~~17. Unify `normalizeLocalPrefixes` + `normalizeStringToSlice` into one~~ routed to TODO_LIST Low Priority row: Unify string-to-list helpers, spec nil/empty <!-- fresh:skip: routed -->
 string→list helper.
 18. Per-entry provenance (source version/link) for `removedLinterSettings`.
 19. Table-driven weird-YAML-type test for `migrateLinterSettings` (string
@@ -299,7 +299,7 @@ shared v1 fixture set (compatibility witness).
 33. Spec: emptied multi-linter exclusion rule where only SOME linters are
 superseded (partial rename keeps rule alive) — verify existing
 behavior is pinned.
-34. Spec: `normalizeStringToSlice` nil/empty handling. **→ routed to TODO_LIST Low Priority row: Unify string-to-list helpers, spec nil/empty <!-- fresh:skip: routed -->**
+~~34. Spec: `normalizeStringToSlice` nil/empty handling.~~ routed to TODO_LIST Low Priority row: Unify string-to-list helpers, spec nil/empty <!-- fresh:skip: routed -->
 35. Pin matrix: document why v2.11.x has no cell (below-min refusal
 already proven at v2.10.1).
 

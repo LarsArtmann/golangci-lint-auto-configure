@@ -162,7 +162,7 @@ The user asked two things: _"`~/projects/go-humanize-linter/` is my linter and n
 **Correctness / tests**
 
 1. Add a `pkg/finding` spec asserting `EvaluationToFindings` returns **only** deviation + suppressed findings when `Unsupported` is non-empty.
-2. Add an e2e spec that a fail-open probe (`BinaryKnown == nil`) never renders a retired record (`deadcode`, `golint`). **→ routed to TODO_LIST Low Priority row: Spec fail-open probe never renders a retired record <!-- fresh:skip: routed -->**
+~~2. Add an e2e spec that a fail-open probe (`BinaryKnown == nil`) never renders a retired record (`deadcode`, `golint`).~~ routed to TODO_LIST Low Priority row: Spec fail-open probe never renders a retired record <!-- fresh:skip: routed -->
 3. Add a swaggo direct-vs-indirect spec to `pkg/detection/detector_indirect_test.go`.
 4. Add a golden snapshot of `Desired(stockEnv()).EnableLinters` (and one for `--pragmatic`).
 5. Spec the single-line `require foo v1 // indirect` form (my fixture only writes require blocks).
@@ -175,12 +175,12 @@ The user asked two things: _"`~/projects/go-humanize-linter/` is my linter and n
 **Behavioral decisions**
 11. Decide §g.2 (project-type detection on direct deps only).
 12. Decide §g.3 (keep / gate / drop the withheld-plugin advisory).
-13. If dropped: delete `Unsupported` from `DesiredConfig`, `ConvergeResult`, `linter.Evaluation` and `warnUnsupportedRecommendations` (one coherent removal). **→ routed to ROADMAP Open questions row: Withheld-plugin advisory posture <!-- fresh:skip: routed -->**
+~~13. If dropped: delete `Unsupported` from `DesiredConfig`, `ConvergeResult`, `linter.Evaluation` and `warnUnsupportedRecommendations` (one coherent removal).~~ routed to ROADMAP Open questions row: Withheld-plugin advisory posture <!-- fresh:skip: routed -->
 14. Make the advisory mention `--priority` when the threshold filtered other candidates.
 15. Consider surfacing "N recommendations withheld (plugin-only)" as a one-line summary instead of per-linter warnings.
 
 **Data layer**
-16. Move `Retired()` consumption into the categorizer's linter classification so all consumers agree. **→ routed to TODO_LIST Low Priority row: Move Retired() into the categorizer classification <!-- fresh:skip: routed -->**
+~~16. Move `Retired()` consumption into the categorizer's linter classification so all consumers agree.~~ routed to TODO_LIST Low Priority row: Move Retired() into the categorizer classification <!-- fresh:skip: routed -->
 17. Audit the policy table for other records with `SupersessionReason` but no `SupersededBy` (removed) and confirm each is intentional.
 18. Add a data-integrity spec: every record with `SupersededBy == ""` and `SupersessionReason != ""` must not be renderable.
 19. Consider a `Removed` explicit field instead of inferring retirement from `SupersessionReason`.
@@ -196,7 +196,7 @@ The user asked two things: _"`~/projects/go-humanize-linter/` is my linter and n
 25. Add the `docs/status` index row for this report.
 26. Write `CHANGELOG.md` entry (behavior change: finding removed; direct-dep gate; never-enable enforced).
 27. Write ADR: "withheld plugin recommendations are advisory, never findings".
-28. Write ADR (or amend ADR-017): "never-enable is enforced by the renderer, not only the disable overlay". **→ routed to TODO_LIST Low Priority row: Amend ADR-017 renderer never-enable <!-- fresh:skip: routed -->**
+~~28. Write ADR (or amend ADR-017): "never-enable is enforced by the renderer, not only the disable overlay".~~ routed to TODO_LIST Low Priority row: Amend ADR-017 renderer never-enable <!-- fresh:skip: routed -->
 29. Add a sentence to `docs/DOMAIN_LANGUAGE.md` Never-Enable row about the renderer enforcement date.
 30. Update `README.md` if it documents the finding rule/output formats.
 31. Add the "a finding without a repair is a defect" rule to AGENTS.md (a generalizing gotcha, not a one-off).
@@ -219,7 +219,7 @@ The user asked two things: _"`~/projects/go-humanize-linter/` is my linter and n
 42. Unify `Enabled/Disabled/Unsupported/Suppressed/CycleSuppressed` into one `Recommendation{Name, Outcome, Reason}` slice.
 43. Introduce a `Dependency(module) Kind{Direct, Indirect, Absent}` detection API used by every gate (kills §b.1 and §e.9).
 44. Make the policy table's validity windows verifiable against a pinned upstream schema (extend `cmd/generate-schema-fixture`).
-45. Evaluate whether `gohumanize` should be recommended at all when no `.custom-gcl.yml` exists (it cannot be adopted otherwise). **→ routed to ROADMAP Open questions row: gohumanize strategy sub-question (custom-gcl) <!-- fresh:skip: routed -->**
+~~45. Evaluate whether `gohumanize` should be recommended at all when no `.custom-gcl.yml` exists (it cannot be adopted otherwise).~~ routed to ROADMAP Open questions row: gohumanize strategy sub-question (custom-gcl) <!-- fresh:skip: routed -->
 46. Document in `docs/references/` how a user adopts a plugin linter (custom binary recipe), since we no longer emit a finding pointing at it.
 47. Consider emitting the advisory into the HTML report (not as a finding) so `report` users still see it.
 48. Re-audit `erraudit --type-aware` (quarterly due ~2027-01; check for `context_loss` noise in the new code).

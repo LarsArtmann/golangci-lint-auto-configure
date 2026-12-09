@@ -127,9 +127,9 @@ the first ~15 are ROADMAP fuel. Items marked [row] already exist in TODO_LIST.md
 | ~~10~~ done — each rename is its own change and its own ledger entry naming the predecessor (auditExclusionUpdateAction, pkg/linter/converge_audit.go:108) | ~~[new] Per-rename rule counts in audit ledger reasons~~ | ~~Low~~ | ~~S~~ | ~~Quality~~ |
 | 11 | [new] Pin spec: multiple predecessors → same successor in one rule (`deadcode`+`varcheck` → `staticcheck`) dedupes correctly                                         | Low     | S      | Quality       |
 | 12 | [new] Pin spec: renamed linter keeps its original position in the rule's list                                                                                        | Low     | S      | Quality       |
-| 13 **→ routed to TODO_LIST Low Priority row: RenameDeprecatedInExclusionRules edge-path specs** | [new] Pin spec: `version == ""` (binary undetected) applies all renames | Low | S | Quality | <!-- fresh:skip: routed -->
+| ~~13~~  **→ routed to TODO_LIST Low Priority row: RenameDeprecatedInExclusionRules edge-path specs | [new] Pin spec: `version == ""` (binary undetected) applies all renames | Low | S | Quality | <!-- fresh:skip: routed -->
 | 14 | [new] Pin spec: rule with BOTH text and path plus a removed linter is dropped (text-hazard wins)                                                                     | Low     | S      | Quality       |
-| 15 **→ routed to TODO_LIST Low Priority row: RenameDeprecatedInExclusionRules edge-path specs** | [new] Spec for the nil-cfg / empty-rules guard path in `cleanupExclusionLinters` | Low | S | Quality | <!-- fresh:skip: routed -->
+| ~~15~~  **→ routed to TODO_LIST Low Priority row: RenameDeprecatedInExclusionRules edge-path specs | [new] Spec for the nil-cfg / empty-rules guard path in `cleanupExclusionLinters` | Low | S | Quality | <!-- fresh:skip: routed -->
 | 16 | [new] Extend e2e-pin-matrix: below-min cell asserts exclusion names stay untouched (version gate in E2E)                                                             | Low     | M      | Quality       |
 | 17 | [new] Synthetic poisoned-exclusion fixture asserted in CI dogfood step (keeps the sweep from silently regressing)                                                    | Low     | S      | Quality       |
 | 18 | [new] Data-integrity spec: default exclusion rules must never reference a `DeprecatedLinters` name                                                                   | Low     | S      | Quality       |
@@ -150,11 +150,11 @@ the first ~15 are ROADMAP fuel. Items marked [row] already exist in TODO_LIST.md
 | 33 | [row] Buildflow findings-gate posture (per-gate `fail_on` policy)                                                                                                    | Medium  | M      | Decision      |
 | 34 | [row] Ratify or revert M32 never-enable replacement guard                                                                                                            | High    | S      | Decision      |
 | 35 | [row] Push the two-session commit batch vs soak on a throwaway PR                                                                                                    | High    | S      | Decision      |
-| 36 **→ routed to TODO_LIST Medium Priority row: Document the Detector.Detect() error-path contract** | [row] `Detect()` error-path contract decision | Low | S | Decision | <!-- fresh:skip: routed -->
+| ~~36~~  **→ routed to TODO_LIST Medium Priority row: Document the Detector.Detect() error-path contract | [row] `Detect()` error-path contract decision | Low | S | Decision | <!-- fresh:skip: routed -->
 | 37 | [row] Quarterly erraudit re-check (~2027-01)                                                                                                                         | Low     | 1h     | Quality       |
 | 38 | [row] GHCR: delete stray `:master` tag + backfill-image smoke test                                                                                                   | Low     | S      | Cleanup       |
 | 39 | [row] Surface `golangci-lint run` as a flake check output                                                                                                            | Low     | S      | Quality       |
-| 40 **→ routed to ROADMAP theme 2: never-enable accepting a deprecated name** | [new] Design: sidecar `never-enable` accepting a deprecated name (translate to successor at load) | Low | M | Feature | <!-- fresh:skip: routed -->
+| ~~40~~  **→ routed to ROADMAP theme 2: never-enable accepting a deprecated name | [new] Design: sidecar `never-enable` accepting a deprecated name (translate to successor at load) | Low | M | Feature | <!-- fresh:skip: routed -->
 | 41 | [new] Unify the three deprecated-name passes (pre-flight / handler / sweep) behind one table-driven migration                                                        | Medium  | L      | Refactor      |
 | 42 | [new] HTML report: show exclusion renames in the templ analysis section                                                                                              | Low     | M      | Feature       |
 | 43 | [new] Confirm + document that `formatters.exclusions` has no linter lists (sweep N/A there)                                                                          | Low     | XS     | Documentation |
@@ -163,7 +163,7 @@ the first ~15 are ROADMAP fuel. Items marked [row] already exist in TODO_LIST.md
 | 46 | [new] AGENTS: promote the exclusion-sweep paragraph to "Where to Find Detail" if it grows further                                                                    | Low     | XS     | Documentation |
 | 47 | [new] HARVEST this report's f-items into TODO_LIST/ROADMAP (next session, per docs-health)                                                                           | Medium  | S      | Documentation |
 | 48 | [new] Update the TODO_LIST fleet-sweep row's Impact text: exclusion healing adds ~86 configs of value                                                                | Low     | XS     | Documentation |
-| 49 **→ routed to TODO_LIST Low Priority row: Exclusion cleanup counters in MigrationResult** | [new] Consider `exclusionCleanup` counters in `MigrationResult` JSON report generator types | Low | S | Feature | <!-- fresh:skip: routed -->
+| ~~49~~  **→ routed to TODO_LIST Low Priority row: Exclusion cleanup counters in MigrationResult | [new] Consider `exclusionCleanup` counters in `MigrationResult` JSON report generator types | Low | S | Feature | <!-- fresh:skip: routed -->
 | 50 | [new] Sweep-performance note: O(rules × linters) is fine — document, don't optimize                                                                                  | Low     | XS     | Documentation |
 
 **HARVEST notice:** per the status-report skill, section (f) is HARVEST input. The user

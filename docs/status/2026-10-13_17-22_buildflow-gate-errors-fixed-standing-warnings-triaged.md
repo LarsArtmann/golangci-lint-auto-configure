@@ -82,15 +82,15 @@
 | 11 | File upstream: vulnix nixpkgs CVE batch (binutils/bison/coreutils) — bump nixpkgs input if fixed upstream                             | Medium | M      | Security/upstream |
 | 12 | Fleet sweep: `git ls-files` + `file` across sibling repos for other accidentally committed binaries                                   | Medium | M      | Fleet hygiene     |
 | 13 | Pre-commit guard: block ELF/binary commits at hook level (class prevention, not per-file gitignore)                                   | Medium | S      | Prevention        |
-| 14 **→ routed to TODO_LIST Low Priority row: Pin apk add versions** | hadolint DL3018: pin `apk add` versions (Dockerfile:11,45; Dockerfile.goreleaser:3) | Low | S | Quality | <!-- fresh:skip: routed -->
-| 15 **→ routed to TODO_LIST Low Priority row: jscpd ci.yml duplication** | jscpd: dedupe the 18 duplicated lines between ci.yml jobs | Low | M | Cleanup | <!-- fresh:skip: routed -->
+| ~~14~~  **→ routed to TODO_LIST Low Priority row: Pin apk add versions | hadolint DL3018: pin `apk add` versions (Dockerfile:11,45; Dockerfile.goreleaser:3) | Low | S | Quality | <!-- fresh:skip: routed -->
+| ~~15~~  **→ routed to TODO_LIST Low Priority row: jscpd ci.yml duplication | jscpd: dedupe the 18 duplicated lines between ci.yml jobs | Low | M | Cleanup | <!-- fresh:skip: routed -->
 | ~~16~~ done — no duplicate left: only .pre-commit-config.yaml exists, pre-commit-hooks.yaml is gone (2026-12-09) | ~~jscpd: dedupe pre-commit-config.yaml vs pre-commit-hooks.yaml blocks~~ | ~~Low~~ | ~~S~~ | ~~Cleanup~~ |
 | 17 | Split `pkg/linter/analyzer.go` (366 > 350 lines)                                                                                      | Medium | M      | Quality           |
 | 18 | Triage remaining 25 oversized files (top: migrator_test.go 717, data_integrity_test.go 669, report_templ.go 487 — generated, exempt?) | Medium | L      | Quality           |
 | 19 | Flags struct: 16 fields / 12 bools → group or bitfield (branching-flow warning)                                                       | Medium | M      | Quality           |
-| 20 **→ routed to TODO_LIST Low Priority row: art-dupl test duplication** | art-dupl: dedupe repeated blocks in cmd_configure_internal_test.go / configure_unit_test.go | Low | M | Cleanup | <!-- fresh:skip: routed -->
-| 21 **→ routed to TODO_LIST Low Priority row: Review duplicated struct fields** | Review CommandBuilder/Client 3 shared fields (mixin vs composition) | Low | M | Quality | <!-- fresh:skip: routed -->
-| 22 **→ routed to TODO_LIST Low Priority row: Review duplicated struct fields** | Review audit.Entry/RunContext 4 shared fields | Low | S | Quality | <!-- fresh:skip: routed -->
+| ~~20~~  **→ routed to TODO_LIST Low Priority row: art-dupl test duplication | art-dupl: dedupe repeated blocks in cmd_configure_internal_test.go / configure_unit_test.go | Low | M | Cleanup | <!-- fresh:skip: routed -->
+| ~~21~~  **→ routed to TODO_LIST Low Priority row: Review duplicated struct fields | Review CommandBuilder/Client 3 shared fields (mixin vs composition) | Low | M | Quality | <!-- fresh:skip: routed -->
+| ~~22~~  **→ routed to TODO_LIST Low Priority row: Review duplicated struct fields | Review audit.Entry/RunContext 4 shared fields | Low | S | Quality | <!-- fresh:skip: routed -->
 | 23 | Decide `reports/` stale-output disposition (g-Q3); if deletable, trash + optionally move generated output under an excluded path      | Low    | S      | Cleanup           |
 | ~~24~~ done — dprint, shellcheck, vulnix and lychee are in devShellExtraPackages (flake.nix:98-104); hadolint stays a triaged standing warning (AGENTS gotcha 31) | ~~Add dprint/shellcheck/vulnix/hadolint/lychee to devShells.default (fleet decision) or codify nix-run fallback as accepted~~ | ~~Low~~ | ~~S~~ | ~~Env~~ |
 | 25 | BuildFlow UX: CGO preflight should detect flake devShell CGO=0 and suggest `CGO_ENABLED=1` prefix, not `.buildflow.yml`               | Low    | S      | BuildFlow UX      |
@@ -100,7 +100,7 @@
 | 29 | Dockerfile.goreleaser: either multi-stage or an explicit documented decline in gotcha 30                                              | Low    | S      | Docs              |
 | 30 | Document the `CGO_ENABLED=1 buildflow …` convention in README dev section                                                             | Low    | S      | Docs              |
 | 31 | Verify all flake apps carry `meta.description` (only coverage-check was flagged; confirm none appear under `--all-systems`)           | Low    | S      | Quality           |
-| 32 **→ routed to ROADMAP theme 6: SECURITY response-time and security.txt** | Add SECURITY.md response-time + security.txt considerations to ROADMAP (nice-to-have hardening) | Low | S | Docs | <!-- fresh:skip: routed -->
+| ~~32~~  **→ routed to ROADMAP theme 6: SECURITY response-time and security.txt | Add SECURITY.md response-time + security.txt considerations to ROADMAP (nice-to-have hardening) | Low | S | Docs | <!-- fresh:skip: routed -->
 | 33 | HARVEST this report's (f) into TODO_LIST.md / ROADMAP.md (docs-health HARVEST) so items don't die in this timestamped file            | High   | S      | Docs              |
 | ~~34~~ done — TODO_LIST.md pruned 2026-12-09 (docs-gates purge, 2 DONE rows); no row of this session remained | ~~TODO_LIST.md prune: mark items this session obsoleted (none known — confirm)~~ | ~~Low~~ | ~~S~~ | ~~Docs~~ |
 | 35 | Consider go-auto-upgrade scoping option: suggestions limited to changed files (BuildFlow feature request)                             | Low    | M      | BuildFlow feature |

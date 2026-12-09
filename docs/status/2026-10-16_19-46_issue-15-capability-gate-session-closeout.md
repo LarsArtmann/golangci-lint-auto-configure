@@ -72,7 +72,7 @@ Sorted by impact; first ~12 are real work, the rest are brainstorm/ROADMAP fuel 
 ~~3. **Check CI lint workflow status** (`gh run list`) against the 45 pre-existing lll findings — if red, that's a broken gate predating this session. _(HIGH)_~~ done — the lint job is green: CI run 47743309803 (2026-12-07) "Lint with golangci-lint" success, post lll-removal
 4. **File the evaluate-vs-apply divergence issue** (PlanDeviations 45 adds vs `--check` converged; evidence + repro commands in session transcript). _(HIGH)_
 5. **Investigate the dual priority-flag default** (`commands.go:237` "high" vs `cmd_configure.go:109` "optional") — which is the real `configure`, and which default is intended? Changes whether Medium linters are ever recommended at defaults. _(HIGH)_
-6. **Push + close issue #15** with the before/after repro evidence (user-gated). _(HIGH)_ **→ routed to TODO_LIST Medium Priority row: Push master and close issue #15 <!-- fresh:skip: routed -->**
+~~6. **Push + close issue #15** with the before/after repro evidence (user-gated). _(HIGH)_~~ routed to TODO_LIST Medium Priority row: Push master and close issue #15 <!-- fresh:skip: routed -->
 7. **Squash the ~12 daemon commits** for this feature into one reviewable commit (user-gated). _(HIGH)_
 8. **Formatter capability coverage:** verify whether `swaggo` formatter is bundled in stock binaries; if not, add a formatters probe + `RemoveUnknownFormatters`. _(HIGH if premise verifies)_
 9. **Spec: `verifyWrittenConfig` warning fires** when the post-write config is unloadable (only the success path is pinned today). _(MED)_
@@ -85,22 +85,22 @@ Sorted by impact; first ~12 are real work, the rest are brainstorm/ROADMAP fuel 
 ~~16. Run `scripts/e2e-pin-matrix.sh` post-rationale-change. _(MED)_~~ done — the pin matrix runs in CI and was green in run 47743309803 (2026-12-07, five cells)
 17. Finding-report (HTML/JSON/SARIF) coverage spec for `unsupported-recommendation` (report path currently only indirectly exercised). _(MED)_
 18. DOMAIN_LANGUAGE.md: capability probe / BinaryKnown / Unsupported / heal terms. _(LOW)_
-19. Debug-level log in `collectBinaryKnown` on probe failure (observability). _(LOW)_ **→ routed to TODO_LIST Low Priority row: Probe observability (collectBinaryKnown) <!-- fresh:skip: routed -->**
-20. Run-summary or dedupe for Unsupported warnings (noise control at fleet scale). _(LOW)_ **→ routed to TODO_LIST Low Priority row: Unsupported run-summary/dedupe <!-- fresh:skip: routed -->**
+~~19. Debug-level log in `collectBinaryKnown` on probe failure (observability). _(LOW)_~~ routed to TODO_LIST Low Priority row: Probe observability (collectBinaryKnown) <!-- fresh:skip: routed -->
+~~20. Run-summary or dedupe for Unsupported warnings (noise control at fleet scale). _(LOW)_~~ routed to TODO_LIST Low Priority row: Unsupported run-summary/dedupe <!-- fresh:skip: routed -->
 21. Explicit timeout guard on the probe subprocess (hung binary must not hang configure). _(LOW)_
 22. Canary test pinning the `linters --json` wire shape (drift → silent fail-open today). _(LOW)_
 23. Windows story for probe tests: fixture binary is a `#!/bin/sh` script — guard with `runtime.GOOS` or skip on Windows CI. _(LOW)_
-24. Probe result info-log once per run ("probed golangci-lint 2.14.0: 115 linters known") for fleet debugging. _(LOW)_ **→ routed to TODO_LIST Low Priority row: Probe observability (collectBinaryKnown) <!-- fresh:skip: routed -->**
+~~24. Probe result info-log once per run ("probed golangci-lint 2.14.0: 115 linters known") for fleet debugging. _(LOW)_~~ routed to TODO_LIST Low Priority row: Probe observability (collectBinaryKnown) <!-- fresh:skip: routed -->
 25. Measure configure runtime delta from the +2 golangci-lint invocations (probe + verify) on a large fleet. _(LOW)_
 26. Cross-check `RemoveUnknownLinters` ordering vs deprecation replacement in the normalizer chain (both mutate enable lists; interplay untested). _(LOW)_
-27. Consider capability-gating `renderFormatterSet` symmetrical to linters (if item 8's premise verifies). _(LOW)_ **→ routed to ROADMAP theme 2 row: Formatter-side capability probe <!-- fresh:skip: routed -->**
-28. Unify/document the duck-typed capability interfaces (`linterProber`, `configLoadVerifier`) beside `ledgerReader` in one "optional analyzer surface" doc note. _(LOW)_ **→ routed to TODO_LIST Low Priority row: Document duck-typed capability interfaces <!-- fresh:skip: routed -->**
+~~27. Consider capability-gating `renderFormatterSet` symmetrical to linters (if item 8's premise verifies). _(LOW)_~~ routed to ROADMAP theme 2 row: Formatter-side capability probe <!-- fresh:skip: routed -->
+~~28. Unify/document the duck-typed capability interfaces (`linterProber`, `configLoadVerifier`) beside `ledgerReader` in one "optional analyzer surface" doc note. _(LOW)_~~ routed to TODO_LIST Low Priority row: Document duck-typed capability interfaces <!-- fresh:skip: routed -->
 29. Document the Unsupported projection chain (Desired → ConvergeResult → Evaluation) so the three carriers don't drift. _(LOW)_
 ~~30. Split `TestRemoveUnknownLinters` further if it grows (gocognit borderline at rewrite time). _(LOW)_~~ **NOT-DO — NOT-DO — the condition never triggered: the test is 153 lines with no gocognit pressure (2026-12-09).**
 31. CLI-level e2e spec: `configure --check` exit code reflects the heal (handleCheckMode integration). _(LOW)_
 32. Verify the Ginkgo `Skip` in capability_e2e actually triggers on a plugin-carrying binary (can't easily produce one; at least document how). _(LOW)_
 33. Upstream suggestion to golangci-lint: make `config verify` catch unknown linter names (would obsolete this bug class at the schema layer) — verify-before-filing first. _(ROADMAP)_
-34. Evaluate whether `Unsupported` should include below-threshold priorities in reports (product decision; today only at/above threshold). _(ROADMAP)_ **→ routed to ROADMAP Open questions row: Withheld-plugin advisory posture <!-- fresh:skip: routed -->**
+~~34. Evaluate whether `Unsupported` should include below-threshold priorities in reports (product decision; today only at/above threshold). _(ROADMAP)_~~ routed to ROADMAP Open questions row: Withheld-plugin advisory posture <!-- fresh:skip: routed -->
 35. Persist probe results across fleet runs (per-binary cache keyed by binary hash) if item 25 shows real cost. _(ROADMAP)_
 36. Table-lint rule: policy records with `SupersessionReason` containing "removed" must carry `ValidTool.Max` (data-integrity spec so item 1 never regresses). _(MED — fold into item 1)_
 37. Check whether `docs/DOMAIN_LANGUAGE.md` needs the gate vocabulary before external users see the finding rule IDs. _(LOW)_
