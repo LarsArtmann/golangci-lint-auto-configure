@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [Unreleased]
+
+### Changed
+
+- TODO_LIST purge (2026-12-09): DONE 2026-11-02: fleet sweep converged all 143 eligible siblings (108 converged+pushed, 22 verified no-op, 15 post-push schema heals) — `docs/status/2026-11-02_13-12_fleet-sweep-complete-143-repos.md`. Remaining tail: local siblings need `git pull --ff-only` catch-up (command in the report) — done (fleet sweep of all 143 eligible siblings shipped in v0.12.0 (CHANGELOG 0.12.0, Fleet convergence sweep complete; report docs/status/2026-11-02_13-12_fleet-sweep-complete-143-repos.md); the local catch-up tail is tracked by the fleet catch-up TODO row)
+- TODO_LIST purge (2026-12-09): DONE 2026-11-02: `RemoveStaleTechGatedLinters` normalizer shipped and the fleet sweep retracted every stale entry (post-sweep GitHub: 0 arangolint, 2 clickhouselint where the tech genuinely exists) — done (shipped in v0.12.0 (CHANGELOG 0.12.0, fleet convergence sweep: stale tech-gated linter retraction, normalizer pkg/linter RemoveStaleTechGatedLinters))
+
 ## [0.12.0] - 2026-11-02
 
 ### Added
