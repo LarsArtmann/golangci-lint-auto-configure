@@ -93,12 +93,12 @@ Ranked by impact. Impact: Critical/High/Medium/Low. Effort: S <30min, M 30min–
 
 | # | Task                                                                                                                            | Impact | Effort | Category      |
 | - | ------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | ------------- |
-| 1 | Run `golangci-lint run ./...` in `go-appkit/flightrecorder` and `otel` — prove zero noinlineerr findings post-change            | High   | S      | Quality       |
+| ~~1~~ done — golangci-lint run ./... gives 0 issues in go-appkit/flightrecorder and go-appkit/otel (golangci-lint v2.15.0, 2026-12-09) | ~~Run `golangci-lint run ./...` in `go-appkit/flightrecorder` and `otel` — prove zero noinlineerr findings post-change~~ | ~~High~~ | ~~S~~ | ~~Quality~~ |
 | 2 | Confirm go-appkit changes are committed (auto-commit daemon) and the diff is exactly the 11 config files                        | High   | S      | Cleanup       |
 | 3 | Answer question (g)1 and, if approved, sweep all ~160 sibling projects for `noinlineerr` under `linters.enable`; fix every hit  | High   | M      | Cleanup       |
 | 4 | Get the date of commit `0c6c4c7` (when noinlineerr became tool-disabled) to size how many sibling configs predate the guarantee | Medium | S      | Documentation |
 | 5 | Grep go-appkit's `AGENTS.md`/`TODO_LIST.md`/`FEATURES.md`/`docs/` for noinlineerr mentions; fix stale text                      | Medium | S      | Documentation |
-| 6 | Record the invariant in go-appkit's `AGENTS.md`: noinlineerr force-disabled repo-wide (decision 2026-10-13)                     | Medium | S      | Documentation |
+| ~~6~~ done — go-appkit AGENTS.md line 57 records the force-disable (owner ruling 2026-10-13); all 16 go-appkit configs list noinlineerr under disable | ~~Record the invariant in go-appkit's `AGENTS.md`: noinlineerr force-disabled repo-wide (decision 2026-10-13)~~ | ~~Medium~~ | ~~S~~ | ~~Documentation~~ |
 
 **Tool gaps found this session (golangci-lint-auto-configure)**
 
@@ -106,10 +106,10 @@ Ranked by impact. Impact: Critical/High/Medium/Low. Effort: S <30min, M 30min–
 | -- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | ------------- |
 | 7  | Enforce `DisabledLinters` in the merger path (`mergeLintersConfig`/`mergeEnableDisable`) so `merge` cannot resurrect tool-disabled linters; add BDD spec                    | High   | M      | Bug           |
 | 8  | Add an `analyze` finding: "linter in `enable` is tool-disabled (`DisabledLinters`)" so stale configs surface without a configure run                                        | High   | M      | Feature       |
-| 9  | After item 3's sweep: run this tool's `configure` across affected sibling modules instead of hand-editing (dogfood + churn measurement)                                     | High   | M      | Quality       |
+| ~~9~~ done — the 2026-11-02 fleet sweep ran configure across 143 siblings (CHANGELOG 0.12.0); the tool-disabled move is a normalizer step (moveToolDisabledLinters, pkg/linter/normalize_config_shape.go:107), so it was applied by the tool, not by hand | ~~After item 3's sweep: run this tool's `configure` across affected sibling modules instead of hand-editing (dogfood + churn measurement)~~ | ~~High~~ | ~~M~~ | ~~Quality~~ |
 | 10 | Verify `noinlineerr` complies with the gotcha-#10 invariants (no `LinterPriorities`/`LinterReasons` entries) — data-integrity tests should already pin this; confirm        | Medium | S      | Quality       |
 | 11 | Regression spec: config with `noinlineerr` in enable → `configure` → assert moved to `disable` (may already exist in fixer tests; verify, add if missing)                   | Medium | M      | Quality       |
-| 12 | Surface a user-visible warning (not just `Debugf`) when a DisabledLinters force-move fires (`fixer_config.go:433`)                                                          | Low    | S      | Feature       |
+| 12 **→ routed to TODO_LIST Low Priority row: Warning on tool-disabled force-move** | Surface a user-visible warning (not just `Debugf`) when a DisabledLinters force-move fires (`fixer_config.go:433`) | Low | S | Feature |
 | 13 | Clean this repo's own config: move `noinlineerr` to `linters.disable` next to `depguard`, delete the 7 inert exclusion-rule mentions                                        | Medium | S      | Cleanup       |
 | 14 | Consider pruning exclusion-rule entries whose linters are not enabled (settings already have `pruneUnenabledLinterSettings`; exclusion rules have nothing)                  | Medium | M      | Feature       |
 | 15 | Document the user-facing guarantee in README/FEATURES: "DisabledLinters are moved to `linters.disable` on every configure run, in every code path" — true only after item 7 | Low    | S      | Documentation |
@@ -121,8 +121,8 @@ Ranked by impact. Impact: Critical/High/Medium/Low. Effort: S <30min, M 30min–
 | -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | ------------- |
 | 17 | Decide whether remaining inline error handling in go-appkit deserves manual cleanup now that noinlineerr no longer flags regressions                                            | Medium | M      | Quality       |
 | 18 | Add a CI/data guard in go-appkit: no `DisabledLinters`-class linter (at least noinlineerr) under any `enable:` — blocks copy-paste re-introduction across the 12 configs        | Medium | S      | Quality       |
-| 19 | Note the force-disable decision in go-appkit's `TODO_LIST.md`/CHANGELOG                                                                                                         | Low    | S      | Documentation |
-| 20 | Re-check flightrecorderhealth's remaining documented divergence ("no gci formatter") is still current                                                                           | Low    | S      | Documentation |
+| ~~19~~ **NOT-DO — go-appkit records the decision in its AGENTS.md (line 57), the durable place; no TODO_LIST or CHANGELOG entry was written.** | ~~Note the force-disable decision in go-appkit's `TODO_LIST.md`/CHANGELOG~~ | ~~Low~~ | ~~S~~ | ~~Documentation~~ |
+| ~~20~~ done — still current: go-appkit/flightrecorderhealth/.golangci.yml enables goimports and gofumpt only, no gci; the header comment is intact (2026-12-09) | ~~Re-check flightrecorderhealth's remaining documented divergence ("no gci formatter") is still current~~ | ~~Low~~ | ~~S~~ | ~~Documentation~~ |
 | 21 | Sandbox test: run `configure` on a COPY of one go-appkit module config; confirm it produces the same noinlineerr outcome as the hand edit (product parity check, no repo churn) | Medium | S      | Quality       |
 
 **Process / observability**
