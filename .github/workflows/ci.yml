@@ -397,21 +397,21 @@ jobs:
     steps:
       - name: Generate summary
         run: |
-            {
-            echo "## 🎯 Go CI/CD Workflow Summary"
-            echo ""
-            echo "### Test Results"
-            echo "- ✅ Tests (Go version from go.mod)"
-            echo "- ✅ Race condition detection enabled"
-            echo "- ✅ Coverage report uploaded to Codecov"
-            echo ""
-            echo "### Quality Checks"
-            echo "- ✅ golangci-lint with comprehensive ruleset"
-            echo "- ✅ Build verification"
-            echo "- ✅ Module caching for faster builds"
-            echo ""
-            echo "✨ All checks completed successfully!"
-            } >> "$GITHUB_STEP_SUMMARY"
+          {
+          echo "## 🎯 Go CI/CD Workflow Summary"
+          echo ""
+          echo "### Test Results"
+          echo "- ✅ Tests (Go version from go.mod)"
+          echo "- ✅ Race condition detection enabled"
+          echo "- ✅ Coverage report uploaded to Codecov"
+          echo ""
+          echo "### Quality Checks"
+          echo "- ✅ golangci-lint with comprehensive ruleset"
+          echo "- ✅ Build verification"
+          echo "- ✅ Module caching for faster builds"
+          echo ""
+          echo "✨ All checks completed successfully!"
+          } >> "$GITHUB_STEP_SUMMARY"
     timeout-minutes: 15
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
