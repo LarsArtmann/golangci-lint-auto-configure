@@ -167,17 +167,14 @@ T13 (probe era fixtures — re-scoped by the contamination finding, see §e).
 
 ## g) Questions (max 3)
 
-1. **Sweep continuation with sibling pre-commit hooks live?** Pushes into siblings
-   trigger their BuildFlow pre-commit pipelines (slow; one build gate fails in
+~~1. **Sweep continuation with sibling pre-commit hooks live?** Pushes into siblings trigger their BuildFlow pre-commit pipelines (slow; one build gate fails in~~ done — the sweep completed as-is with hooks running (all 143 eligible siblings converged; CHANGELOG 0.12.0); no --no-verify was used
    clones by design). Continue as-is (hooks run, slower), or commit with
    `--no-verify` in the clones (faster, skips their gates — their CI still runs
    post-push)?
-2. **Do T15 (cosign/SBOM backfill on the published v0.11.0 release) and T18 (delete
-   the stray GHCR `:master` tag) fall under this session's blanket "do everything"
+~~2. **Do T15 (cosign/SBOM backfill on the published v0.11.0 release) and T18 (delete the stray GHCR `:master` tag) fall under this session's blanket "do everything"~~ done — both shipped: backfill-signing.yml ran green (release carries 34 signature/SBOM assets, run 41492816642) and ghcr-cleanup deleted the stray :master tag (run 41492954992)
    order, or do you want to pull those specific triggers yourself?** They mutate a
    shipped release and delete a package tag.
-3. **v0.12.0 timing:** cut right after the sweep + T4 (shipping fleet-value), with
-   T14–T19 landing post-release? Or hold the tag until the whole trust cluster is in?
+~~3. **v0.12.0 timing:** cut right after the sweep + T4 (shipping fleet-value), with T14–T19 landing post-release? Or hold the tag until the whole trust cluster is in?~~ done — v0.12.0 was cut 2026-11-02 after the sweep with T14–T19 landed (CHANGELOG 0.12.0)
 
 ## Handoff state
 
