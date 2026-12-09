@@ -178,7 +178,7 @@
 | 11  | F23–F25 fleet report + harvest into TODO/CHANGELOG/FEATURES + cross-repo audit-ledger note        | T6          |
 | 12  | F26–F29 schema v2.15 residual: MinGolangCILintVersion derivation re-check (verify 03-36 claim)    | T7          |
 | 13 **→ routed to TODO_LIST Low Priority row: README requirements/claims sweep <!-- fresh:skip: routed -->** | F30–F32 T8 residue: README requirements/claims sweep for version names | T8 |
-| 14  | F37–F38 bisect upstream for the single-criterion rejection version; CHANGELOG + spec note         | T11         |
+| ~~14~~ done — at `ea7e467` — the single-criterion rejection version was pinned and noted (see the 2026-11-02 00-03 report item 4 verdict in docs/status/2026-11-02_00-03…) | ~~F37–F38 bisect upstream for the single-criterion rejection version; CHANGELOG + spec note~~ | ~~T11~~ |
 | 15  | F39–F40 verify v2.15 bare-dir behavior at source, then file upstream issue (github-voice)         | T12         |
 | ~~16~~ done — the both-binary-eras probe fixture is pinned (pkg/linter/probe_internal_test.go:191, defaultEraLintersJSON) | ~~F41 commit v2.14-style + v2.15-style probe fixtures; parameterize guard spec~~ | ~~T13~~ |
 | 17  | F11–F15 T4: provenance stamp (`# managed-by:` marker), refresh pass, specs, CHANGELOG + gotcha    | T4          |
