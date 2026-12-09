@@ -179,6 +179,12 @@ answering is a 5-minute read per memo:
   (for now)** — `docs/archive/PARTS.md` rated these HIGH in April 2026, but
   no second consumer appeared in 4+ months. Revisit only when one does;
   until then, extraction's release/maintenance burden outweighs the value.
+- **CUE / external policy files for merge strategies** — declined in the
+  reconciler plan (`docs/planning/2026-10-13_17-45_SUPERB-declarative-reconciler.md`,
+  line 327): compile-time safety on curated values beats serializability
+  (harvested 2026-12-09 from the 2026-10-14 legacy-engine deletion report).
+- **Key-level merge surgery** — merge strategies stay path-level; nested
+  settings keep coarse semantics (same plan, line 328).
 - **A typed `OutputConfig.Formats`** — investigated and deliberately kept as
   `map[string]any`. This tool round-trips arbitrary user config; a typed struct
   would risk dropping unknown YAML fields. The flexibility is the feature.
