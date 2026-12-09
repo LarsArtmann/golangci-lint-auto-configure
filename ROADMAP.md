@@ -23,6 +23,12 @@ scoped work lives in `TODO_LIST.md`; shipped features live in `FEATURES.md`.
 
 ### 2. Config propagation & settings refresh
 
+- **Formatter-side capability probe** — `RemoveUnknownFormatters` symmetrical to the
+  linter gate; whether any formatter record (e.g. `swaggo`) names a formatter absent
+  from stock binaries is unverified (2026-10-16 issue #15 closeout).
+- **Sidecar `never-enable` accepting a deprecated linter name** (translate to the
+  successor at load) — design only; today a deprecated name in `never-enable`
+  matches nothing (2026-10-13 exclusion-sweep report f40).
 - **Settings refresh scope** — `--force-settings` covers `configure`; the
   detect/recommend paths do not accept it yet, so analysis-only runs can still
   surface stale settings they cannot fix.
@@ -148,6 +154,10 @@ answering is a 5-minute read per memo:
   wrap-up, g3): 8 sibling repos have uncommitted `min-length` → `min-len`
   repairs from the 2026-09-13 sweep; committing them needs per-repo push
   authorization. Also covers the fleet sweep follow-ups in TODO_LIST.
+- **Withheld-plugin advisory posture** (2026-12-08 report §g.3): keep the one
+  configure-run warning, gate it on `.custom-gcl.yml` existing, or remove it — if
+  removed, delete `Unsupported` from `DesiredConfig`, `ConvergeResult`,
+  `linter.Evaluation` and `warnUnsupportedRecommendations` as one coherent removal.
 - **Homebrew/Scoop tap publishing posture** (routed 2026-10-07 from the
   release-hardening reports): `.goreleaser.yaml` has homebrew_casks/scoop
   blocks wired with `skip_upload: true` and a PAT slot in `release.yml` —
