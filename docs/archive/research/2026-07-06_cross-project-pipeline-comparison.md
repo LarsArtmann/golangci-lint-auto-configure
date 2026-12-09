@@ -162,7 +162,7 @@ This is worth calling out explicitly because it's a key architectural decision:
 
 ### Why we don't use `go-finding/pipeline/`
 
-go-finding's pipeline operates on `Finding`s with `BeforeCode`/`AfterCode` byte edits — it fixes _source code_. Our fixer operates on YAML config semantics (enable/disable linters, merge maps) — it fixes _config_. The **domains genuinely don't overlap**. The same applies to hierarchical-errors (AST-based error analysis) and BuildFlow (whole-tool orchestration). go-structure-linter is the natural fit because it _does_ produce source-level findings with byte-level fix data. The non-use by the other three verticals is architecturally justified, not an oversight.
+go-finding's pipeline operates on `Finding` values with `BeforeCode`/`AfterCode` byte edits — it fixes _source code_. Our fixer operates on YAML config semantics (enable/disable linters, merge maps) — it fixes _config_. The **domains genuinely don't overlap**. The same applies to hierarchical-errors (AST-based error analysis) and BuildFlow (whole-tool orchestration). go-structure-linter is the natural fit because it _does_ produce source-level findings with byte-level fix data. The non-use by the other three verticals is architecturally justified, not an oversight.
 
 ---
 

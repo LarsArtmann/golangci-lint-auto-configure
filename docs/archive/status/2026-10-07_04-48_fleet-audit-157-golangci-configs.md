@@ -28,7 +28,7 @@ This report is the "before" snapshot. The fleet sweep (already a tracked TODO ro
 | Settings blocks frozen at older curated defaults         | `varnamelen` missing current keys in 144; `mnd.ignored-files` in 136; `goconst.ignore-tests` in 22      |
 | Orphaned settings (linter neither enabled nor disabled)  | 10 projects / 13 keys (incl. `funcorder` settings — funcorder is tool-disabled)                         |
 | Sidecar `.golangci-lint-auto-configure.yml`              | **0 / 157**                                                                                             |
-| Audit-ledger entries from real fleet runs                | **0 of 5,787** (117 distinct `repo_path`s, every one a `/tmp/ginkgo*` test dir)                         |
+| Audit-ledger entries from real fleet runs                | **0 of 5,787** (117 distinct `repo_path` values, every one a `/tmp/ginkgo*` test dir)                         |
 | Consensus enable set (≥150/157)                          | 100 linters; median enable-list size 108                                                                |
 | Formatter quadruple `{gci, gofumpt, goimports, golines}` | 156/157 (137 bare, 19 +`swaggo`; tracking-papers has only gofumpt+goimports)                            |
 | `goconst.min-length` bad-key remnants                    | 0 — `KnownBadSettingsKeys` self-heal proven fleet-wide                                                  |
