@@ -116,12 +116,12 @@ T13 (probe era fixtures — re-scoped by the contamination finding, see §e).
 **Tool truth + tail of the frontier:**
 ~~11. Commit the hermetic-probe work (probe.go + tests + AGENTS/CHANGELOG corrections)~~ done at `ea7e467`
 ~~12. T13 re-scoped: pin the guard spec against BOTH eras + the contaminated shape (rename fixture semantics, add a hermetic-probe integration spec)~~ done at `ea7e467`, `2d126eb`
-13. Re-verify the "21 broken configs" fleet-audit number against sweep data (verify-failures so far: 6)
+~~13. Re-verify the "21 broken configs" fleet-audit number against sweep data (verify-failures so far: 6)~~ done — the sweep results are on disk: docs/fleet-sweep-2026-11-02/results.tsv carries per-repo verify outcomes (VERIFY_FAIL rows) and README numbers are derived from it
 14. Upstream-adjacent: file the REAL upstream issue candidate — golangci-lint v2.15.0's jsonschema file is stale vs its binary (exhaustive settings) — verify-then-file properly
 ~~15. Consider yaml comment preservation (big; needs design)~~ **NOT-DO — ROADMAP.md §2 "Comment-preserving YAML round-trip" holds this design item.**
-16. Consider quote-style preservation in the yaml writer (smaller)
+16. Consider quote-style preservation in the yaml writer (smaller) **→ routed to ROADMAP theme 2 row: Comment-preserving YAML round-trip <!-- fresh:skip: routed -->**
 17. `configure --check --format finding` wiring or docs fix **→ routed to TODO_LIST Low Priority row: configure --check --format finding <!-- fresh:skip: routed -->**
-18. interfacebloat/forbidigo/exhaustive v1-key heal: decide policy (F73 packet) then maybe implement as normalizer
+18. interfacebloat/forbidigo/exhaustive v1-key heal: decide policy (F73 packet) then maybe implement as normalizer **→ routed to ROADMAP Open questions row: F73 KnownBadSettingsKeys scope packet <!-- fresh:skip: routed -->**
 
 **T4 (curated refresh with provenance):**
 ~~19. F11 design `# managed-by:` stamp~~ **NOT-DO — the comment stamp was rejected in favour of the canonical-hash provenance table (`constants.ManagedSettingsHistory`), shipped at `1d6b445`.**
@@ -159,11 +159,11 @@ T13 (probe era fixtures — re-scoped by the contamination finding, see §e).
 ~~45. F68 restore going-public b/c table padding (cosmetic)~~ done at `f62b3ff`
 
 **Decision packets + calendar (T22):**
-46. F69 buildflow findings-gate posture packet
+~~46. F69 buildflow findings-gate posture packet~~ done — decision packet exists: docs/decisions/2026-11-02_decision-packets-t22.md §F69 (BuildFlow findings-gate posture)
 47. F70 M32 never-enable ratification packet
 ~~48. F71 AGENTS.md size posture packet~~ done — decision packet exists: docs/decisions/2026-11-02_decision-packets-t22.md §F71 (AGENTS.md size posture)
-49. F73 KnownBadSettingsKeys scope packet (now enriched by the sweep heals)
-50. F74 flake.nix golangci-lint check output; F75 upstream skill-tooling check-rows fix; F76 erraudit ~2027-01 calendar note; F72 declined-verdict owner-review grep
+~~49. F73 KnownBadSettingsKeys scope packet (now enriched by the sweep heals)~~ done — decision packet exists: docs/decisions/2026-11-02_decision-packets-t22.md §F73 (KnownBadSettingsKeys scope)
+50. F74 flake.nix golangci-lint check output; F75 upstream skill-tooling check-rows fix; F76 erraudit ~2027-01 calendar note; F72 declined-verdict owner-review grep **→ routed to TODO_LIST Low Priority rows: Surface golangci-lint run as a flake check output (F74) and Swallowed-error governance audit (F76); F75 shipped as the docs-gates Go binary <!-- fresh:skip: routed -->**
 
 ## g) Questions (max 3)
 
