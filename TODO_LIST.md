@@ -1,6 +1,6 @@
 # golangci-lint-auto-configure — TODO List
 
-**Last Updated:** 2026-12-09
+**Last Updated:** 2026-12-11
 
 Short- and mid-term actionable work. Completed items live in `CHANGELOG.md`;
 long-term ideas live in `ROADMAP.md`. **This file contains OPEN work only** —
@@ -12,8 +12,9 @@ fifteen more rows (T11–T25, `docs/archive/status/2026-09-11_23-26…md`). The 
 docs-health sweep re-verified every row and harvested the Go-1.27 frontier. The
 2026-11-02 docs-health sweep closed the reconciler-migration rows (legacy engine,
 compat views, lll root cause — all shipped in v0.11.0), deleted the struck DONE
-rows, and the 2026-12-09 sweep harvested the 2026-10/11 + 12-08 report residue
-rows, and harvested the two 2026-10-17 release/incident reports.
+rows, and harvested the two 2026-10-17 release/incident reports. The 2026-12-09/11
+sweep purged the remaining DONE rows and harvested the 2026-10/11 + 12-08 report
+residue into the rows below.
 
 ---
 
