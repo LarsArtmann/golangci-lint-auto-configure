@@ -101,17 +101,17 @@ legacy imperative engine, then delete the compat views over the policy table.
 
 ### 3. Every gate green at session end
 
-| Gate                                                                                      | Result                       |
-| ----------------------------------------------------------------------------------------- | ---------------------------- |
-| ~~`go build ./...` / `go vet ./pkg/... ./internal/... ./cmd/...`~~ done (docs-health pass 2026-12-09) | ~~clean~~ |
-| ~~Full suite `ginkgo -r -p -race --skip-package=cmd/` (18 suites; pkg/linter now 147 specs)~~ done (docs-health pass 2026-12-09) | ~~PASS~~ |
-| ~~`TestParityCorpusConverge` + `FuzzUnionStrings` seeds~~ done (docs-health pass 2026-12-09) | ~~ok~~ |
-| ~~`golangci-lint run --config=.golangci.yml`~~ done (docs-health pass 2026-12-09) | ~~**0 issues**~~ |
-| ~~`nix fmt`~~ done (docs-health pass 2026-12-09) | ~~clean~~ |
-| ~~Self-host `configure --config .golangci.yml --check`~~ done (docs-health pass 2026-12-09) | ~~exit 0 (sidecar honored)~~ |
-| ~~Schema fixture regen~~ done (docs-health pass 2026-12-09) | ~~byte-identical~~ |
-| ~~`go run scripts/validate_linter_data.go`~~ done (docs-health pass 2026-12-09) | ~~passed~~ |
-| ~~CI parity job pattern~~ done (docs-health pass 2026-12-09) | ~~`^TestParityCorpusConverge$`~~ |
+| Gate                                                                                                                             | Result                           |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| ~~`go build ./...` / `go vet ./pkg/... ./internal/... ./cmd/...`~~ done (docs-health pass 2026-12-09)                            | ~~clean~~                        |
+| ~~Full suite `ginkgo -r -p -race --skip-package=cmd/` (18 suites; pkg/linter now 147 specs)~~ done (docs-health pass 2026-12-09) | ~~PASS~~                         |
+| ~~`TestParityCorpusConverge` + `FuzzUnionStrings` seeds~~ done (docs-health pass 2026-12-09)                                     | ~~ok~~                           |
+| ~~`golangci-lint run --config=.golangci.yml`~~ done (docs-health pass 2026-12-09)                                                | ~~**0 issues**~~                 |
+| ~~`nix fmt`~~ done (docs-health pass 2026-12-09)                                                                                 | ~~clean~~                        |
+| ~~Self-host `configure --config .golangci.yml --check`~~ done (docs-health pass 2026-12-09)                                      | ~~exit 0 (sidecar honored)~~     |
+| ~~Schema fixture regen~~ done (docs-health pass 2026-12-09)                                                                      | ~~byte-identical~~               |
+| ~~`go run scripts/validate_linter_data.go`~~ done (docs-health pass 2026-12-09)                                                  | ~~passed~~                       |
+| ~~CI parity job pattern~~ done (docs-health pass 2026-12-09)                                                                     | ~~`^TestParityCorpusConverge$`~~ |
 
 Verification greps confirm zero references to any deleted symbol or view remain (the only
 `DeprecatedLinters`/`DisabledLinters` hits left are the unrelated `ConfigAnalysis` struct
@@ -224,88 +224,88 @@ fields on the analyze wire).
    (the fuzz covers it; one readable BDD spec would document intent).
 4. Update `docs/references/working-with-codebase.md` "adding a linter" workflow to the
    one-record table edit (delete priorities/reasons/rules.go instructions).
-~~5. Update README quickstart output examples if they show legacy text.~~ done — the examples carry no legacy text: analyze on e602079 still renders the README's banner and priority-group output (checked 2026-12-09)
-6. Update the `audit` subcommand doc/comment: `PreviouslyAutoEnabled` is queryable history,
+   ~~5. Update README quickstart output examples if they show legacy text.~~ done — the examples carry no legacy text: analyze on e602079 still renders the README's banner and priority-group output (checked 2026-12-09)
+5. Update the `audit` subcommand doc/comment: `PreviouslyAutoEnabled` is queryable history,
    no longer consumed by the engine (§b4).
-7. Decide + execute: `analyze` → `Evaluation` port or explicit freeze (status report c.3).
-8. Add JSON/SARIF evaluation golden fixtures (c.7).
-9. Run the pin-matrix v2.12.0 cell against the one-engine tree (c.4 — first run where the
+6. Decide + execute: `analyze` → `Evaluation` port or explicit freeze (status report c.3).
+7. Add JSON/SARIF evaluation golden fixtures (c.7).
+8. Run the pin-matrix v2.12.0 cell against the one-engine tree (c.4 — first run where the
    `version.too_old` refusal is the only below-min path, no legacy fallback exists).
-10. Fill `Evidence.AsOf` provenance for the four derived noise linters (c.10).
-11. Ratify-or-revert the M32 never-enable replacement guard — the TODO_LIST Low row; the
+9. Fill `Evidence.AsOf` provenance for the four derived noise linters (c.10).
+10. Ratify-or-revert the M32 never-enable replacement guard — the TODO_LIST Low row; the
     guard is now pinned by the ported `TestReplacementRespectsNeverEnable` on the reconciler
     path, so ratification is a one-line TODO_LIST/ADR note.
-12. Verify `cmd/generate-settings -min-tool-version` default still equals
+11. Verify `cmd/generate-settings -min-tool-version` default still equals
     `MinGolangCILintVersion` (gotcha #28 rule) — the derived minimum machinery is untouched
     but the rule says re-check on any constants surgery.
-13. Confirm `scripts/e2e-pin-matrix.sh` doesn't reference deleted engine flags/paths.
-14. Grep CI + scripts for any remaining `TestParityCorpus\b` references beyond the repointed
+12. Confirm `scripts/e2e-pin-matrix.sh` doesn't reference deleted engine flags/paths.
+13. Grep CI + scripts for any remaining `TestParityCorpus\b` references beyond the repointed
     job (docs may mention the old gate name).
-15. `docs/DOMAIN_LANGUAGE.md`: add/touch-up reconciler terms (Deviation, Converge, Overlay,
+14. `docs/DOMAIN_LANGUAGE.md`: add/touch-up reconciler terms (Deviation, Converge, Overlay,
     PolicyRecord) if the earlier sessions didn't.
-~~16. Harvest ROADMAP non-goals ("no CUE / no key-level merge surgery") from the plan doc.~~ done — added to ROADMAP Explicit non-goals on 2026-12-09 (CUE / external policy files, key-level merge surgery)
-17. Cut the release: three green sessions accumulated (reconciler P1–P8 + both deletions);
+    ~~16. Harvest ROADMAP non-goals ("no CUE / no key-level merge surgery") from the plan doc.~~ done — added to ROADMAP Explicit non-goals on 2026-12-09 (CUE / external policy files, key-level merge surgery)
+15. Cut the release: three green sessions accumulated (reconciler P1–P8 + both deletions);
     CHANGELOG needs the release-date stamp, goreleaser dry-run, tag.
-18. Fleet sweep re-run (`configure` across ~160 sibling projects) — now doubly valuable:
+16. Fleet sweep re-run (`configure` across ~160 sibling projects) — now doubly valuable:
     the fleet gets the one-engine behavior + exclusion-rule sweeps.
-19. Retract-project-specific-linters work (TODO_LIST Medium) now ports cleanly onto the
+17. Retract-project-specific-linters work (TODO_LIST Medium) now ports cleanly onto the
     Gate records.
-20. Curated-default refresh with provenance (TODO_LIST Medium) — the table's
+18. Curated-default refresh with provenance (TODO_LIST Medium) — the table's
     `VersionedSettings.Since` is the natural stamp; design against the table now that views
     are gone.
-21. Re-run `erraudit` quarterly check early if convenient — large deletions change the
+19. Re-run `erraudit` quarterly check early if convenient — large deletions change the
     finding counts the next quarterly report will compare against.
-22. Coverage gate re-check: ~4.9k lines deleted; total % likely moved up — consider
+20. Coverage gate re-check: ~4.9k lines deleted; total % likely moved up — consider
     bumping `-min=65`.
-23. Delete the stale `bin/golangci-lint-auto-configure` build artifact if not gitignored
+21. Delete the stale `bin/golangci-lint-auto-configure` build artifact if not gitignored
     (I built it for the self-host check).
-24. Re-run `nix flake check` once (build + race + treefmt + vendor-hash surfaces after a
+22. Re-run `nix flake check` once (build + race + treefmt + vendor-hash surfaces after a
     large deletion; vendorHash should be unaffected — no go.mod change — but verify).
-25. Confirm go.mod/go.sum untouched this session (they should be; `scripts/vendorhash-guard.sh`
+23. Confirm go.mod/go.sum untouched this session (they should be; `scripts/vendorhash-guard.sh`
     not needed).
-~~26. LSP restart to clear the stale gopls diagnostics for deleted files.~~ **NOT-DO — session-local editor state; moot two months after the deletion.**
-27. Sweep docs/ for "dual-engine", "migration window", "EngineLegacy" mentions (ADR-017
+    ~~26. LSP restart to clear the stale gopls diagnostics for deleted files.~~ **NOT-DO — session-local editor state; moot two months after the deletion.**
+24. Sweep docs/ for "dual-engine", "migration window", "EngineLegacy" mentions (ADR-017
     mentions are historical and fine; working-with-codebase / README are the live ones).
-~~28. Consider deleting `pkg/client`'s stale doc-comment example if it references counts-based analysis (client.go:70 area) — cosmetic.~~ done — nothing to delete: the doc-comment examples in pkg/client/client.go carry no counts-based wording (grep 2026-12-09)
-29. Retire or re-point `preset_queries_test.go`'s "frozen legacyPresetLinters literal" name —
+    ~~28. Consider deleting `pkg/client`'s stale doc-comment example if it references counts-based analysis (client.go:70 area) — cosmetic.~~ done — nothing to delete: the doc-comment examples in pkg/client/client.go carry no counts-based wording (grep 2026-12-09)
+25. Retire or re-point `preset_queries_test.go`'s "frozen legacyPresetLinters literal" name —
     the literal is now the only record of the original preset values; either keep deliberately
     (documented) or derive the description.
-~~30. Check `internal/cli/cmd_presets.go` prose for view-era wording.~~ done — no view-era wording left in internal/cli/cmd_presets.go (grep for view, legacy, compat: 0 hits, 2026-12-09)
-31. `make`-style verification: run `golangci-lint "config verify"` against the schema fixture
+    ~~30. Check `internal/cli/cmd_presets.go` prose for view-era wording.~~ done — no view-era wording left in internal/cli/cmd_presets.go (grep for view, legacy, compat: 0 hits, 2026-12-09)
+26. `make`-style verification: run `golangci-lint "config verify"` against the schema fixture
     once locally (CI does it; local sanity after fixture regen).
-~~32. Add the reconciliation of `ExhaustructV5Settings` ignore-patterns list to the exhaustruct_v5 record's `Evidence` (measurement provenance overlaps item 10).~~ routed to TODO_LIST Low Priority row: ExhaustructV5Settings Evidence provenance <!-- fresh:skip: routed -->
-33. Decide whether `LinterSettings`/`FormatterSettings` accessors should live on
+    ~~32. Add the reconciliation of `ExhaustructV5Settings` ignore-patterns list to the exhaustruct_v5 record's `Evidence` (measurement provenance overlaps item 10).~~ routed to TODO_LIST Low Priority row: ExhaustructV5Settings Evidence provenance <!-- fresh:skip: routed -->
+27. Decide whether `LinterSettings`/`FormatterSettings` accessors should live on
     `types` (method on LinterPolicy) instead of package-level funcs in constants — API
     polish, low priority.
-34. Consider a `PolicyRecord` map index if categorizer hot paths matter (analyzer runs once
+28. Consider a `PolicyRecord` map index if categorizer hot paths matter (analyzer runs once
     per command; linear scan is fine — note as non-goal).
-35. Docs: ADR-017 gets a "deletion landed" addendum with the date + the unionStrings fix.
-36. Status-report hygiene: fold this report + the P5–P8 report into the next docs-health
+29. Docs: ADR-017 gets a "deletion landed" addendum with the date + the unionStrings fix.
+30. Status-report hygiene: fold this report + the P5–P8 report into the next docs-health
     sweep (mark superseded sections).
-~~37. Grep TODO_LIST for other rows referencing deleted symbols (e.g. "configChangeRecorder" mentions in Medium rows) and refresh their wording.~~ done — TODO_LIST.md carries no deleted-symbol wording after the 2026-11-02 sweep and the 2026-12-09 purge (configChangeRecorder: 0 hits)
-38. Grep `.github/workflows/*` for `go-version-file` interplay with GOEXPERIMENT env —
+    ~~37. Grep TODO_LIST for other rows referencing deleted symbols (e.g. "configChangeRecorder" mentions in Medium rows) and refresh their wording.~~ done — TODO_LIST.md carries no deleted-symbol wording after the 2026-11-02 sweep and the 2026-12-09 purge (configChangeRecorder: 0 hits)
+31. Grep `.github/workflows/*` for `go-version-file` interplay with GOEXPERIMENT env —
     untouched, but the parity job edit is the only CI change; skim the job once in CI after
     the next push.
-39. Re-verify the `house` preset prose in FEATURES ("CoreFormatters" name) → now
+32. Re-verify the `house` preset prose in FEATURES ("CoreFormatters" name) → now
     `CoreFormattersInOrder()`/`record.Core`.
-40. Verify `pkg/client` public API still compiles for external consumers (it does — build
+33. Verify `pkg/client` public API still compiles for external consumers (it does — build
     green) and that no exported symbol consumers relied on the deleted constants maps
     (they were in constants, not client — but a quick `go doc` skim is cheap).
-41. Consider `//nolint:gochecknoglobals` audit: package-level view vars are gone; remaining
+34. Consider `//nolint:gochecknoglobals` audit: package-level view vars are gone; remaining
     globals are tables + accessors (fine) — confirm no new nolint was left behind.
-~~42. `deriveLinterTiers` mutates `LinterPolicies` in place at var-init — now that views are gone, consider freezing the slice (return copies from accessors) — hardening, low prio.~~ routed to TODO_LIST Low Priority row: deriveLinterTiers in-place mutation <!-- fresh:skip: routed -->
-43. Check whether any doc references `UPDATE_VIEWS=1` (the deleted golden regen flag).
-44. Check `CONVERGE_DUMP` env var doc mentions (parity test helper) for README/dev-docs.
-45. Decide the fate of `types.LinterReplacement` (now referenced only by… nothing? the
+    ~~42. `deriveLinterTiers` mutates `LinterPolicies` in place at var-init — now that views are gone, consider freezing the slice (return copies from accessors) — hardening, low prio.~~ routed to TODO_LIST Low Priority row: deriveLinterTiers in-place mutation <!-- fresh:skip: routed -->
+35. Check whether any doc references `UPDATE_VIEWS=1` (the deleted golden regen flag).
+36. Check `CONVERGE_DUMP` env var doc mentions (parity test helper) for README/dev-docs.
+37. Decide the fate of `types.LinterReplacement` (now referenced only by… nothing? the
     converter was ported; `LinterMinVersions` gone) — likely deletable; verify + delete.
-46. Same check for `types.LinterToFormatter` (RedundantLinters' value type, view deleted).
-47. Same check for `types.FormatterInfo` construction from the deleted view (the runtime
+38. Same check for `types.LinterToFormatter` (RedundantLinters' value type, view deleted).
+39. Same check for `types.FormatterInfo` construction from the deleted view (the runtime
     type is still built in analyzer.go — only the constants var died; confirm no other dead
     type slipped through).
-48. Schedule the next quarterly erraudit (due ~2027-01) — note-only.
-49. Post-push: watch the CI parity job's first run with the narrowed pattern (typo risk:
+40. Schedule the next quarterly erraudit (due ~2027-01) — note-only.
+41. Post-push: watch the CI parity job's first run with the narrowed pattern (typo risk:
     anchored regex).
-~~50. Celebrate: −4,907 lines, one engine, one table, zero dual representations.~~ **Won't implement — not an actionable item; the deletion milestone is recorded in CHANGELOG 0.11.0.**
+    ~~50. Celebrate: −4,907 lines, one engine, one table, zero dual representations.~~ **Won't implement — not an actionable item; the deletion milestone is recorded in CHANGELOG 0.11.0.**
 
 ## g) QUESTIONS FOR LARS
 

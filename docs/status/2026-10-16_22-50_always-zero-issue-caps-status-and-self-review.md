@@ -75,20 +75,20 @@ The converge engine now enforces `issues.max-issues-per-linter: 0` and `issues.m
 4. Decide fleet-sweep invocation: bare `configure` vs `--priority high` (bare configure drops linter entries like lll on repos — couples to item 1).
 5. Reconcile with the concurrent 19:46 session (overlapping files: FEATURES.md, flake.lock, status docs); split ownership.
 6. Investigate/attribute the 20:48 phantom configure run; consider repo-scoping the audit ledger so parallel agents don't cross-contaminate attribution.
-~~7. CI guard: fail if `UPDATE_PARITY` is set in the CI environment.~~ routed to TODO_LIST Low Priority row: UPDATE_PARITY CI guard <!-- fresh:skip: routed -->
-8. CHANGELOG + README notes for the enforced-unlimited policy (behavior change for users with deliberate caps).
-9. One-liner in `docs/references/json-v2.md` about the two fields' yaml-tag change.
-~~10. Document (or unify) the merger-vs-fixer zero-semantics in AGENTS.md.~~ routed to TODO_LIST Low Priority row: Document merger-vs-fixer zero-semantics <!-- fresh:skip: routed -->
-11. JSON-config story for explicit zeros — decide: accepted edge (documented) vs dedicated wire types.
-~~12. Add spec for the TOML presence-capture path.~~ done — TOML configs are covered by pkg/config/merger_configs_test.go:161 (.golangci.toml merged alongside YAML/YML)
-13. Add spec: `--check` idempotence on a JSON config (unknown presence must stay converged).
-14. Consider a dedicated audit action name for cap convergence instead of generic `updated`.
-~~15. Consider a dedicated `enforce` merge-strategy constant instead of reusing `PreferDesired` rows.~~ routed to TODO_LIST Low Priority row: enforce merge-strategy constant <!-- fresh:skip: routed -->
-16. Run `nix build` + `nix flake check` + e2e-pin-matrix + coverage gate locally once, post-change (CI parity).
-17. Refresh the tool-own parity manifest description (the idempotency witness now includes the quote-normalized converged form).
-18. v1→v2 migrate path drops explicit zeros (its own omitempty types) — one-line note; configure heals it today.
-19. Release-note the fleet-visible diff noise: one configure pass per repo rewrites the file canonically (quote style) beyond the two cap lines.
-20. Run buildflow e2e to check findings-gate posture with the new code.
+   ~~7. CI guard: fail if `UPDATE_PARITY` is set in the CI environment.~~ routed to TODO_LIST Low Priority row: UPDATE_PARITY CI guard <!-- fresh:skip: routed -->
+7. CHANGELOG + README notes for the enforced-unlimited policy (behavior change for users with deliberate caps).
+8. One-liner in `docs/references/json-v2.md` about the two fields' yaml-tag change.
+   ~~10. Document (or unify) the merger-vs-fixer zero-semantics in AGENTS.md.~~ routed to TODO_LIST Low Priority row: Document merger-vs-fixer zero-semantics <!-- fresh:skip: routed -->
+9. JSON-config story for explicit zeros — decide: accepted edge (documented) vs dedicated wire types.
+   ~~12. Add spec for the TOML presence-capture path.~~ done — TOML configs are covered by pkg/config/merger_configs_test.go:161 (.golangci.toml merged alongside YAML/YML)
+10. Add spec: `--check` idempotence on a JSON config (unknown presence must stay converged).
+11. Consider a dedicated audit action name for cap convergence instead of generic `updated`.
+    ~~15. Consider a dedicated `enforce` merge-strategy constant instead of reusing `PreferDesired` rows.~~ routed to TODO_LIST Low Priority row: enforce merge-strategy constant <!-- fresh:skip: routed -->
+12. Run `nix build` + `nix flake check` + e2e-pin-matrix + coverage gate locally once, post-change (CI parity).
+13. Refresh the tool-own parity manifest description (the idempotency witness now includes the quote-normalized converged form).
+14. v1→v2 migrate path drops explicit zeros (its own omitempty types) — one-line note; configure heals it today.
+15. Release-note the fleet-visible diff noise: one configure pass per repo rewrites the file canonically (quote style) beyond the two cap lines.
+16. Run buildflow e2e to check findings-gate posture with the new code.
 
 **Existing TODO_LIST rows still open (referenced, not duplicated):**
 21. Delete the legacy imperative engine remnants (ADR-017 DoD).

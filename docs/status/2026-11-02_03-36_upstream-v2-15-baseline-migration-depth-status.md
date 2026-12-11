@@ -245,10 +245,10 @@ session.
 3. AGENTS.md: Where-to-Find-Detail item 6 (snapshot v2.14.0 → v2.15.0 +
    CI command), gotcha 20 append (migrate conversions complete),
    wrapcheck-2.13 fact + house fix.
-~~4. FEATURES.md: migrate-conversions row + v2.15.0-baseline row.~~ routed to TODO_LIST Low Priority row: FEATURES migrate-conversions and v2.15.0-baseline rows <!-- fresh:skip: routed -->
-5. TODO_LIST.md refresh: harvest items 1–50 below, close audit items done.
-6. Full suite: `ginkgo -r -p -race` (all 18 suites) after 1–5.
-7. `nix fmt` + confirm treefmt green on all touched files.
+   ~~4. FEATURES.md: migrate-conversions row + v2.15.0-baseline row.~~ routed to TODO_LIST Low Priority row: FEATURES migrate-conversions and v2.15.0-baseline rows <!-- fresh:skip: routed -->
+4. TODO_LIST.md refresh: harvest items 1–50 below, close audit items done.
+5. Full suite: `ginkgo -r -p -race` (all 18 suites) after 1–5.
+6. `nix fmt` + confirm treefmt green on all touched files.
    ~~8. `nix build` + `nix flake check` — the twice-skipped gate.~~ done — `nix build` + `nix flake check` ALL PASSED in the 06-08 successor report; `nix flake check` is a standing ci.yml push job
 
 **Migrate completeness (schema-verified, one PR each):**

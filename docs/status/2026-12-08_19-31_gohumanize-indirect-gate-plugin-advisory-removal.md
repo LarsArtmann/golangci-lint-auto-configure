@@ -162,15 +162,15 @@ The user asked two things: _"`~/projects/go-humanize-linter/` is my linter and n
 **Correctness / tests**
 
 1. Add a `pkg/finding` spec asserting `EvaluationToFindings` returns **only** deviation + suppressed findings when `Unsupported` is non-empty.
-~~2. Add an e2e spec that a fail-open probe (`BinaryKnown == nil`) never renders a retired record (`deadcode`, `golint`).~~ routed to TODO_LIST Low Priority row: Spec fail-open probe never renders a retired record <!-- fresh:skip: routed -->
-3. Add a swaggo direct-vs-indirect spec to `pkg/detection/detector_indirect_test.go`.
-4. Add a golden snapshot of `Desired(stockEnv()).EnableLinters` (and one for `--pragmatic`).
-5. Spec the single-line `require foo v1 // indirect` form (my fixture only writes require blocks).
-6. Spec `never-enable` + `--force-settings` interaction (does the settings strategy still emit settings for a never-enabled linter?).
-7. Spec `never-enable` + preset (`--preset house`) — presets bypass the priority filter but must not bypass never-enable.
-8. Run `ginkgo -r -p -race --skip-package=cmd/` and confirm green.
-~~9. Run `nix build` and `nix flake check`.~~ done — nix build and nix flake check green on e602079 in a clean clone (2026-12-09; 8 checks pass, x86_64-linux)
-~~10. Run `nix fmt` and commit any treefmt delta.~~ done — the treefmt check inside nix flake check is green on e602079 (2026-12-09); no treefmt delta to commit
+   ~~2. Add an e2e spec that a fail-open probe (`BinaryKnown == nil`) never renders a retired record (`deadcode`, `golint`).~~ routed to TODO_LIST Low Priority row: Spec fail-open probe never renders a retired record <!-- fresh:skip: routed -->
+2. Add a swaggo direct-vs-indirect spec to `pkg/detection/detector_indirect_test.go`.
+3. Add a golden snapshot of `Desired(stockEnv()).EnableLinters` (and one for `--pragmatic`).
+4. Spec the single-line `require foo v1 // indirect` form (my fixture only writes require blocks).
+5. Spec `never-enable` + `--force-settings` interaction (does the settings strategy still emit settings for a never-enabled linter?).
+6. Spec `never-enable` + preset (`--preset house`) — presets bypass the priority filter but must not bypass never-enable.
+7. Run `ginkgo -r -p -race --skip-package=cmd/` and confirm green.
+   ~~9. Run `nix build` and `nix flake check`.~~ done — nix build and nix flake check green on e602079 in a clean clone (2026-12-09; 8 checks pass, x86_64-linux)
+   ~~10. Run `nix fmt` and commit any treefmt delta.~~ done — the treefmt check inside nix flake check is green on e602079 (2026-12-09); no treefmt delta to commit
 
 **Behavioral decisions**
 11. Decide §g.2 (project-type detection on direct deps only).
@@ -213,7 +213,7 @@ The user asked two things: _"`~/projects/go-humanize-linter/` is my linter and n
 38. Add a CI job that runs the capability gate with a **custom** binary carrying gohumanize (the e2e spec currently auto-skips).
 39. Add a fail-open regression job that stubs an empty probe and runs `config verify` on the output.
 40. Assert in CI that no rule ID is referenced outside `pkg/finding` (dead-rule detection).
-41. Add a spec that every `RuleID*` constant has a documented repair or is explicitly advisory. **→ routed to TODO_LIST Low Priority row: RuleID* documented-repair spec <!-- fresh:skip: routed -->**
+41. Add a spec that every `RuleID*` constant has a documented repair or is explicitly advisory. __→ routed to TODO_LIST Low Priority row: RuleID_ documented-repair spec <!-- fresh:skip: routed -->_*
 
 **Longer-horizon**
 42. Unify `Enabled/Disabled/Unsupported/Suppressed/CycleSuppressed` into one `Recommendation{Name, Outcome, Reason}` slice.

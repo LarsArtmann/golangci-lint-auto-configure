@@ -255,78 +255,78 @@ lint gate clean of new findings, migration 44/44).
 16. Migration decision: `copyloopvar.ignore-alias` → `check-alias` has
     INVERTED semantics — decide drop-only (current) vs rename, document why.
     ~~21. Migration: `govet.check-shadowing` → `govet.enable: [shadow]`.~~ done at `ef60545`
-~~17. Migration: verify `staticcheck.go` → `run.go` is handled by `migrateRunSettings`; add a spec if not.~~ routed to TODO_LIST Low Priority row: staticcheck.go to run.go migration check <!-- fresh:skip: routed -->
-18. ~~Migration: `gocritic.settings.ruleguard.rules` `${configDir}` →
+    ~~17. Migration: verify `staticcheck.go` → `run.go` is handled by `migrateRunSettings`; add a spec if not.~~ routed to TODO_LIST Low Priority row: staticcheck.go to run.go migration check <!-- fresh:skip: routed -->
+17. ~~Migration: `gocritic.settings.ruleguard.rules` `${configDir}` →
     `${base-path}` rewrite. ~~ done at `ef60545`
-19. Migration: structural conversions (goconst.ignore-tests /
+18. Migration: structural conversions (goconst.ignore-tests /
     cyclop.skip-tests / asasalint.ignore-test → `linters.exclusions.rules`
     path rules) — currently the keys are just dropped; decide whether to
     generate the equivalent exclusion rule instead.
-20. ~~Add a spec pinning `forbidigo.forbid[].p` → `pattern` (step exists;
+19. ~~Add a spec pinning `forbidigo.forbid[].p` → `pattern` (step exists;
     untested). ~~ done at `80e450b`
-21. Consider surfacing the terminal successor (not the first hop) in the
+20. Consider surfacing the terminal successor (not the first hop) in the
     analyzer's "deprecated linter enabled" finding message.
-22. Verify audit-ledger projections for chain-collapse changes (remove+add
+21. Verify audit-ledger projections for chain-collapse changes (remove+add
     pairs) read sensibly via the `audit` subcommand; add an audit-vocabulary
     spec if needed.
-23. ~~Check the HTML report renders the corrected supersession reasons
+22. ~~Check the HTML report renders the corrected supersession reasons
     (report.templ untouched; finding reasons changed data-side). ~~ done — `pkg/report/report.templ` renders `change.Reason` verbatim with no supersession wording of its own, so the corrected reasons flow through data-side
-24. Add "audit the upstream changelog" as a standing step in
+23. Add "audit the upstream changelog" as a standing step in
     `docs/references/release-process.md`.
-25. Put a recurring upstream-audit cadence into TODO_LIST (next trigger:
+24. Put a recurring upstream-audit cadence into TODO_LIST (next trigger:
     golangci-lint v2.16.0).
-26. Deepen `scripts/validate_linter_data.go`: validate that every
+25. Deepen `scripts/validate_linter_data.go`: validate that every
     SupersessionReason cites the correct upstream version (data-integrity
     deepening).
-27. `docs/DOMAIN_LANGUAGE.md`: add "supersession chain", "terminal
+26. `docs/DOMAIN_LANGUAGE.md`: add "supersession chain", "terminal
     successor", "hop gating" terms.
-~~28. Document why the sweep runs in BOTH `NormalizeConfig` (phase one) and~~ done — documented at the convergeNormalizers doc comment: config-shape repairs live in NormalizeConfig in the fixer's persistence phase (pkg/linter/converge.go:183-187)
+    ~~28. Document why the sweep runs in BOTH `NormalizeConfig` (phase one) and~~ done — documented at the convergeNormalizers doc comment: config-shape repairs live in NormalizeConfig in the fixer's persistence phase (pkg/linter/converge.go:183-187)
     `convergeNormalizers` (phase two) and why chain resolution is idempotent
     across them.
-29. Review the v2.15.0 changelog's `errcheck 1.20→1.30` for new exclude-
+27. Review the v2.15.0 changelog's `errcheck 1.20→1.30` for new exclude-
     function defaults that might make our curated errcheck `exclude-functions`
     redundant (possible simplification).
-30. ~~Same for `wrapcheck 2.12→2.13`: any new default ignore-sigs affecting our
+28. ~~Same for `wrapcheck 2.12→2.13`: any new default ignore-sigs affecting our
     curated list. ~~ done at `ef60545`, `1cff856`
-31. `revive package-naming` breaking change (v2.11.0): we disable
+29. `revive package-naming` breaking change (v2.11.0): we disable
     `package-comments` in curated revive settings — verify no interaction
     with the new `package-naming` rule split.
-32. Consider adding `modernize` (v2.6.0 analyzer suite) to a preset or
+30. Consider adding `modernize` (v2.6.0 analyzer suite) to a preset or
     documenting why it stays recommendable-only.
-33. Check `funcorder`'s new `function` option (v2.12.0) — record is Disabled
+31. Check `funcorder`'s new `function` option (v2.12.0) — record is Disabled
     tier; confirm still correct.
-34. Record cross-project lessons in the crush-config repo (`lessons.md`):
+32. Record cross-project lessons in the crush-config repo (`lessons.md`):
     (a) auto-commit daemon makes HEAD a moving target — verify before
     worktree comparisons; (b) never triage multi-suite runs from truncated
     output.
-~~35. Save this session's upstream inventory (the 36-release digest) as `docs/research/golangci-lint-v2-changelog-audit-2026-11.md` so the next~~ routed to TODO_LIST Low Priority row: Save the 36-release upstream inventory digest <!-- fresh:skip: routed -->
+    ~~35. Save this session's upstream inventory (the 36-release digest) as `docs/research/golangci-lint-v2-changelog-audit-2026-11.md` so the next~~ routed to TODO_LIST Low Priority row: Save the 36-release upstream inventory digest <!-- fresh:skip: routed -->
     audit starts from data, not re-fetching.
-36. ~~Verify the markdownlint CI passes on the edited FEATURES.md/AGENTS.md/
+33. ~~Verify the markdownlint CI passes on the edited FEATURES.md/AGENTS.md/
     CHANGELOG.md (long table rows — line-length rule is disabled, should be
     fine, but confirm). ~~ done — the Markdown Lint workflow runs green on master (`gh run list --workflow markdownlint.yml`, 2026-12-06)
-37. ~~Confirm the CI schema-compat fixture
+34. ~~Confirm the CI schema-compat fixture
     (`pkg/constants/testdata/schema-fixture/.golangci.yml`) still verifies
     against v2.15.0's embedded schema (v2.15 embeds the JSON schema in the
     binary — `config verify` may validate differently than v2.14). ~~ done at `bec0a98`, `ef60545`
-38. ~~Decide whether `DefaultExclusionRules` should name `exhaustive` in the
+35. ~~Decide whether `DefaultExclusionRules` should name `exhaustive` in the
     test-file exclusion list given v2.15 made exhaustive a "slow" linter
     (fast/lint-speed implications). ~~ done — `exhaustive` is listed in the `_test\.go` exclusion rule (`DefaultExclusionRules`, `pkg/constants/config.go`)
-39. ~~Sweep `internal/cli` integration tests for hardcoded expectations about
+36. ~~Sweep `internal/cli` integration tests for hardcoded expectations about
     supersession reasons (message assertions may pin old wording). ~~ done — no `internal/cli` test pins supersession-reason wording (only `cmd_deprecated_test.go` touches deprecated linters, without reason strings)
-40. Consider surfacing "this linter was removed upstream with no replacement"
+37. Consider surfacing "this linter was removed upstream with no replacement"
     as a WARNING finding (not just a silent change) so users learn their
     config lost a check.
-41. ~~Add the corrected mappings to `expected_v2_full.yml` / migration
+38. ~~Add the corrected mappings to `expected_v2_full.yml` / migration
     testdata if any fixture carries the affected names (coverage check). ~~ done — no `pkg/migration/testdata/*.yml` fixture carries an affected name; the parity-corpus `deprecated-linters` and `exhaustivestruct-chain` fixtures pin the corrected mappings (`ef60545`)
-42. ~~Investigate BuildFlow's stale-binary finding replay (the 1m58s "failed"
+39. ~~Investigate BuildFlow's stale-binary finding replay (the 1m58s "failed"
     run vs 31s "passed" run on identical input) — file in the BuildFlow repo
     if reproducible. ~~ done — root cause recorded as AGENTS.md gotcha 32 (BuildFlow runs this repo's code in-process, pinned by its flake.lock; a stale binary reports phantom findings); nothing filed
-43. ~~Consider a CI job that runs the parity corpus against the matrix's NEWEST
+40. ~~Consider a CI job that runs the parity corpus against the matrix's NEWEST
     binary explicitly (currently parity uses whatever the test job installs). ~~ done at `ef60545`
-44. ~~housekeeping: `result`, `result-1`...`result-5`, `bin`, `coverage`,
+41. ~~housekeeping: `result`, `result-1`...`result-5`, `bin`, `coverage`,
     `coverprofile.out`, `golangci-lint-auto-configure`, `test.golangci.yml`
     at repo root — untracked build artifacts; check .gitignore coverage. ~~ done — verified by `git check-ignore`: `result`, `result-*`, `bin`, `coverage`, `coverprofile.out` and the root binary are ignored (`.gitignore`); `test.golangci.yml` is a tracked, CI-schema-verified fixture
-45. After the next release: verify `go get` + module proxy + Docker backfill
+42. After the next release: verify `go get` + module proxy + Docker backfill
     per the release checklist (v0.12.0 follow-through).
 
 ## g) Questions I cannot answer myself
