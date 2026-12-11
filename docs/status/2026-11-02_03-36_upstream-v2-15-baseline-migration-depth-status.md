@@ -1,7 +1,7 @@
 # Session Status: Upstream v2.15.0 Baseline — Migration Depth, Pin Bumps, Chain Fixture
 
 > **Scope:** This session only — the resumption of
-> `docs/status/2026-11-02_00-03_upstream-v2-audit-full-support-sweep-status.md`
+> `docs/status/archived/.md`
 > (the v2.0.0→v2.15.0 audit). That audit found and fixed supersession data,
 > chain collapse, and two v2.15.0 breakages. This session executed the
 > follow-up backlog that needed no user decision.
@@ -322,7 +322,7 @@ pattern for consumers.
 ExpectedGolangCILintVersion together" checklist entry.
 44. AGENTS.md gotcha candidate: wrapcheck 2.13 in-module cross-package
 flagging + house fix.
-~~45. Cross-link this report ↔ the 00-18 telemetry report (shared files:~~ done — the cross-link exists: the report opens with a Concurrent-session note citing docs/status/2026-11-02_00-18 (report lines 9-10)
+~~45. Cross-link this report ↔ the 00-18 telemetry report (shared files:~~ done — the cross-link exists: the report opens with a Concurrent-session note citing docs/status/archived/ (report lines 9-10)
 `.golangci.yml`, `commands.go`, `TODO_LIST.md`).
 46. docs/status/README.md index: add this report.
 47. After telemetry lands: lint their files green (the 12 findings) —

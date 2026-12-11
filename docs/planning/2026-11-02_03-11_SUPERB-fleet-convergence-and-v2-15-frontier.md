@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-02 03:11
 **Trigger:** "Let's figure out what we should really do! 20%/4%/1% breakdown + comprehensive plan + micro breakdown + mermaid graph + commit & push."
-**Source inputs:** `TODO_LIST.md` (2026-11-02 fifth-sweep edition, 18 open rows — every row re-verified against the tree during the sweep), the 2026-11-02 upstream-v2-audit report's f-section (`docs/status/2026-11-02_00-03…md`), the 2026-10-17 release/incident reports' harvested rows, and the fifth-sweep session's own fallout (`docs/status/2026-11-02_01-19…md` §f).
+**Source inputs:** `TODO_LIST.md` (2026-11-02 fifth-sweep edition, 18 open rows — every row re-verified against the tree during the sweep), the 2026-11-02 upstream-v2-audit report's f-section (`docs/status/2026-11-02_00-03…md`), the 2026-10-17 release/incident reports' harvested rows, and the fifth-sweep session's own fallout (`docs/status/archived/2026-11-02_01-19…md` §f).
 
 **Concurrent-session boundary:** the 00:29 OTEL/audit-coverage plan (M1–M10: red-master schema-gate fix, `pkg/telemetry`, audit-ledger coverage, flag-error exit codes, its own docs+gates+push) is IN FLIGHT right now (`pkg/telemetry/`, `internal/cli/*`, `pkg/migration/*` dirty in the tree). This plan does **not** touch those files or re-dispatch that work; execution order below starts after their master-green fix lands (dependency D0).
 

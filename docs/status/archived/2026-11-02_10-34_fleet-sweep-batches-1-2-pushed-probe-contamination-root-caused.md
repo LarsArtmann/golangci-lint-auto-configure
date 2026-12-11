@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-11 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # Status: Fleet Convergence — T3/T11/T12-clarity landed, fleet sweep 20+3 repos pushed (batch 2 of 10), probe-contamination root cause found
 
 **Date:** 2026-11-02 10:34

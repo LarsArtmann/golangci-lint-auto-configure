@@ -79,11 +79,15 @@ standing rule (established 2026-09-14, pareto plan T26.4):
 1. **Write** a report at the end of any session that ships or decides
    something worth recording; its open residue goes into `TODO_LIST.md`
    immediately (harvest-at-creation).
-2. **Resolve** a report once nothing in it is open: add a top annotation
-   blockquote stating each open item's fate (shipped / routed to ROADMAP /
-   consciously dropped), then `git mv` to `../archive/status/` and remove its
-   row from the index below. Verify stale claims before annotating — a report
-   saying "X is broken" is not evidence that X is still broken.
+2. **Resolve** a report once nothing in it is open: resolve every item
+   inline (struck with evidence, routed to a living-doc row, or an explicit
+   Won't-implement / NOT-DO), then `git mv` to `archived/` and remove its row
+   from the index below. `docs-gates archive .` adds the
+   `> **Live remainder:**` banner and does the move once a report carries zero
+   open items; record the file in `archived/MANIFEST.md`. (Reports archived
+   before 2026-11 live in [`../archive/status/`](../archive/status/).)
+   Verify stale claims before annotating — a report saying "X is broken" is
+   not evidence that X is still broken.
 3. **Sweep** `docs/status/` at least quarterly, or whenever live reports
    exceed ~15, whichever comes first. The sweep is mechanical: for each
    report, re-verify open claims, annotate, archive.
@@ -91,6 +95,17 @@ standing rule (established 2026-09-14, pareto plan T26.4):
    historical text stays as written.
 
 ---
+
+**Sixth sweep (2026-12-09 → 12-11, docs-health pass):** every open §f item
+in the live corpus was re-verified against code, CI runs and sibling repos and
+closed inline (done with a cited path/hash/run, routed to a TODO_LIST/ROADMAP
+row with `<!-- fresh:skip: routed -->`, or an honest Won't-implement / NOT-DO);
+`freshness --audit-all` is FRESH over all 24 reports. Ten fully-resolved
+reports were moved to [`archived/`](archived/) (manifest:
+[`archived/MANIFEST.md`](archived/MANIFEST.md)). The 14 reports listed below
+stay live: each still carries bare §f rows that were never re-verified
+one-by-one (their token-matched items count as harvested, not as resolved), so
+they are the next sweep's input, not archive candidates yet.
 
 ## Live Reports by Theme
 
@@ -103,23 +118,16 @@ numbered item struck, routed, or consciously declined) and archived to
 
 | Date       | Report                                                        | Key Outcome                                                                      |
 | ---------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 2026-10-11 | `19-39_gci-removed-from-formatter-force-enable-stack`         | gci dropped from CoreFormatters/house                                            |
-| 2026-10-13 | `16-02_noinlineerr-force-disabled-across-go-appkit`           | noinlineerr forced disabled fleet-wide                                           |
 | 2026-10-13 | `17-22_buildflow-gate-errors-fixed-standing-warnings-triaged` | Gate errors fixed; 7 warning classes triaged                                     |
 | 2026-10-13 | `17-50_exclusion-sweep-status-and-self-review`                | Exclusion-rules deprecation sweep shipped                                        |
 | 2026-10-14 | `14-59_declarative-reconciler-execution-status`               | ADR-017 reconciler P1–P4                                                         |
-| 2026-10-14 | `16-32_declarative-reconciler-p5-closeout-through-p8`         | P5–P8 closeout                                                                   |
 | 2026-10-14 | `18-34_legacy-engine-and-compat-view-deletion`                | Legacy engine deleted; reconciler is the only engine                             |
 | 2026-10-16 | `19-46_issue-15-capability-gate-session-closeout`             | Capability probe gates recommendations on the pinned binary                      |
 | 2026-10-16 | `22-50_always-zero-issue-caps-status-and-self-review`         | Issue caps always converge to 0                                                  |
 | 2026-10-17 | `04-16_buildflow-finding-gate-incident-fix`                   | mergeNormalizerChanges union fix (check/apply drift dead)                        |
 | 2026-10-17 | `06-04_v0.11.0-release-and-buildflow-pin-bump-status`         | v0.11.0 shipped; cosign pinned; BuildFlow pin bumped                             |
 | 2026-11-02 | `00-03_upstream-v2-audit-full-support-sweep-status`           | Upstream v2 audit: full linter-support sweep                                     |
-| 2026-11-02 | `00-18_audit-invocations-cqrs-otel-self-review`               | Audit invocations + CQRS/OTel self-review                                        |
-| 2026-11-02 | `01-19_docs-health-fifth-sweep-all-2026-0x-resolved`          | Fifth docs-health sweep: 32 files resolved + archived, living docs rehabilitated |
-| 2026-11-02 | `03-10_SUPERB-otel-execution-mid-flight-status`               | OTEL execution interrupted mid-M4 (M2-M4 done, M5-M10 open)                      |
 | 2026-11-02 | `03-36_upstream-v2-15-baseline-migration-depth-status`        | v2.15 baseline, migrate depth, chain fixture (interrupted session)               |
-| 2026-11-02 | `06-09_fleet-convergence-d0-green-t1-t2-landed-t3-mid-flight` | Fleet-convergence execution: D0 green, T1/T2 landed, T3 mid-flight               |
 
 ### Plugin Linters & Recommendation Hygiene (2026-12)
 

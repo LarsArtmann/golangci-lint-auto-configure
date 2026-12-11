@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-11 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # Fleet Convergence Sweep — Batches 1–10 Complete (143 Eligible Repos)
 
 **Date**: 2026-11-02 (session continuing 2026-11-02_10-34 report)
@@ -94,6 +99,12 @@ for d in /home/lars/projects/*/; do git -C "$d" pull --ff-only 2>/dev/null | gre
 Not executed by this session: local working copies are the user's state, and
 the auto-commit daemons may hold uncommitted work (memo protocol keeps
 execution surface on the GitHub side).
+
+> **Residue (2026-12-11 docs-health pass):** the local catch-up is still owed
+> and tracked in `TODO_LIST.md` (rows "Sweep the 32 skip-listed sibling repos"
+> and "`scripts/fleet-catchup.sh`"). Not executed here: local working copies are
+> the user's state. This report has no forward-looking item list; its tables are
+> result ledgers (marked `check-rows:ledger`).
 
 ## Audit-ledger story (F25)
 

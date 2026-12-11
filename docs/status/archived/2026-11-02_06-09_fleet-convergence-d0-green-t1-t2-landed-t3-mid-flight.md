@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-11 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # Status: Fleet-Convergence Execution — D0 Green, T1/T2 Landed, T3 Mid-Flight
 
 > **Scope:** This session only — executing the fleet-convergence plan of

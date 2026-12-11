@@ -3,7 +3,7 @@
 **Date:** 2026-11-02 00:29
 **Trigger:** "Make everything superb! + We should support optional OTEL support."
 **Source inputs:** 2026-11-02 audit session (invocations/CQRS-ES/OTEL) + its self-review
-report (`docs/status/2026-11-02_00-18_audit-invocations-cqrs-otel-self-review.md`) +
+report (`docs/status/archived/2026-11-02_00-18_audit-invocations-cqrs-otel-self-review.md`) +
 live repo/CI verification during planning.
 
 ## Goal

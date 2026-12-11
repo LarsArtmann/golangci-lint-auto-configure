@@ -102,7 +102,7 @@ schema heals of pre-existing v1-era keys (wrapcheck `defaultSuffixes`,
 forbidigo `p:`, `analyze_types`, gomodguard v1 shapes, exhaustive reshapes…)
 — none were tool-emitted, so NONE entered the map (policy held). They were
 healed by manual `fix(config)` commits, inventoried in
-`docs/status/2026-11-02_13-12_fleet-sweep-complete-143-repos.md`.
+`docs/status/archived/2026-11-02_13-12_fleet-sweep-complete-143-repos.md`.
 
 The alternative scope (auto-healing upstream-renamed keys like the v2.15
 exhaustive reshapes) would duplicate golangci-lint's own config migration and

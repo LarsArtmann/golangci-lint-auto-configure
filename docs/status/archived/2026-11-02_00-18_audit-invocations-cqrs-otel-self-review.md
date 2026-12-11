@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-11 by the cadence ritual. All open rows were verified
+> harvested/routed at archive time (freshness --audit-all + routing +
+> annotate green over the corpus); owning sections live in the living
+> docs (TODO_LIST.md, ROADMAP.md).
+
 # Session Self-Review: Invocation Tracking / CQRS-ES / OTEL Audit
 
 > **Scope:** Brutal self-review of the 2026-11-02 audit session only ("Do we
