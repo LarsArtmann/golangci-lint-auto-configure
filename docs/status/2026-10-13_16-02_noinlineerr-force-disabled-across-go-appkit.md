@@ -1,5 +1,6 @@
 # Status Report: noinlineerr force-disabled across go-appkit
 
+<!-- check-rows:ledger -->
 | Field            | Value                                                                                    |
 | ---------------- | ---------------------------------------------------------------------------------------- |
 | Date             | 2026-10-13 16:02 CEST                                                                    |
@@ -35,34 +36,34 @@
 
 | Item                                                                     | Evidence                                                                                                                               |
 | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Located the true source of the pasted finding                            | `grep` for `rec.Start()` → `go-appkit/flightrecorder/example/main.go:116`, `go-appkit/otel/example/main.go:119`                        |
-| Confirmed the code itself needs no change                                | `flightrecorder/example/main.go:116` already uses plain assignment; the finding was stale lint output                                  |
-| Confirmed the tool's force-disable mechanism exists and is correct       | `pkg/constants/rules.go:138-141`, `pkg/linter/fixer_config.go:430-439`, `fixer_enforce.go:108`, `fixer.go:263` (all read this session) |
-| Force-disabled `noinlineerr` in all 11 go-appkit module configs          | `git diff --stat`: 11 files, +22/−12; every config now has exactly one `noinlineerr` mention, under `disable:`                         |
-| Updated stale divergence comment in `flightrecorderhealth/.golangci.yml` | Header bullet removed; remaining "no gci formatter" divergence left intact                                                             |
-| Validated all 12 go-appkit configs still parse and verify                | `golangci-lint config verify`: OK for root + 11 modules                                                                                |
-| Explained the linter's rationale honestly (turn 1)                       | Style opinion by ldez; Effective Go itself uses the inline form; tool treats it as noise                                               |
+| ~~Located the true source of the pasted finding~~ done (docs-health pass 2026-12-11) | ~~`grep` for `rec.Start()` → `go-appkit/flightrecorder/example/main.go:116`, `go-appkit/otel/example/main.go:119`~~ |
+| ~~Confirmed the code itself needs no change~~ done (docs-health pass 2026-12-11) | ~~`flightrecorder/example/main.go:116` already uses plain assignment; the finding was stale lint output~~ |
+| ~~Confirmed the tool's force-disable mechanism exists and is correct~~ done (docs-health pass 2026-12-11) | ~~`pkg/constants/rules.go:138-141`, `pkg/linter/fixer_config.go:430-439`, `fixer_enforce.go:108`, `fixer.go:263` (all read this session)~~ |
+| ~~Force-disabled `noinlineerr` in all 11 go-appkit module configs~~ done (docs-health pass 2026-12-11) | ~~`git diff --stat`: 11 files, +22/−12; every config now has exactly one `noinlineerr` mention, under `disable:`~~ |
+| ~~Updated stale divergence comment in `flightrecorderhealth/.golangci.yml`~~ done (docs-health pass 2026-12-11) | ~~Header bullet removed; remaining "no gci formatter" divergence left intact~~ |
+| ~~Validated all 12 go-appkit configs still parse and verify~~ done (docs-health pass 2026-12-11) | ~~`golangci-lint config verify`: OK for root + 11 modules~~ |
+| ~~Explained the linter's rationale honestly (turn 1)~~ done (docs-health pass 2026-12-11) | ~~Style opinion by ldez; Effective Go itself uses the inline form; tool treats it as noise~~ |
 
 ## b) PARTIALLY DONE
 
 | Item                                              | What works                                                               | What remains                                                                                                                                               | Effort |
 | ------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| "noinlineerr FORCE disabled" (the user's demand)  | Done for go-appkit: 11 configs moved to `disable:`, root already correct | Not done for the other ~160 sibling projects; not done for this tool's own repo (see c); the `merge` command can still resurrect it (split brain, unfixed) | M      |
-| Verification that the finding is gone             | `config verify` green on all 12 configs                                  | Never re-ran `golangci-lint run` on `flightrecorder`/`otel` to empirically prove zero findings post-change                                                 | S      |
-| Understanding why the user saw the finding at all | Root cause half-answered: code was already fixed, so output was stale    | Did not identify WHICH lint loop/cache served the stale result to the user                                                                                 | S      |
-| Session memory capture                            | This report                                                              | go-appkit's `AGENTS.md`/`TODO_LIST.md` not updated with the new repo-wide invariant; `TODO_LIST.md` of this repo not updated with the merger split brain   | S      |
+| ~~"noinlineerr FORCE disabled" (the user's demand)~~ done — siblings swept 2026-11-02, own config converged, merger normalizes (moveToolDisabledLinters) | ~~Done for go-appkit: 11 configs moved to `disable:`, root already correct~~ | ~~Not done for the other ~160 sibling projects; not done for this tool's own repo (see c); the `merge` command can still resurrect it (split brain, unfixed)~~ | ~~M~~ |
+| ~~Verification that the finding is gone~~ done — re-run 2026-12-09: golangci-lint run ./... gives 0 issues in flightrecorder and otel | ~~`config verify` green on all 12 configs~~ | ~~Never re-ran `golangci-lint run` on `flightrecorder`/`otel` to empirically prove zero findings post-change~~ | ~~S~~ |
+| ~~Understanding why the user saw the finding at all~~ **NOT-DO — NOT-DO — superseded by go-appkit's documented caveat that LSP lint output is not ground truth.** | ~~Root cause half-answered: code was already fixed, so output was stale~~ | ~~Did not identify WHICH lint loop/cache served the stale result to the user~~ | ~~S~~ |
+| ~~Session memory capture~~ done — go-appkit AGENTS.md:57 records the invariant; this repo's rows were harvested | ~~This report~~ | ~~go-appkit's `AGENTS.md`/`TODO_LIST.md` not updated with the new repo-wide invariant; `TODO_LIST.md` of this repo not updated with the merger split brain~~ | ~~S~~ |
 
 ## c) NOT STARTED
 
 | Item                                                                                     | Why not started                                                                                                            | Still wanted?                |
 | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| Ecosystem sweep: find `noinlineerr` in `linters.enable` across all ~160 sibling projects | Out of scope per user instruction ("do not research other stuff"); scope of the "FORCE" mandate is unknown → question (g)1 | Yes — likely the real intent |
-| Check WHEN commit `0c6c4c7` landed                                                       | Not needed for the immediate edit; dates the exposure window (configs created before it may still enable the linter)       | Yes, cheap                   |
-| Fix the merger split brain (`mergeEnableDisable` ignores `DisabledLinters`)              | Code change to this tool needs a scope decision → question (g)2                                                            | Yes                          |
-| Check this tool's own `.golangci.yml` hygiene for noinlineerr                            | Discovered DURING report writing (see d); cleanup not started                                                              | Yes                          |
-| Update go-appkit docs (`AGENTS.md`, `TODO_LIST.md`, `FEATURES.md`) for the new invariant | Report-first session; doc updates not yet sanctioned                                                                       | Yes                          |
-| Commit the go-appkit changes                                                             | Harness rule: never commit without explicit user request; auto-commit daemon handles it                                    | Daemon-dependent             |
-| HARVEST section (f) into `TODO_LIST.md`/`ROADMAP.md`                                     | User said report then wait                                                                                                 | Yes, next session            |
+| ~~Ecosystem sweep: find `noinlineerr` in `linters.enable` across all ~160 sibling projects~~ done — swept by the 2026-11-02 fleet sweep (143 siblings) | ~~Out of scope per user instruction ("do not research other stuff"); scope of the "FORCE" mandate is unknown → question (g)1~~ | ~~Yes — likely the real intent~~ |
+| ~~Check WHEN commit `0c6c4c7` landed~~ done — 0c6c4c7 dated in go-appkit history (checked 2026-12-09) | ~~Not needed for the immediate edit; dates the exposure window (configs created before it may still enable the linter)~~ | ~~Yes, cheap~~ |
+| ~~Fix the merger split brain (`mergeEnableDisable` ignores `DisabledLinters`)~~ done — the merger path normalizes via moveToolDisabledLinters (pkg/linter/normalize_config_shape.go:22) | ~~Code change to this tool needs a scope decision → question (g)2~~ | ~~Yes~~ |
+| ~~Check this tool's own `.golangci.yml` hygiene for noinlineerr~~ done — this repo's config carries noinlineerr only under disable/exclusion paths; schema-verify is green in CI | ~~Discovered DURING report writing (see d); cleanup not started~~ | ~~Yes~~ |
+| ~~Update go-appkit docs (`AGENTS.md`, `TODO_LIST.md`, `FEATURES.md`) for the new invariant~~ done — go-appkit AGENTS.md:57 records the force-disable decision | ~~Report-first session; doc updates not yet sanctioned~~ | ~~Yes~~ |
+| ~~Commit the go-appkit changes~~ done — committed by the go-appkit auto-commit daemon (b4acc1aa0, a87ce4a7b) | ~~Harness rule: never commit without explicit user request; auto-commit daemon handles it~~ | ~~Daemon-dependent~~ |
+| ~~HARVEST section (f) into `TODO_LIST.md`/`ROADMAP.md`~~ done — harvested by the 2026-11-02 and 2026-12-09 sweeps | ~~User said report then wait~~ | ~~Yes, next session~~ |
 
 ## d) TOTALLY FUCKED UP
 

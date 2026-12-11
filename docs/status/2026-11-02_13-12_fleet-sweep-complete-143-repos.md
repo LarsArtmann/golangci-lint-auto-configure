@@ -6,6 +6,7 @@
 
 ## Final Totals
 
+<!-- check-rows:ledger -->
 | Bucket                    | Count | Detail                                                      |
 | ------------------------- | ----- | ----------------------------------------------------------- |
 | Eligible repos            | 143   | skips.txt documents the 32 exclusions with reasons          |

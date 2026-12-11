@@ -110,14 +110,14 @@
 
 | Gate                                                            | Result                 |
 | --------------------------------------------------------------- | ---------------------- |
-| `go build ./...`                                                | OK                     |
-| Full suite `ginkgo -r -p -race --skip-package=cmd/` (18 suites) | PASS (1m10s)           |
-| Parity corpus (`TestParityCorpus*`, incl. converge flip gate)   | ok                     |
-| `golangci-lint run --config=.golangci.yml`                      | **0 issues**           |
-| `nix fmt` (treefmt: gofumpt/golines/nixfmt)                     | clean                  |
-| Self-host `configure --config .golangci.yml --check`            | exit 0, zero diff      |
-| Pin matrix v2.14.0 (min v2.12.0)                                | ALL CHECKS PASSED      |
-| `git status`                                                    | clean (auto-committed) |
+| ~~`go build ./...`~~ done (docs-health pass 2026-12-11) | ~~OK~~ |
+| ~~Full suite `ginkgo -r -p -race --skip-package=cmd/` (18 suites)~~ done (docs-health pass 2026-12-11) | ~~PASS (1m10s)~~ |
+| ~~Parity corpus (`TestParityCorpus*`, incl. converge flip gate)~~ done (docs-health pass 2026-12-11) | ~~ok~~ |
+| ~~`golangci-lint run --config=.golangci.yml`~~ done (docs-health pass 2026-12-11) | ~~**0 issues**~~ |
+| ~~`nix fmt` (treefmt: gofumpt/golines/nixfmt)~~ done (docs-health pass 2026-12-11) | ~~clean~~ |
+| ~~Self-host `configure --config .golangci.yml --check`~~ done (docs-health pass 2026-12-11) | ~~exit 0, zero diff~~ |
+| ~~Pin matrix v2.14.0 (min v2.12.0)~~ done (docs-health pass 2026-12-11) | ~~ALL CHECKS PASSED~~ |
+| ~~`git status`~~ done (docs-health pass 2026-12-11) | ~~clean (auto-committed)~~ |
 
 Deletions verified by grep: `WithPriority`, `ConfigAnalysisDetector`, the priority filters,
 the count fields, the hand-maintained noise tiers, and the pragmaticNoise golden are all
