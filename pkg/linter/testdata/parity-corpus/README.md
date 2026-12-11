@@ -19,20 +19,20 @@ phase must keep this corpus green until its intentional, documented flip.
 
 ## Fixtures
 
-| Fixture                 | Exercises                                                                  |
-| ----------------------- | -------------------------------------------------------------------------- |
-| `bare-minimal`          | default enable-set rendering, formatter injection, run/issues/output defaults |
-| `typical`               | partial enables, respected disable (no sidecar), preserved settings, old run.go untouched |
-| `deprecated-linters`    | deprecation replacement migration + settings-block porting + bad-key rename |
+| Fixture                  | Exercises                                                                                                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
+| `bare-minimal`           | default enable-set rendering, formatter injection, run/issues/output defaults                                          |
+| `typical`                | partial enables, respected disable (no sidecar), preserved settings, old run.go untouched                              |
+| `deprecated-linters`     | deprecation replacement migration + settings-block porting + bad-key rename                                            |
 | `exhaustivestruct-chain` | supersession-chain collapse (exhaustivestruct → exhaustruct → exhaustruct_v5 in one run) + settings ported across hops |
-| `bad-settings-keys`     | KnownBadSettingsKeys self-heal (`goconst.min-length` → `min-len`)          |
-| `overspecified-run-go`  | run.go rescue (repair + `rescued-run-go` audit entry)                      |
-| `redundant-formatters`  | gofmt/golines redundancy removal, exclusion-rule merge + linter rename     |
-| `enforced-sidecar`      | anti-gaming re-enable of unjustified disables (sidecar present)            |
-| `never-enable-sidecar`  | never-enable overlay wins over enforcement; suppression audited            |
-| `pragmatic`             | `--pragmatic` gate with all four noise linters enabled                     |
-| `tool-own`              | this repo's own config at corpus creation; converged-config idempotency witness |
-| `schema-fixture`        | every curated default at once (copy of the constants schema fixture)       |
+| `bad-settings-keys`      | KnownBadSettingsKeys self-heal (`goconst.min-length` → `min-len`)                                                      |
+| `overspecified-run-go`   | run.go rescue (repair + `rescued-run-go` audit entry)                                                                  |
+| `redundant-formatters`   | gofmt/golines redundancy removal, exclusion-rule merge + linter rename                                                 |
+| `enforced-sidecar`       | anti-gaming re-enable of unjustified disables (sidecar present)                                                        |
+| `never-enable-sidecar`   | never-enable overlay wins over enforcement; suppression audited                                                        |
+| `pragmatic`              | `--pragmatic` gate with all four noise linters enabled                                                                 |
+| `tool-own`               | this repo's own config at corpus creation; converged-config idempotency witness                                        |
+| `schema-fixture`         | every curated default at once (copy of the constants schema fixture)                                                   |
 
 ## Manifest fields
 
