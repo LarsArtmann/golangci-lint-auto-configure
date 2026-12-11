@@ -75,6 +75,7 @@ var _ = Context("install-hook command", func() {
 
 	It("creates the hooks directory when git kept only the sample dir", func() {
 		binaryPath := buildBinary()
+
 		Expect(os.RemoveAll(filepath.Join(testDir, ".git", "hooks"))).To(Succeed())
 
 		cmd := exec.Command("git", "init", testDir)

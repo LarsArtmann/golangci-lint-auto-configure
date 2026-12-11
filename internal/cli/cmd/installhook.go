@@ -113,6 +113,7 @@ func createHookExclusive(hookPath, content string) error {
 	if err != nil {
 		return err
 	}
+
 	stagedPath := staged.Name()
 	defer os.Remove(stagedPath)
 
