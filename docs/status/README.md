@@ -116,18 +116,18 @@ numbered item struck, routed, or consciously declined) and archived to
 
 ### Declarative Reconciler & v0.11.0 Era (2026-10 → 11)
 
-| Date       | Report                                                        | Key Outcome                                                                      |
-| ---------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 2026-10-13 | `17-22_buildflow-gate-errors-fixed-standing-warnings-triaged` | Gate errors fixed; 7 warning classes triaged                                     |
-| 2026-10-13 | `17-50_exclusion-sweep-status-and-self-review`                | Exclusion-rules deprecation sweep shipped                                        |
-| 2026-10-14 | `14-59_declarative-reconciler-execution-status`               | ADR-017 reconciler P1–P4                                                         |
-| 2026-10-14 | `18-34_legacy-engine-and-compat-view-deletion`                | Legacy engine deleted; reconciler is the only engine                             |
-| 2026-10-16 | `19-46_issue-15-capability-gate-session-closeout`             | Capability probe gates recommendations on the pinned binary                      |
-| 2026-10-16 | `22-50_always-zero-issue-caps-status-and-self-review`         | Issue caps always converge to 0                                                  |
-| 2026-10-17 | `04-16_buildflow-finding-gate-incident-fix`                   | mergeNormalizerChanges union fix (check/apply drift dead)                        |
-| 2026-10-17 | `06-04_v0.11.0-release-and-buildflow-pin-bump-status`         | v0.11.0 shipped; cosign pinned; BuildFlow pin bumped                             |
-| 2026-11-02 | `00-03_upstream-v2-audit-full-support-sweep-status`           | Upstream v2 audit: full linter-support sweep                                     |
-| 2026-11-02 | `03-36_upstream-v2-15-baseline-migration-depth-status`        | v2.15 baseline, migrate depth, chain fixture (interrupted session)               |
+| Date       | Report                                                        | Key Outcome                                                        |
+| ---------- | ------------------------------------------------------------- | ------------------------------------------------------------------ |
+| 2026-10-13 | `17-22_buildflow-gate-errors-fixed-standing-warnings-triaged` | Gate errors fixed; 7 warning classes triaged                       |
+| 2026-10-13 | `17-50_exclusion-sweep-status-and-self-review`                | Exclusion-rules deprecation sweep shipped                          |
+| 2026-10-14 | `14-59_declarative-reconciler-execution-status`               | ADR-017 reconciler P1–P4                                           |
+| 2026-10-14 | `18-34_legacy-engine-and-compat-view-deletion`                | Legacy engine deleted; reconciler is the only engine               |
+| 2026-10-16 | `19-46_issue-15-capability-gate-session-closeout`             | Capability probe gates recommendations on the pinned binary        |
+| 2026-10-16 | `22-50_always-zero-issue-caps-status-and-self-review`         | Issue caps always converge to 0                                    |
+| 2026-10-17 | `04-16_buildflow-finding-gate-incident-fix`                   | mergeNormalizerChanges union fix (check/apply drift dead)          |
+| 2026-10-17 | `06-04_v0.11.0-release-and-buildflow-pin-bump-status`         | v0.11.0 shipped; cosign pinned; BuildFlow pin bumped               |
+| 2026-11-02 | `00-03_upstream-v2-audit-full-support-sweep-status`           | Upstream v2 audit: full linter-support sweep                       |
+| 2026-11-02 | `03-36_upstream-v2-15-baseline-migration-depth-status`        | v2.15 baseline, migrate depth, chain fixture (interrupted session) |
 
 ### Plugin Linters & Recommendation Hygiene (2026-12)
 
