@@ -29,6 +29,7 @@ them).
 keys that the convergence push made visible. Each got a surgical `fix(config)`
 commit. The recipe inventory, for KnownBadSettingsKeys deliberation (F73):
 
+<!-- check-rows:ledger -->
 | Repo                    | Violation → fix                                                                                                                                                                              |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | blog                    | wrapcheck `defaultSuffixes` (no v2 successor) → dropped                                                                                                                                      |
