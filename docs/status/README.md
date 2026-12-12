@@ -134,3 +134,9 @@ numbered item struck, routed, or consciously declined) and archived to
 | Date       | Report                                                   | Key Outcome                                                                                                                                                  |
 | ---------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 2026-12-08 | `19-31_gohumanize-indirect-gate-plugin-advisory-removal` | Indirect deps no longer recommend plugin linters; repair-less finding removed; never-enable finally gates the renderer; retired v1 records never recommended |
+
+### BuildFlow, CI Hygiene & Session Repair (2026-12)
+
+| Date       | Report                                                | Key Outcome                                                                                                   |
+| ---------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 2026-12-12 | `04-08_buildflow-full-run-ci-regressions-self-review` | Full-mode exit-75 run triaged; 3 self-inflicted CI regressions fixed + verified; govulncheck open; self-review |
