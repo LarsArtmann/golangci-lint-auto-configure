@@ -325,7 +325,7 @@ linters:
           - wrapcheck
           - noinlineerr
           - funcorder
-      - path: pkg/linter/analyzer\.go
+      - path: pkg/linter/analyzer(_output)?\.go
         linters:
           - wrapcheck
           - noinlineerr
@@ -341,7 +341,7 @@ linters:
       - path: pkg/config/loader\.go
         linters:
           - tagliatelle
-      - path: pkg/linter/analyzer\.go
+      - path: pkg/linter/analyzer(_output)?\.go
         linters:
           - tagliatelle
       - path: internal/cli/cmd/
@@ -370,7 +370,7 @@ linters:
       - path: pkg/linter/fixer\.go
         linters:
           - funlen
-      - path: internal/cli/cmd_validate\.go
+      - path: internal/cli/cmd_validate(_output)?\.go
         linters:
           - funlen
       - path: pkg/linter/fixer_config\.go
