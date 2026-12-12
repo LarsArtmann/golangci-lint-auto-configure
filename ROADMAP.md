@@ -166,6 +166,14 @@ answering is a 5-minute read per memo:
   publish (create the tap repos, flip the flags, own the first cask), or
   delete the dead blocks? Deciding also cleans up the release-page footer,
   which still advertises the non-working install methods.
+- **BuildFlow posture** (2026-12-12 report §g.1): the repo deliberately has no
+  `.buildflow.yml` (gotcha 31(f): invoke with `CGO_ENABLED=1`), but the
+  2026-12-11 session hit three BuildFlow-side papercuts — a false-green
+  golangci-lint step, SQLITE_BUSY-eaten run records breaking `--failed-only`,
+  and steps ignoring `.lychee.toml`/history exclusions. Add a minimal
+  `.buildflow.yml` (env pin + `fail_on` policy + explicit excludes) even
+  though it duplicates provider defaults, or keep these as BuildFlow-repo
+  work behind the consolidated TODO_LIST row?
 
 ---
 
