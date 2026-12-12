@@ -107,7 +107,9 @@ var RegisteredCodes = map[string]bool{
 	"golangci_lint.convert_issue": true,
 	"golangci_lint.parse_json":    true,
 	// hook
-	"hook.write": true,
+	"hook.publish": true,
+	"hook.stage":   true,
+	"hook.write":   true,
 	// linter
 	"linter.fmt_failed":       true,
 	"linter.priority.invalid": true,
