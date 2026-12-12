@@ -114,3 +114,4 @@ cython_debug/
 .coverage
 htmlcov/
 # <<< buildflow-managed (.gitignore) <<<
+.docs-gates-preflight.json
