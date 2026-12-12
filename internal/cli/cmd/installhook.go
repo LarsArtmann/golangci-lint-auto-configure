@@ -106,12 +106,12 @@ const (
 
 func createHookExclusive(hookPath, content string) error {
 	if err := os.MkdirAll(filepath.Dir(hookPath), hookDirPermission); err != nil {
-		return err
+		return apperrors.WrapClassified(err, "hook.stage", "create hooks directory")
 	}
 
 	staged, err := os.CreateTemp(filepath.Dir(hookPath), ".pre-commit.staged-*")
 	if err != nil {
-		return err
+		return apperrors.WrapClassified(err, "hook.stage", "create staged hook file")
 	}
 
 	stagedPath := staged.Name()
@@ -121,21 +121,29 @@ func createHookExclusive(hookPath, content string) error {
 		return err
 	}
 
-	return os.Link(stagedPath, hookPath)
+	if err := os.Link(stagedPath, hookPath); err != nil {
+		return apperrors.WrapClassified(err, "hook.publish", "link staged hook into place")
+	}
+
+	return nil
 }
 
 func writeHook(staged *os.File, content string) error {
 	if _, err := staged.WriteString(content); err != nil {
 		staged.Close()
 
-		return err
+		return apperrors.WrapClassified(err, "hook.stage", "write staged hook content")
 	}
 
 	if err := staged.Chmod(hookFilePermission); err != nil {
 		staged.Close()
 
-		return err
+		return apperrors.WrapClassified(err, "hook.stage", "chmod staged hook")
 	}
 
-	return staged.Close()
+	if err := staged.Close(); err != nil {
+		return apperrors.WrapClassified(err, "hook.stage", "close staged hook")
+	}
+
+	return nil
 }
