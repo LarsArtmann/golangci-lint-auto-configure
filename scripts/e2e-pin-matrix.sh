@@ -2,7 +2,8 @@
 # e2e-pin-matrix.sh — exercise `configure` against one pinned golangci-lint version.
 #
 # The CI job (e2e-pin-matrix in ci.yml) runs this script once per matrix cell
-# (v2.10.1 pre-minimum, v2.12.0 minimum, v2.13.2 previous, v2.14.0 current).
+# (v2.10.1 pre-minimum, v2.12.0 minimum, then one cell per later release
+# through the current recommended version — keep in sync with ci.yml's matrix).
 # Each cell proves one of two contracts:
 #
 # Below the tool minimum (e.g. v2.10.1):
