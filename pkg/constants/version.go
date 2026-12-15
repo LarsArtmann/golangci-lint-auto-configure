@@ -45,6 +45,10 @@ func DerivedMinToolVersion() types.GolangciVersion {
 // as the tool is tested and developed against this specific version.
 // v2.13.2 was the first line built with Go 1.27 — older binaries reject
 // configs whose run.go targets Go 1.27+. The tool is developed and tested
-// against v2.15.0 (CI pin, schema snapshot), whose release binaries are
-// also built with Go 1.27.
-const ExpectedGolangCILintVersion = "v2.15.0"
+// against v2.16.0 (CI pin, schema snapshot), whose release binaries are
+// also built with Go 1.27 (upstream release workflow GO_VERSION '1.27',
+// verified 2026-12-15). No new linters, deprecations, or breaking config
+// changes in v2.16.0; the schema snapshot moved for predeclared's new
+// `mode` option and exhaustive's key set (aliases `ignore-enum-members`/
+// `map` warn at runtime, `ignore-constants`/`mapliteral` verify clean).
+const ExpectedGolangCILintVersion = "v2.16.0"
