@@ -182,7 +182,7 @@ func logAndFailValidation(logger *log.Logger, validationErrors []error) error {
 func runSchemaValidation(cmd *cobra.Command, configFile string, logger *log.Logger) error {
 	logger.Infof("Running golangci-lint schema validation...")
 
-	verifyCmd := exec.CommandContext( //nolint:gosec // configFile is resolved and validated by config loader before reaching this point
+	verifyCmd := exec.CommandContext(
 		cmd.Context(),
 		constants.GolangciLintBinaryName,
 		"config",
