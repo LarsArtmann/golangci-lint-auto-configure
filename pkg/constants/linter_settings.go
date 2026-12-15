@@ -1,4 +1,4 @@
-//go:generate go run ../../cmd/generate-settings -schema=./schema/golangci-lint.jsonschema.json -output=./linter_settings_generated.go -schema-version=v2.15.0
+//go:generate go run ../../cmd/generate-settings -schema=./schema/golangci-lint.jsonschema.json -output=./linter_settings_generated.go -schema-version=v2.16.0
 
 package constants
 
