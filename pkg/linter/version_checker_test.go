@@ -2,6 +2,9 @@ package linter
 
 import (
 	"bytes"
+	"fmt"
+	"strconv"
+	"strings"
 
 	"charm.land/log/v2"
 	"github.com/larsartmann/golangci-lint-auto-configure/pkg/constants"
@@ -53,11 +56,11 @@ var _ = Describe("validateVersion", func() {
 
 	Context("when version is newer than expected", func() {
 		It("should warn about unexpected version", func() {
-			newer := "v2.16.0"
-			// Guards rot loudly: bump this spec constant together with the
-			// constants when the recommendation moves.
+			// Derived from the constant so a recommendation bump never breaks
+			// this spec again: the next patch release is always "newer".
+			newer := nextPatchVersion(constants.ExpectedGolangCILintVersion)
 			Expect(semver.Compare(newer, constants.ExpectedGolangCILintVersion)).
-				To(BeNumerically(">", 0), "spec constant must be > ExpectedGolangCILintVersion — update it when the recommendation bumps")
+				To(BeNumerically(">", 0), "derived spec constant must be > ExpectedGolangCILintVersion")
 
 			err := analyzer.validateVersion(newer)
 			Expect(err).ToNot(HaveOccurred())
@@ -78,3 +81,20 @@ var _ = Describe("validateVersion", func() {
 		})
 	})
 })
+
+// nextPatchVersion returns the version one patch above the given
+// "vX.Y.Z" constant, so "newer than expected" scenarios track the
+// recommendation instead of hardcoding the next upstream release.
+func nextPatchVersion(version string) string {
+	parts := strings.Split(strings.TrimPrefix(version, "v"), ".")
+	if len(parts) != 3 {
+		panic(fmt.Sprintf("nextPatchVersion: expected vX.Y.Z, got %q", version))
+	}
+
+	patch, err := strconv.Atoi(parts[2])
+	if err != nil {
+		panic(fmt.Sprintf("nextPatchVersion: unparsable patch in %q: %v", version, err))
+	}
+
+	return fmt.Sprintf("v%s.%s.%d", parts[0], parts[1], patch+1)
+}
