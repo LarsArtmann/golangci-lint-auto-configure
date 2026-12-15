@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **golangci-lint v2.16.0 release alignment.** The recommended version
+  (`ExpectedGolangCILintVersion`) is now v2.16.0, closing the "v2.16.0
+  detected but v2.15.0 is recommended" warning on current binaries.
+  The schema snapshot moved to the v2.16.0 tag file (gains predeclared's
+  new `mode` option; exhaustive's struct reverts to the key set the
+  v2.16.0 binary actually validates — its renamed v2.15-era aliases warn
+  at runtime and fail `config verify`). All four CI golangci-lint pins
+  run v2.16.0 and the e2e pin matrix gained the v2.16.0 cell. The
+  "newer than expected" version-checker spec now derives its version
+  from the constant, so a recommendation bump can never break it again.
+  Upstream shipped no new linters, deprecations, or breaking config
+  changes in v2.16.0.
 - TODO_LIST purge (2026-12-09): DONE 2026-11-02: fleet sweep converged all 143 eligible siblings (108 converged+pushed, 22 verified no-op, 15 post-push schema heals) — `docs/status/archived/2026-11-02_13-12_fleet-sweep-complete-143-repos.md`. Remaining tail: local siblings need `git pull --ff-only` catch-up (command in the report) — done (fleet sweep of all 143 eligible siblings shipped in v0.12.0 (CHANGELOG 0.12.0, Fleet convergence sweep complete; report docs/status/archived/2026-11-02_13-12_fleet-sweep-complete-143-repos.md); the local catch-up tail is tracked by the fleet catch-up TODO row)
 - TODO_LIST purge (2026-12-09): DONE 2026-11-02: `RemoveStaleTechGatedLinters` normalizer shipped and the fleet sweep retracted every stale entry (post-sweep GitHub: 0 arangolint, 2 clickhouselint where the tech genuinely exists) — done (shipped in v0.12.0 (CHANGELOG 0.12.0, fleet convergence sweep: stale tech-gated linter retraction, normalizer pkg/linter RemoveStaleTechGatedLinters))
 
