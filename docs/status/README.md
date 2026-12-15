@@ -137,6 +137,6 @@ numbered item struck, routed, or consciously declined) and archived to
 
 ### BuildFlow, CI Hygiene & Session Repair (2026-12)
 
-| Date       | Report                                                | Key Outcome                                                                                                   |
-| ---------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Date       | Report                                                | Key Outcome                                                                                                    |
+| ---------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | 2026-12-12 | `04-08_buildflow-full-run-ci-regressions-self-review` | Full-mode exit-75 run triaged; 3 self-inflicted CI regressions fixed + verified; govulncheck open; self-review |

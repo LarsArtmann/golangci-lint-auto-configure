@@ -11,15 +11,15 @@
 
 **Verified this session (commands + results):**
 
-| Check | Command | Result |
-| ----- | ------- | ------ |
-| Repo lint | `golangci-lint run --config=.golangci.yml --timeout=10m ./...` | **0 issues, exit 0** (8m37s wall under load ~250) |
-| Error-code registry | `go test ./pkg/errors/` | **ok** (0.089s test, 2m59s wall) |
-| install-hook specs | `ginkgo -focus='install-hook' ./internal/cli/` | **4 passed / 0 failed** (45.6s test) |
-| Code registry content | `pkg/errors/codes.go:110-111` | carries `hook.publish` + `hook.stage` |
-| AGENTS.md blanks | python double-blank scan | **none** (MD012 clean) |
-| CI pre-fix state | `gh run view 48895938265` (2026-12-11 23:13 push) | 3 jobs red: govulncheck, schema-verify, lint |
-| Markdown CI | `gh run view 48889082134 --log-failed` | `AGENTS.md:177 MD029/ol-prefix` — my violation, CI-caught since run 48335177620 (12-09), fixed locally |
+| Check                 | Command                                                        | Result                                                                                                 |
+| --------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Repo lint             | `golangci-lint run --config=.golangci.yml --timeout=10m ./...` | **0 issues, exit 0** (8m37s wall under load ~250)                                                      |
+| Error-code registry   | `go test ./pkg/errors/`                                        | **ok** (0.089s test, 2m59s wall)                                                                       |
+| install-hook specs    | `ginkgo -focus='install-hook' ./internal/cli/`                 | **4 passed / 0 failed** (45.6s test)                                                                   |
+| Code registry content | `pkg/errors/codes.go:110-111`                                  | carries `hook.publish` + `hook.stage`                                                                  |
+| AGENTS.md blanks      | python double-blank scan                                       | **none** (MD012 clean)                                                                                 |
+| CI pre-fix state      | `gh run view 48895938265` (2026-12-11 23:13 push)              | 3 jobs red: govulncheck, schema-verify, lint                                                           |
+| Markdown CI           | `gh run view 48889082134 --log-failed`                         | `AGENTS.md:177 MD029/ol-prefix` — my violation, CI-caught since run 48335177620 (12-09), fixed locally |
 
 **NOT verified (honest gaps):**
 
@@ -35,16 +35,16 @@
 
 ## 0. Executive Summary
 
-The user asked: *what did you forget, what could be better, what can still improve — full status, then wait.*
+The user asked: _what did you forget, what could be better, what can still improve — full status, then wait._
 
 The session had two arcs. **Arc 1 (the original request):** the failed `buildflow --build-mode=full` run was triaged gate by gate; every error-class finding was fixed or consciously triaged against `AGENTS.md` gotcha 31 and the "history is never rewritten" policy, with deliberate non-fixes recorded in AGENTS.md (items (h)–(m)). **Arc 2 (found while preparing THIS report):** my own session changes had shipped **three CI regressions to master** — lint-exclusion loss from "pure moves" (tagliatelle ×11, wrapcheck ×1, funlen ×2), six unwrapped errors in the new install-hook helper, and a regenerated reference file stamped `Schema snapshot: unknown` — plus an MD029 break in AGENTS.md that CI caught on 12-09. All four were repaired today and verified locally (lint 0 issues, pkg/errors ok, install-hook specs 4/4). The honest headline: **I declared "BuildFlow is green" while master CI was red on three jobs** — the claim came from BuildFlow's steps, never from the commands CI actually runs. That failure mode, not any single bug, is the thing to fix in how I work.
 
-| # | Defect discovered late | Consequence | Status |
-| - | ---------------------- | ----------- | ------ |
-| 1 | File splits dropped path-scoped `.golangci.yml` exclusions | tagliatelle ×11 + wrapcheck ×1 (analyzer_output.go), funlen ×2 (cmd_validate_output.go) → CI lint red | Fixed today (path exclusions), lint 0 issues |
-| 2 | `createHookExclusive` returned 6 raw errors | wrapcheck red on CI | Fixed today (6 × `WrapClassified`), codes registered |
-| 3 | `go:generate` lacked `-schema-version` | regenerated header said `Schema snapshot: unknown` → CI drift-guard red (red since `415c0f1`, 12-07) | Fixed today (directive + regenerated file) |
-| 4 | AGENTS.md gotcha-36 append violated MD029 | markdown-lint workflow red since run 48335177620 (12-09) | Fixed today (moved gotcha 36 after item 35), verified locally |
+| # | Defect discovered late                                     | Consequence                                                                                           | Status                                                        |
+| - | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| 1 | File splits dropped path-scoped `.golangci.yml` exclusions | tagliatelle ×11 + wrapcheck ×1 (analyzer_output.go), funlen ×2 (cmd_validate_output.go) → CI lint red | Fixed today (path exclusions), lint 0 issues                  |
+| 2 | `createHookExclusive` returned 6 raw errors                | wrapcheck red on CI                                                                                   | Fixed today (6 × `WrapClassified`), codes registered          |
+| 3 | `go:generate` lacked `-schema-version`                     | regenerated header said `Schema snapshot: unknown` → CI drift-guard red (red since `415c0f1`, 12-07)  | Fixed today (directive + regenerated file)                    |
+| 4 | AGENTS.md gotcha-36 append violated MD029                  | markdown-lint workflow red since run 48335177620 (12-09)                                              | Fixed today (moved gotcha 36 after item 35), verified locally |
 
 ---
 
@@ -89,7 +89,7 @@ The session had two arcs. **Arc 1 (the original request):** the failed `buildflo
 2. **Cadence gate.** Red on report age only: 13+ reports > 21 days old carry ~460 unstruck §f rows that need item-by-item verdicts. The docs subagent refused to blind-strike them and I agreed — striking without per-row evidence would be the same lie as d8.
 3. **md-go-validator.** Living docs are clean; the remaining findings sit in `docs/archive/**` / `docs/architecture-understanding/**` and stay by policy. "Partial" is the intended end state, recorded for honesty.
 4. **Harvest review.** The ~50 TODO_LIST rows the docs subagent harvested from the 10 archived reports are unreviewed by me; a few duplicate existing rows is likely (e.g. jscpd YAML warnings vs the existing findings-gate-posture row).
-5. **User-facing docs.** `CHANGELOG.md` has the docs-purge section, but this session's *behavior* changes (install-hook no-clobber + hooks-dir creation, atomic report writes, `go.mod ignore ./dist`) have no CHANGELOG/FEATURES/README entries yet.
+5. **User-facing docs.** `CHANGELOG.md` has the docs-purge section, but this session's _behavior_ changes (install-hook no-clobber + hooks-dir creation, atomic report writes, `go.mod ignore ./dist`) have no CHANGELOG/FEATURES/README entries yet.
 6. **Original nix-build root cause.** The log ended mid-installPhase; consistent with a kill under load, passed after the hash repair — plausible, not proven. The buildlog-retention habit (f20) exists precisely because this hole stayed open.
 
 ---
@@ -101,7 +101,7 @@ The session had two arcs. **Arc 1 (the original request):** the failed `buildflo
 3. **Specs for this session's new behavior**: `atomicwrite.WriteWithPerm` call sites (`cmd_report.go`, `generate-settings`), the backup missing-file path, and the `go generate` provenance stamp have no dedicated specs.
 4. **`install-hook --force`** flag for deliberate overwrite — the no-clobber behavior has no documented escape hatch.
 5. **Quiet-machine full rerun** including the test-race step (starved at load 70–200; gotcha 31(m) prescribes `--failed-only --max-concurrency 4`, but the machine never went quiet).
-6. **code-organization.md tree** — the doc lists `cmd_validate_output.go` but not the full 2026-12 split map (merge_*, converge_*, desired_*, fixer_converge_*, analyzer_*, policy_formatter).
+6. **code-organization.md tree** — the doc lists `cmd_validate_output.go` but not the full 2026-12 split map (merge__, converge__, desired__, fixer_converge__, analyzer_*, policy_formatter).
 7. **Release decision** — whether these fixes cut a patch release or ride the next minor (user-gated, g3).
 
 ---
@@ -163,7 +163,7 @@ Priority-ordered. `[TODO]` items are harvested into TODO_LIST/ROADMAP this sessi
 22. `[skip: already tracked — TODO_LIST M-row "Buildflow findings-gate posture"]` Decide whether jscpd YAML warnings may stay advisory; triage art-dupl / branching-flow advisory verdicts against the same posture.
 23. `[skip: user-gated — question g3]` Cut a patch release with the install-hook no-clobber + lint/schema heals, or fold into the next minor.
 24. `[skip: performed at this session's close]` Re-run `docs-gates run .` + `markdownlint-cli2` on the touched living docs after this report and its harvest land.
-25. `[skip: done — run 48889082134 shows AGENTS.md:177 MD029, fixed locally today]` Check whether the markdown-lint workflow caught the AGENTS.md violation on master (it did, since run 48335177620; also evidence for the existing TODO M-row about nested-object markdownlint config: the *default* MD029 style fired while the configured style was ignored).
+25. `[skip: done — run 48889082134 shows AGENTS.md:177 MD029, fixed locally today]` Check whether the markdown-lint workflow caught the AGENTS.md violation on master (it did, since run 48335177620; also evidence for the existing TODO M-row about nested-object markdownlint config: the _default_ MD029 style fired while the configured style was ignored).
 26. `[skip: done in this session]` Add `.docs-gates-preflight.json` to .gitignore (the freshness tool's local ledger).
 
 ---
