@@ -90,7 +90,7 @@ cosign verify-blob \
 ### Without Nix
 
 - **Go**: 1.27+
-- **golangci-lint**: v2.12.0+ minimum (v2.15.0+ recommended; tool refuses configs it cannot keep loadable)
+- **golangci-lint**: v2.12.0+ minimum (v2.16.0+ recommended; tool refuses configs it cannot keep loadable)
 - **Git**: Must run inside a git repository (for version control)
 - **ginkgo**: For running tests (`go install github.com/onsi/ginkgo/v2/ginkgo@latest`)
 - **templ**: For report template generation (`go install github.com/a-h/templ/cmd/templ@latest`)
@@ -651,15 +651,15 @@ The repository runs these GitHub Actions workflows:
 
 | Workflow             | Trigger                | What it gates                                                                                                                                                                                                                                                                                                         |
 | -------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ci.yml`             | push/PR (non-markdown) | Nix flake check, govulncheck, **schema-compat gate** (every injected default verified against live golangci-lint), **e2e pin matrix** (v2.10.1/v2.12.0/v2.13.2/v2.14.0/v2.15.0 — see below), **dogfood gate** (`configure --check` on the repo's own config), golangci-lint, test + build with `-race`, coverage ≥65% |
+| `ci.yml`             | push/PR (non-markdown) | Nix flake check, govulncheck, **schema-compat gate** (every injected default verified against live golangci-lint), **e2e pin matrix** (v2.10.1/v2.12.0/v2.13.2/v2.14.0/v2.15.0/v2.16.0 — see below), **dogfood gate** (`configure --check` on the repo's own config), golangci-lint, test + build with `-race`, coverage ≥65% |
 | `release.yml`        | `v*` tags              | GoReleaser: binaries, archives, deb/rpm/apk, cosign keyless signing, SBOMs, GHCR multi-arch image                                                                                                                                                                                                                     |
 | `markdown-lint.yml`  | markdown changes       | markdownlint-cli2 over docs (excludes status reports, archive, CHANGELOG)                                                                                                                                                                                                                                             |
 | `ci-watchdog.yml`    | weekly cron            | Asserts `ci.yml` is active and the last master run is green; opens an issue on drift                                                                                                                                                                                                                                  |
 | `backfill-image.yml` | manual dispatch        | Rebuilds + pushes the GHCR image for any already-released tag whose docker stage failed                                                                                                                                                                                                                               |
 
-**E2E pin matrix.** CI runs `scripts/e2e-pin-matrix.sh` against five pinned
+**E2E pin matrix.** CI runs `scripts/e2e-pin-matrix.sh` against six pinned
 golangci-lint versions (v2.10.1 pre-minimum, v2.12.0 minimum, v2.13.2,
-v2.14.0, v2.15.0). Cells below the supported minimum (v2.12.0) must get
+v2.14.0, v2.15.0, v2.16.0). Cells below the supported minimum (v2.12.0) must get
 a classified `version.too_old` refusal — never a written config that
 golangci-lint cannot load. Cells at or above the minimum prove the full
 contract: patch-form `run.go` is normalized and capped at the binary's build
