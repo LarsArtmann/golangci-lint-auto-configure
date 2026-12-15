@@ -18,7 +18,6 @@ func (l *Loader) getAllLinterNames(ctx context.Context) ([]types.LinterName, err
 	ctx, cancel := context.WithTimeout(ctx, LintersTimeout)
 	defer cancel() //art-dupl:accept standard context cleanup idiom
 
-	//nolint:gosec // binary name is a constant, not user input
 	cmd := exec.CommandContext(ctx, constants.GolangciLintBinaryName, "linters", "--json")
 
 	output, err := cmd.CombinedOutput()
