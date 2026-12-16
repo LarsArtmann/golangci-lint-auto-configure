@@ -159,12 +159,12 @@ Priority-ordered. `[TODO]` items are harvested into TODO_LIST/ROADMAP this sessi
 18. `[TODO L]` Document the SQLITE_BUSY `--failed-only` unreliability in the standing-warnings triage (AGENTS.md gotcha 31m neighborhood).
 19. `[TODO L]` Confirm the hadolint DL3018 apk-pin rationale with the owner before it reads as a decision (retracts or ratifies gotcha 31(k) wording).
 20. `[TODO L]` Keep failing nix build logs: prove or dismiss the original installPhase kill.
-21. `[skip: verification step — lands when the daemon pushes the repair set and CI runs]` Verify the next CI run is green on the pushed lint-exclusion, schema-stamp and error-code fixes (govulncheck stays red until f1).
-22. `[skip: already tracked — TODO_LIST M-row "Buildflow findings-gate posture"]` Decide whether jscpd YAML warnings may stay advisory; triage art-dupl / branching-flow advisory verdicts against the same posture.
-23. `[skip: user-gated — question g3]` Cut a patch release with the install-hook no-clobber + lint/schema heals, or fold into the next minor.
-24. `[skip: performed at this session's close]` Re-run `docs-gates run .` + `markdownlint-cli2` on the touched living docs after this report and its harvest land.
-25. `[skip: done — run 48889082134 shows AGENTS.md:177 MD029, fixed locally today]` Check whether the markdown-lint workflow caught the AGENTS.md violation on master (it did, since run 48335177620; also evidence for the existing TODO M-row about nested-object markdownlint config: the _default_ MD029 style fired while the configured style was ignored).
-26. `[skip: done in this session]` Add `.docs-gates-preflight.json` to .gitignore (the freshness tool's local ledger).
+21. Verify the next CI run is green on the pushed lint-exclusion, schema-stamp and error-code fixes (govulncheck stays red until f1). <!-- fresh:skip: verification step, lands when the daemon pushes and CI runs -->
+22. Decide whether jscpd YAML warnings may stay advisory; triage art-dupl / branching-flow advisory verdicts against the same posture. <!-- fresh:skip: already tracked in the TODO_LIST findings-gate-posture row -->
+23. Cut a patch release with the install-hook no-clobber + lint/schema heals, or fold into the next minor. <!-- fresh:skip: user-gated, question g3 -->
+24. Re-run `docs-gates run .` + `markdownlint-cli2` on the touched living docs after this report and its harvest land. <!-- fresh:skip: performed at this session's close -->
+    ~~25. Check whether the markdown-lint workflow caught the AGENTS.md violation on master (it did, since run 48335177620; also evidence for the existing TODO M-row about nested-object markdownlint config: the _default_ MD029 style fired while the configured style was ignored).~~ done — runs `48335177620`…`48889082134` (2026-12-09→12-11) name `AGENTS.md:177 MD029`; workflow green again from run `49554798451` (2026-12-15)
+    ~~26. Add `.docs-gates-preflight.json` to .gitignore (the freshness tool's local ledger).~~ done — committed by the daemon with the session repair set
 
 ---
 
